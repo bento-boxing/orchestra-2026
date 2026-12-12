@@ -29,3 +29,27 @@ uv run python -m pipeline.validate   config/storm_lake.toml
 ```
 
 No API keys needed. Seeded, so the same output every time.
+
+## Simulation engine (in progress, `engine/`)
+
+Reads the case (`data/storm_lake/case/night_knock.json`, kept in sync with CASE_FILE.md by the tests) and the residents, and writes runs in the format in [RESULTS_SCHEMA.md](RESULTS_SCHEMA.md). Deliberation settings are in the `[deliberation]` section of `config/storm_lake.toml`; set `JURY_CONFIG` to use another config file.
+
+```bash
+uv sync
+uv run pytest
+```
+
+### Run juries
+
+Copy `.env.example` to `.env`. With `LLM_BACKEND=fake` (the default) runs are free, instant and marked `"mock": true`. For real runs set `LLM_BACKEND=anthropic` and `ANTHROPIC_API_KEY` (about 4–8 cents per jury on Claude Haiku 5.5).
+
+Run from the repo root:
+
+```bash
+uv run python -m engine.run --n 1 --backend fake            # dry run
+uv run python -m engine.run --n 20 --seed 1 --backend anthropic
+uv run python -m engine.run --n 20 --seed 1 --prefix noP4 --remove P4   # leave an argument out
+uv run python -m engine.run --n 20 --seed 1 --prefix x6 --wildcard X6   # admit a wildcard fact
+```
+
+Each finished jury is appended as one line to `data/storm_lake/results/runs.jsonl` (`--out` to change). Run ids are `<prefix>-<seed>`; reusing one is refused. The same seed draws the same jury, so compare variants on the same seeds.

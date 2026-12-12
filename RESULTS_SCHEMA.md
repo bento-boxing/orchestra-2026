@@ -2,6 +2,10 @@
 
 > Agreed contract between the **simulation engine** (writes results) and the **knowledge graph + dashboard** (read results).
 > Change it only by agreement, and bump `schema_version` when you do.
+>
+> **v1.1:** jurors hear the trial (facts, evidence, witnesses, legal rules) before the arguments, with its own `evidence` measurement; each argument is measured in its own call; deliberation runs up to `max_rounds` (default 6) and stops early once the jury is unanimous; personality (`persuadability`, `assertiveness`) is derived from `residents.csv`. Adds `max_rounds`, `stop_reason`, `assertiveness` and the `evidence` phase.
+>
+> **v1.2:** speakers rotate each round, chosen from the current standings so every position is heard and different jurors get the floor; deliberation also stops early on a stalemate (no juror's verdict changed for `stalemate_rounds` rounds). Adds `stalemate_rounds`, `speaker_rule.rotate` and `stop_reason: "stalemate"`; `role` now means the juror's role in round 1; `influenced_by` must be someone who spoke in that same round. Jurors give their reason before their verdict and numbers (`prompt_version` `v2`).
 
 ## In one minute
 
@@ -12,17 +16,21 @@
 ## Simulation flow this schema assumes
 
 1. **Gut reaction:** every juror reads the neutral packet (CASE_FILE §9). One measurement each.
-2. **Argument phase (batched):** every juror gets one call with all arguments in this run's order and returns a leaning after each argument.
-3. **Speaker selection (code, not LLM):** from the leanings after the last argument:
-   - up to `per_side` strongest jurors at or above `+threshold` → `speaker_guilty`
-   - up to `per_side` strongest at or below `-threshold` → `speaker_not_guilty`
-   - if a side has nobody past the threshold, take its most extreme juror anyway
-   - `swing` jurors: closest to 0, lowest confidence → `swing`
-   - everyone else → `listener`
-4. **Deliberation (`rounds_used` rounds):** each speaker makes one statement per round (a `turn`) and updates their own leaning in the same call. Each listener re-scores once per round and names who moved them (`influenced_by`).
-5. **Final vote:** the last deliberation measurement is the vote. Code applies `decision_rule` to get `final_verdict`.
+2. **The trial:** every juror then hears the agreed facts, evidence, witness testimony and legal rules (CASE_FILE §3, §5, §6, §7; machine-readable in `data/storm_lake/case/night_knock.json`). One measurement each (`phase: "evidence"`, `trigger: "trial"`). This is the baseline the first argument is measured against, so an argument's `delta` doesn't include what the juror learned from the evidence.
+3. **Argument phase (one call per argument):** arguments are presented in this run's order. After each one, every juror gets a separate call containing only the arguments heard so far, and returns one leaning. A single call with all arguments would let the model read the later arguments before scoring the earlier ones, which contaminates the argument ranking. The arguments already heard are a cached prompt prefix, so the extra calls are cheap.
+4. **Speaker selection (code, not LLM), redone at the start of every round** from each juror's latest verdict, leaning and confidence:
+   - group jurors by current verdict (A, B, C)
+   - within a group, the next speaker is the one with the fewest turns so far, then one who didn't speak last round, then the more assertive, then a seeded random tie-break
+   - every verdict group present gets one speaker, smallest group first; remaining slots (up to `2 × per_side`) go round the groups again, smallest first, so minority positions are always heard (7 A / 5 C gives 2 + 2)
+   - plus `swing` extra speakers: the least-heard jurors (fewest turns, then didn't speak last round), and among them the lowest confidence, then leaning closest to 0
+   - speakers talk in order of assertiveness; everyone else listens that round
+   - a juror's `role` records their round-1 part (`speaker_guilty` for A/B, `speaker_not_guilty` for C, `swing`, `listener`); who spoke later is in `turns`
+5. **Deliberation (up to `max_rounds`, default 6):** each speaker makes one statement (a `turn`), hearing the earlier speakers of that round, and updates their own leaning in the same call. Each listener re-scores once per round and names who moved them (`influenced_by`). After each round, deliberation stops early if every juror's latest verdict is the same (`stop_reason: "unanimous"`), or if no juror's verdict has changed for `stalemate_rounds` rounds in a row (`"stalemate"`, default 3; the verdicts after the arguments count as round 0). Otherwise it continues until `max_rounds` (`"max_rounds"`). If more than one applies, unanimous wins, then stalemate.
+6. **Final vote:** the last deliberation measurement is the vote. Code applies `decision_rule` to get `final_verdict`.
 
-Cost: 12 jurors, 5 speakers, 2 rounds = 12 + 2 × (5 + 7) = **36 calls per jury** (vs 60 if everyone speaks).
+Calls per jury: 12 (gut) + 12 (trial) + 12 × 15 (one per argument) + up to 6 × 12 (deliberation: each juror speaks or listens once a round) = **at most 276**, fewer when the jury stops early (unanimous or stalemate). The trial and argument calls share a cached prompt prefix; check `cost_usd` after real runs.
+
+**Personality (code, not LLM):** `persuadability` and `assertiveness` (0–100) come from `engine/persona.py`: transparent rules on `residents.csv` columns (ideology, party, trust in people, occupation, education, English ability) plus stable per-resident noise, so the same resident has the same personality in every run. Race/ethnicity, origin, ancestry, birthplace, home language and sex never affect either score. These are heuristics, not validated measures.
 
 > **Pitch note:** in a real jury everyone speaks. Limiting speakers is a deliberate cost simplification; the swing juror is there so doubts are still voiced.
 
@@ -40,21 +48,23 @@ Cost: 12 jurors, 5 speakers, 2 rounds = 12 + 2 × (5 + 7) = **36 calls per jury*
 
 ```json
 {
-  "schema_version": "1.0",
+  "schema_version": "1.2",
   "run_id": "run-007", "seed": 7, "case_id": "night_knock", "mock": false,
   "jury_size": 12, "decision_rule": "unanimous",
   "argument_order": ["D3", "P2", "P5"], "arguments_removed": [], "wildcards": [],
-  "speaker_rule": {"threshold": 60, "per_side": 2, "swing": 1},
-  "rounds_used": 2, "final_verdict": "hung",
-  "model_juror": "…", "prompt_version": "v1",
+  "speaker_rule": {"threshold": 60, "per_side": 2, "swing": 1, "rotate": true},
+  "max_rounds": 6, "stalemate_rounds": 3, "rounds_used": 4, "stop_reason": "stalemate", "final_verdict": "hung",
+  "model_juror": "…", "prompt_version": "v2",
   "tokens_in": 0, "tokens_out": 0, "cost_usd": 0.0, "duration_s": 0.0,
   "jurors": [
     {
       "resident_id": "BV-00417", "seat": 3, "foreperson": false,
-      "persuadability": 35, "role": "speaker_guilty",
+      "persuadability": 35, "assertiveness": 70, "role": "speaker_guilty",
       "measurements": [
         {"phase": "gut", "trigger": "packet",
          "leaning": 20, "confidence": 40, "verdict": "B", "reason": "…", "refs": []},
+        {"phase": "evidence", "trigger": "trial",
+         "leaning": 30, "confidence": 50, "verdict": "B", "reason": "…", "refs": ["E2"]},
         {"phase": "argument", "trigger": "P2", "pos": 2,
          "leaning": 45, "confidence": 55, "verdict": "B", "reason": "…", "refs": ["E5"],
          "question": "Was the porch light on?", "q_target": "F4"},
@@ -86,8 +96,11 @@ Cost: 12 jurors, 5 speakers, 2 rounds = 12 + 2 × (5 + 7) = **36 calls per jury*
 | `argument_order` | list | code | Order this jury heard the arguments | Separates "persuasive" from "heard last" (order effects) |
 | `arguments_removed` | list | config | Arguments left out in this run | "Remove one argument" tests (CASE_FILE §10) |
 | `wildcards` | list | config | Wildcard facts admitted, e.g. `["X1"]` | "What if this came in" tests |
-| `speaker_rule` | obj | config | `threshold`, `per_side`, `swing` | Changing it changes who speaks: compare only runs with the same rule |
-| `rounds_used` | int | code | Deliberation rounds actually run | 0 = no deliberation |
+| `speaker_rule` | obj | config | `threshold` (kept for reference, not used by rotation), `per_side`, `swing`, `rotate` (`true` = speakers re-picked every round) | Changing it changes who speaks: compare only runs with the same rule |
+| `max_rounds` | int | config | Round limit for this run (default 6, `config/storm_lake.toml` `[deliberation]`) | Compare only runs with the same limit |
+| `stalemate_rounds` | int | config | End early if no juror's verdict changed for this many rounds (default 3; 0 = off) | Compare only runs with the same setting |
+| `rounds_used` | int | code | Deliberation rounds actually run (≤ `max_rounds`) | 0 = no deliberation; fewer than `max_rounds` means the jury stopped early |
+| `stop_reason` | str | **code** | `unanimous` (every juror's latest verdict matched after a round), `stalemate` (no verdict changed for `stalemate_rounds` rounds) or `max_rounds` | Separates early agreement from running out of rounds |
 | `final_verdict` | str | **code** | `A`/`B`/`C`/`hung` from final votes + rule | Feeds the verdict chart; never let the LLM declare it |
 | `model_juror`, `prompt_version` | str | code | What produced the run | Don't mix runs from different prompts |
 | `tokens_in`, `tokens_out`, `cost_usd`, `duration_s` | num | code | Run cost | Cost tracking (PROJECT_BRIEF §4.7) and the pitch's "£ per mock jury" |
@@ -99,8 +112,9 @@ Cost: 12 jurors, 5 speakers, 2 rounds = 12 + 2 × (5 + 7) = **36 calls per jury*
 | `resident_id` | str | code | Links to `residents.csv` | Demographics, segment and attitudes come from the join. **Don't copy them into results.** |
 | `seat` | int | code | 1–12 | |
 | `foreperson` | bool | code | Foreperson flag | May carry extra influence: record before analysing |
-| `persuadability` | int | code | 0–100 trait given to the persona | Main control against jurors converging (PROJECT_BRIEF §4.4); check stubborn jurors shift less |
-| `role` | str | **code** | `speaker_guilty`, `speaker_not_guilty`, `swing`, `listener` | Do speakers persuade or do listeners resist? |
+| `persuadability` | int | code | 0–100, how readily the juror changes their mind (from `engine/persona.py`) | Main control against jurors converging (PROJECT_BRIEF §4.4); check stubborn jurors shift less |
+| `assertiveness` | int | code | 0–100, how readily the juror speaks up (from `engine/persona.py`) | Check whether assertive speakers persuade more |
+| `role` | str | **code** | Round-1 role: `speaker_guilty`, `speaker_not_guilty`, `swing`, `listener`. Speakers rotate, so use `turns` for who spoke in each round | Do speakers persuade or do listeners resist? |
 | `excluded_reason` | str | code | Optional. e.g. `limited_english` if drawn then excused | Keeps the jury draw honest (726 limited-English residents) |
 | `measurements` | list | engine | In time order. **Array order = step order.** | Delta is computed from consecutive entries |
 
@@ -108,8 +122,8 @@ Cost: 12 jurors, 5 speakers, 2 rounds = 12 + 2 × (5 + 7) = **36 calls per jury*
 
 | Field | Type | Set by | When present | What it is / why it matters |
 |---|---|---|---|---|
-| `phase` | str | code | always | `gut`, `argument`, `deliberation`. Queries filter on it |
-| `trigger` | str | code | always | What came just before: `packet`, an argument ID, or a `turn_id`. Becomes the cause on the `SHIFTED` edge |
+| `phase` | str | code | always | `gut`, `evidence`, `argument`, `deliberation`. Queries filter on it |
+| `trigger` | str | code | always | What came just before: `packet`, `trial`, an argument ID, or a `turn_id`. Becomes the cause on the `SHIFTED` edge |
 | `pos` | int | code | `argument` only | Position of that argument in this run's order (order effects) |
 | `round` | int | code | `deliberation` only | Deliberation round |
 | `leaning` | int | LLM | always | −100…+100. Reject out-of-range values |
@@ -119,10 +133,10 @@ Cost: 12 jurors, 5 speakers, 2 rounds = 12 + 2 × (5 + 7) = **36 calls per jury*
 | `refs` | list | LLM | always (may be empty) | Evidence/facts relied on. Ranks disputed facts F1–F6, not just arguments |
 | `question` | str | LLM | optional | What the juror still wants to know |
 | `q_target` | str | LLM | with `question` | Argument or fact the question is about. Shows where the case is weak |
-| `influenced_by` | str | LLM | optional, deliberation | `resident_id` of who moved them. Becomes the `PERSUADED` edge. Ask directly; don't infer |
+| `influenced_by` | str | LLM | optional, deliberation | `resident_id` of who moved them; always someone who spoke in that round. Becomes the `PERSUADED` edge. Ask directly; don't infer |
 | `valid` / `error` | bool / str | code | only when a check failed | `"valid": false` + reason. Report a quality rate instead of silently dropping rows |
 
-**Not stored, derived on read:** `delta` (this leaning minus the juror's previous one), `step` (array index), `is_speaker`, the turn that influenced a listener (match `influenced_by` to `turns`).
+**Not stored, derived on read:** `delta` (this leaning minus the juror's previous one), `step` (array index), `is_speaker`, the turn that influenced a listener (match `influenced_by` + `round` to `turns`).
 
 ### Turn level (`turns[]`, deliberation utterances)
 
@@ -149,7 +163,9 @@ Cost: 12 jurors, 5 speakers, 2 rounds = 12 + 2 × (5 + 7) = **36 calls per jury*
 ## Checks the engine should run before writing a line
 
 - `leaning` in −100…100, `confidence` in 0…100, `verdict` in A/B/C
+- each juror's measurements start with exactly one `gut` then one `evidence` measurement
 - every argument in `argument_order` has exactly one `argument` measurement per juror
-- `influenced_by` is a speaker in the same run (and not the juror themself)
+- `influenced_by` is a juror who has a turn in the same round (and not the juror themself)
 - `final_verdict` matches `decision_rule` applied to each juror's last verdict
+- `rounds_used` ≤ `max_rounds`; `stop_reason` is `unanimous` only if every juror's last verdict is the same, `stalemate` only if no verdict changed over the last `stalemate_rounds` rounds, `max_rounds` only if `rounds_used` = `max_rounds`
 - on failure: keep the row, set `"valid": false` and `"error"`
