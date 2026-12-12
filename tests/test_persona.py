@@ -6,6 +6,7 @@ import statistics
 import pandas as pd
 import pytest
 
+import engine.persona as persona_mod
 from engine.persona import (
     BASE_SCORE,
     DEFAULT_RESIDENTS,
@@ -15,12 +16,15 @@ from engine.persona import (
     assertiveness,
     assertiveness_adjustment,
     band,
+    big_five,
     build_persona,
     excluded_reason,
     load_residents,
     persona_text,
     persuadability,
     persuadability_adjustment,
+    persuadability_from_big_five,
+    trait_band,
 )
 
 POOL_SIZE = 12_514
@@ -97,11 +101,13 @@ def test_scores_stable_across_runs(residents):
     # Pinned: fails if the noise stops being a salted hashlib digest (e.g. Python's
     # randomized hash()) or if the rules change. Update deliberately if so.
     r = residents[0]
+    if big_five(r) is not None:  # pool rebuilt with the optional ANES Big Five columns
+        pytest.skip("rule-based scores are pinned; this pool has Big Five scores")
     assert (persuadability(r), assertiveness(r)) == (80, 48)
 
 
 def test_noise_is_bounded(residents):
-    for r in residents[:2000]:
+    for r in [r for r in residents if big_five(r) is None][:2000]:
         noise_p = persuadability(r) - BASE_SCORE - persuadability_adjustment(r)
         noise_a = assertiveness(r) - BASE_SCORE - assertiveness_adjustment(r)
         assert -NOISE <= noise_p <= NOISE and -NOISE <= noise_a <= NOISE
@@ -224,3 +230,72 @@ def test_build_persona(residents):
     assert p.text == persona_text(r)
     assert (p.persuadability, p.assertiveness) == (persuadability(r), assertiveness(r))
     assert p.excluded_reason == excluded_reason(r)
+
+
+# Big Five (optional columns from pipeline/anes.py)
+
+BIG5 = dict(big5_openness_pct=20, big5_conscientiousness_pct=50, big5_extraversion_pct=85,
+            big5_agreeableness_pct=75, big5_neuroticism_pct=10)
+LEGACY_SENTENCES = [s for table in (persona_mod._PERSUADABILITY_TEXT, persona_mod._ASSERTIVENESS_TEXT)
+                    for s in table.values()]
+TRAIT_SENTENCES = [s for table in persona_mod._BIG_FIVE_TEXT.values() for s in table.values()]
+
+
+def test_no_big_five_by_default(residents):
+    r = make_resident()
+    assert big_five(r) is None
+    text = persona_text(r)
+    assert not any(s in text for s in TRAIT_SENTENCES)
+    assert sum(s in text for s in LEGACY_SENTENCES) == 2
+    assert big_five(residents[0]) is None or set(big_five(residents[0])) == set(persona_mod.BIG_FIVE_TRAITS)
+
+
+def test_big_five_text_replaces_rule_text():
+    text = persona_text(make_resident(**BIG5))
+    assert not any(s in text for s in LEGACY_SENTENCES)
+    for sentence in (persona_mod._BIG_FIVE_TEXT["openness"]["low"],
+                     persona_mod._BIG_FIVE_TEXT["conscientiousness"]["mid"],
+                     persona_mod._BIG_FIVE_TEXT["extraversion"]["high"],
+                     persona_mod._BIG_FIVE_TEXT["agreeableness"]["high"],
+                     persona_mod._BIG_FIVE_TEXT["neuroticism"]["low"]):
+        assert sentence in text
+    lowered = text.lower()
+    assert not any(re.search(rf"\b{w}", lowered) for w in FORBIDDEN)
+
+
+def test_big_five_needs_all_five():
+    partial = make_resident(**{**BIG5, "big5_neuroticism_pct": None})
+    assert big_five(partial) is None
+    assert (persuadability(partial), assertiveness(partial)) == (
+        persuadability(make_resident()), assertiveness(make_resident()))
+
+
+def test_scores_derived_from_big_five():
+    r = make_resident(**BIG5)
+    assert assertiveness(r) == 85  # = Extraversion percentile
+    assert persuadability(r) == persuadability_from_big_five(75, 20)
+    assert persuadability_from_big_five(50, 50) == 50
+    assert persuadability_from_big_five(90, 10) > 90  # agreeable, closed: easily swayed
+    assert persuadability_from_big_five(10, 90) < 10
+    assert persuadability_from_big_five(0, 100) == persuadability_from_big_five(1, 99)  # clamped
+    # Big Five mode has no rule adjustments: ideology, job, English don't matter.
+    other = make_resident(**BIG5, ideology="moderate", party="independent", english_ability="Well",
+                          educ="graduate")
+    assert (persuadability(other), assertiveness(other)) == (persuadability(r), assertiveness(r))
+
+
+def test_trait_bands():
+    assert [trait_band(p) for p in (0, 30, 31, 69, 70, 100)] == ["low", "low", "mid", "mid", "high", "high"]
+
+
+def test_load_residents_with_big_five_columns(tmp_path):
+    df = pd.read_csv(REPO_ROOT / DEFAULT_RESIDENTS, dtype=str, keep_default_na=False, nrows=3)
+    for i, col in enumerate(BIG5):
+        df[col] = [str(10 * i), str(10 * i + 1), str(10 * i + 2)]
+        df[col.removesuffix("_pct")] = "4.5"  # the 1-7 score columns are ignored by the engine
+    path = tmp_path / "residents.csv"
+    df.to_csv(path, index=False)
+    loaded = load_residents(path)
+    assert big_five(loaded[1]) == {"openness": 1, "conscientiousness": 11, "extraversion": 21,
+                                   "agreeableness": 31, "neuroticism": 41}
+    assert build_persona(loaded[1]).assertiveness == 21
