@@ -10,6 +10,7 @@ from dataclasses import dataclass
 import pytest
 
 from engine import run as run_mod
+from engine.ratelimit import RateLimiter, RateLimitSettings, RateStats
 from engine.results import RunRecord, check_run, read_runs
 from engine.settings import DeliberationSettings
 
@@ -243,6 +244,52 @@ def test_summary_numbers():
     assert "FAILED       r-0005: RuntimeError: x" in text
 
 
+def test_summary_rate_line():
+    stats = RateStats(peak_requests=2712, peak_input_tokens=1_351_220, peak_output_tokens=201_334,
+                      settings=RateLimitSettings(), enforced=True, rate_limit_retries=3,
+                      throttled_calls=40, throttled_s=12.4)
+    text = run_mod.format_summary(run_mod.summarize([], rate=stats))
+    assert ("rate:        peak 60s 2,712 req (68% of 4,000), 1,351,220 input tok (68% of 2,000,000), "
+            "201,334 output tok (50% of 400,000); limiter 70% (held 40 calls, 12s total); "
+            "3 rate-limit/overload retries") in text
+
+
+def test_summary_rate_line_limiter_off_and_no_limit():
+    stats = RateStats(peak_requests=5, peak_input_tokens=10, peak_output_tokens=1,
+                      settings=RateLimitSettings(rpm=None, fraction=0), enforced=False,
+                      rate_limit_giveups=2)
+    line = run_mod.format_rate(stats)
+    assert line.startswith("peak 60s 5 req (no limit), 10 input tok (0% of 2,000,000)")
+    assert "limiter off; 0 rate-limit/overload retries, 2 calls gave up" in line
+    assert "rate:" not in run_mod.format_summary(run_mod.summarize([]))  # no stats, no line
+
+
+def test_batch_reports_backend_limiter_stats(tmp_path, monkeypatch, capsys):
+    class TrackedBackend:
+        name = "anthropic"
+        model = "stub"
+
+        def __init__(self):
+            self.limiter = RateLimiter(enforce=False)
+            self.limiter.note_rate_limit_retry()  # from an earlier batch: reset at start
+
+    backend = TrackedBackend()
+
+    async def run_jury(case, residents, b, settings, options):
+        res = await b.limiter.acquire(0, 0)
+        b.limiter.reconcile(res, 1000, 100)
+        b.limiter.note_rate_limit_retry()
+        return make_run(options.run_id, options.seed)
+
+    install_stub(monkeypatch, run_jury)
+    asyncio.run(run_mod.run_batch(
+        3, 1, prefix="run", backend=backend, case=None, residents=[],
+        settings=DeliberationSettings(), out_path=tmp_path / "r.jsonl", jury_concurrency=3))
+    printed = capsys.readouterr().out
+    assert ("rate:        peak 60s 3 req (0% of 4,000), 3,000 input tok (0% of 2,000,000), "
+            "300 output tok (0% of 400,000); limiter off; 3 rate-limit/overload retries") in printed
+
+
 def test_summary_of_nothing():
     s = run_mod.summarize([], failures=[("r-0001", "boom")])
     assert s.completed == 0 and s.failed == 1 and s.avg_rounds == 0 and s.verdict_pct("A") == 0
@@ -270,6 +317,7 @@ def test_main_end_to_end_with_fake_backend(tmp_path, monkeypatch, capsys):
     printed = capsys.readouterr().out
     assert "backend=fake" in printed and "max_rounds=3" in printed and '"mock": true' in printed
     assert "cost estimate" not in printed
+    assert "rate:        peak 60s 0 req" in printed and "limiter off" in printed  # stub jury makes no calls
 
 
 def test_main_passes_settings_override(tmp_path, monkeypatch):
@@ -307,6 +355,8 @@ def test_main_prints_estimate_for_large_real_batch(tmp_path, monkeypatch, capsys
     class NoCallBackend:
         name = "anthropic"
         model = "claude-haiku-5-5"
+        max_concurrency = 100
+        limiter = RateLimiter()
 
     import engine.llm
     monkeypatch.setattr(engine.llm, "make_backend", lambda: NoCallBackend())
@@ -314,6 +364,8 @@ def test_main_prints_estimate_for_large_real_batch(tmp_path, monkeypatch, capsys
     run_mod.main(["--n", "6", "--backend", "anthropic", "--out", str(tmp_path / "r.jsonl")])
     printed = capsys.readouterr().out
     assert "cost estimate: up to ~$0.36" in printed and "mock" not in printed
+    assert ("rate limiter: 70% of the limits -> at most 2,800 req/min, 1,400,000 input tok/min, "
+            "280,000 output tok/min; up to 100 calls in flight") in printed
 
 
 def test_default_out_from_env_is_repo_relative(tmp_path, monkeypatch):

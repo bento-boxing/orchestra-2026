@@ -1,8 +1,9 @@
 """Batch runner: simulate many juries and append each finished run to runs.jsonl.
 
 Runs `n` juries with seeds `seed .. seed+n-1` and run ids `<prefix>-<seed:04d>`, at most
-`--jury-concurrency` juries at once (the LLM backend has its own call limit,
-MAX_CONCURRENCY). Each run is checked (`check_run`), flagged (`mark_invalid`) and
+`--jury-concurrency` juries at once. All juries share one LLM backend, so every call goes
+through one rate limiter (RATE_LIMIT_*, a fraction of the account's per-minute limits) and
+one in-flight cap (MAX_CONCURRENCY). Each run is checked (`check_run`), flagged (`mark_invalid`) and
 appended as one line as soon as it finishes, so a crash loses only the juries still in
 flight. A jury that raises is reported and skipped; the batch carries on. The batch
 refuses to start if any run id it would write is already in the output file.
@@ -40,6 +41,7 @@ from collections.abc import Sequence
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from engine.ratelimit import RateStats
 from engine.results import RunRecord, append_run, check_run, mark_invalid
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -116,6 +118,7 @@ class BatchSummary:
     total_tokens_out: int = 0
     avg_tokens: float = 0.0
     wall_s: float = 0.0
+    rate: RateStats | None = None  # peak 60 s usage and 429/529 retries, if the backend tracks them
 
     def verdict_pct(self, verdict: str) -> float:
         return 100.0 * self.verdicts.get(verdict, 0) / self.completed if self.completed else 0.0
@@ -126,9 +129,11 @@ def summarize(
     failures: Sequence[tuple[str, str]] = (),
     wall_s: float = 0.0,
     problem_counts: Sequence[int] | None = None,
+    rate: RateStats | None = None,
 ) -> BatchSummary:
     """Batch totals for finished `records` and `(run_id, error)` failures."""
-    s = BatchSummary(completed=len(records), failed=len(failures), failures=list(failures), wall_s=wall_s)
+    s = BatchSummary(completed=len(records), failed=len(failures), failures=list(failures), wall_s=wall_s,
+                     rate=rate)
     for r in records:
         s.verdicts[r.final_verdict] = s.verdicts.get(r.final_verdict, 0) + 1
         s.stop_reasons[r.stop_reason] = s.stop_reasons.get(r.stop_reason, 0) + 1
@@ -148,6 +153,29 @@ def summarize(
     return s
 
 
+def _peak(value: int, limit: int | None, unit: str) -> str:
+    if limit is None:
+        return f"{value:,} {unit} (no limit)"
+    return f"{value:,} {unit} ({100.0 * value / limit:.0f}% of {limit:,})"
+
+
+def format_rate(r: RateStats) -> str:
+    """Peak usage in any 60 s window as % of the full limits, limiter setting, 429/529 retries.
+    Input tokens are the ones the limit counts: input + cache creation (not cache reads)."""
+    st = r.settings
+    limiter = f"limiter {st.fraction * 100:.0f}%" if r.enforced else "limiter off"
+    if r.enforced and r.throttled_calls:
+        limiter += f" (held {r.throttled_calls:,} calls, {r.throttled_s:,.0f}s total)"
+    retries = f"{r.rate_limit_retries:,} rate-limit/overload retries"
+    if r.rate_limit_giveups:
+        retries += f", {r.rate_limit_giveups:,} calls gave up"
+    return (
+        f"peak 60s {_peak(r.peak_requests, st.rpm, 'req')}, "
+        f"{_peak(r.peak_input_tokens, st.input_tpm, 'input tok')}, "
+        f"{_peak(r.peak_output_tokens, st.output_tpm, 'output tok')}; {limiter}; {retries}"
+    )
+
+
 def format_summary(s: BatchSummary) -> str:
     verdicts = "  ".join(f"{v}={s.verdicts.get(v, 0)} ({s.verdict_pct(v):.0f}%)" for v in VERDICTS)
     stops = "  ".join(f"{k}={v}" for k, v in sorted(s.stop_reasons.items())) or "-"
@@ -164,6 +192,8 @@ def format_summary(s: BatchSummary) -> str:
         f"{s.avg_tokens:,.0f} per run",
         f"wall time:   {s.wall_s:.1f}s",
     ]
+    if s.rate is not None:
+        lines.append(f"rate:        {format_rate(s.rate)}")
     for run_id, error in s.failures:
         lines.append(f"FAILED       {run_id}: {error}")
     return "\n".join(lines)
@@ -222,6 +252,10 @@ async def run_batch(
             "Pick another --prefix or --seed so run ids stay unique."
         )
 
+    limiter = getattr(backend, "limiter", None)
+    if limiter is not None:
+        limiter.reset_stats()  # peaks and retry counts for this batch only
+
     sem = asyncio.Semaphore(jury_concurrency)
     finished: dict[int, RunRecord] = {}
     problem_counts: dict[int, int] = {}
@@ -263,6 +297,7 @@ async def run_batch(
         failures=sorted(failures),
         wall_s=time.perf_counter() - started,
         problem_counts=[problem_counts[s] for s in seeds if s in finished],
+        rate=limiter.stats() if limiter is not None else None,
     )
     print(format_summary(summary), flush=True)
     return records
@@ -361,6 +396,18 @@ def main(argv: Sequence[str] | None = None) -> list[RunRecord]:
         flush=True,
     )
     print(f"writing to {out_path}", flush=True)
+    limiter = getattr(backend, "limiter", None)
+    if backend.name != "fake" and limiter is not None:
+        st = limiter.settings
+        if limiter.enforce:
+            caps = ", ".join(
+                f"{cap:,.0f} {unit}/min" for cap, unit in zip(st.caps(), ("req", "input tok", "output tok"))
+                if cap is not None
+            )
+            print(f"rate limiter: {st.fraction * 100:.0f}% of the limits -> at most {caps}; "
+                  f"up to {getattr(backend, 'max_concurrency', '?')} calls in flight", flush=True)
+        else:
+            print("rate limiter: off (RATE_LIMIT_FRACTION=0 or no limits set)", flush=True)
     if backend.name == "fake":
         print("note: fake backend, so these runs are marked \"mock\": true (filter them out of real results)",
               flush=True)
