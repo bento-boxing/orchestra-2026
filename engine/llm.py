@@ -218,6 +218,7 @@ class AnthropicBackend:
         self.effort = effort
         self.call_times: list[float] = []  # seconds per call, SDK retries included
         self.retried_responses = 0  # 429 / 529 / 5xx answers seen (the SDK retries them)
+        self.retried_by_status: dict[int, int] = {}
         if client is None:
             client = anthropic.AsyncAnthropic(
                 max_retries=SDK_MAX_RETRIES,
@@ -227,8 +228,13 @@ class AnthropicBackend:
         self._semaphore = asyncio.Semaphore(max_concurrency)
 
     async def _on_response(self, response: Any) -> None:
-        if response.status_code in (429, 529) or response.status_code >= 500:
+        code = response.status_code
+        if code in (429, 529) or code >= 500:
             self.retried_responses += 1
+            self.retried_by_status[code] = self.retried_by_status.get(code, 0) + 1
+            if self.retried_by_status[code] == 1:  # say so the first time each kind appears
+                log.warning("API answered %d (the SDK will retry); further %d answers are counted in the summary",
+                            code, code)
 
     def call_stats(self) -> dict[str, float]:
         """Calls made, average and p90 seconds per call, and retryable error answers seen."""
@@ -238,6 +244,7 @@ class AnthropicBackend:
             "avg_s": sum(times) / len(times) if times else 0.0,
             "p90_s": times[min(len(times) - 1, int(0.9 * len(times)))] if times else 0.0,
             "retried_responses": self.retried_responses,
+            "retried_by_status": dict(sorted(self.retried_by_status.items())),
         }
 
     async def structured(

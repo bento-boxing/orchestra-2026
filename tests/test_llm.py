@@ -280,7 +280,8 @@ def test_real_backend_defaults_and_call_stats(monkeypatch):
     monkeypatch.setenv("ANTHROPIC_API_KEY", "test-key-not-real")
     backend = llm.AnthropicBackend()
     assert backend.client.max_retries == llm.SDK_MAX_RETRIES == 10
-    assert backend.call_stats() == {"calls": 0, "avg_s": 0.0, "p90_s": 0.0, "retried_responses": 0}
+    assert backend.call_stats() == {"calls": 0, "avg_s": 0.0, "p90_s": 0.0, "retried_responses": 0,
+                                    "retried_by_status": {}}
 
     class R:
         def __init__(self, code):
@@ -289,6 +290,7 @@ def test_real_backend_defaults_and_call_stats(monkeypatch):
     for code in (200, 429, 529, 500, 400):
         _asyncio.run(backend._on_response(R(code)))
     assert backend.retried_responses == 3
+    assert backend.call_stats()["retried_by_status"] == {429: 1, 500: 1, 529: 1}
     backend.call_times.extend([1.0, 2.0, 3.0, 4.0, 10.0])
     st = backend.call_stats()
     assert st["calls"] == 5 and st["avg_s"] == 4.0 and st["p90_s"] == 10.0
