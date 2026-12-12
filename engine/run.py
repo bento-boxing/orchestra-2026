@@ -36,7 +36,7 @@ import json
 import os
 import time
 from collections import Counter
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -116,6 +116,10 @@ class BatchSummary:
     total_tokens_out: int = 0
     avg_tokens: float = 0.0
     wall_s: float = 0.0
+    api_calls: int = 0
+    api_avg_s: float = 0.0
+    api_p90_s: float = 0.0
+    retried_responses: int = 0
 
     def verdict_pct(self, verdict: str) -> float:
         return 100.0 * self.verdicts.get(verdict, 0) / self.completed if self.completed else 0.0
@@ -126,9 +130,16 @@ def summarize(
     failures: Sequence[tuple[str, str]] = (),
     wall_s: float = 0.0,
     problem_counts: Sequence[int] | None = None,
+    call_stats: Mapping[str, float] | None = None,
 ) -> BatchSummary:
-    """Batch totals for finished `records` and `(run_id, error)` failures."""
+    """Batch totals for finished `records` and `(run_id, error)` failures.
+    `call_stats` is the backend's `call_stats()` (real backend only)."""
     s = BatchSummary(completed=len(records), failed=len(failures), failures=list(failures), wall_s=wall_s)
+    if call_stats:
+        s.api_calls = int(call_stats["calls"])
+        s.api_avg_s = float(call_stats["avg_s"])
+        s.api_p90_s = float(call_stats["p90_s"])
+        s.retried_responses = int(call_stats["retried_responses"])
     for r in records:
         s.verdicts[r.final_verdict] = s.verdicts.get(r.final_verdict, 0) + 1
         s.stop_reasons[r.stop_reason] = s.stop_reasons.get(r.stop_reason, 0) + 1
@@ -164,6 +175,11 @@ def format_summary(s: BatchSummary) -> str:
         f"{s.avg_tokens:,.0f} per run",
         f"wall time:   {s.wall_s:.1f}s",
     ]
+    if s.api_calls:
+        lines.append(
+            f"calls:       {s.api_calls:,} API calls, {s.api_avg_s:.1f}s average, {s.api_p90_s:.1f}s p90; "
+            f"{s.retried_responses:,} rate-limit/overload/server errors retried"
+        )
     for run_id, error in s.failures:
         lines.append(f"FAILED       {run_id}: {error}")
     return "\n".join(lines)
@@ -263,6 +279,7 @@ async def run_batch(
         failures=sorted(failures),
         wall_s=time.perf_counter() - started,
         problem_counts=[problem_counts[s] for s in seeds if s in finished],
+        call_stats=backend.call_stats() if hasattr(backend, "call_stats") else None,
     )
     print(format_summary(summary), flush=True)
     return records
