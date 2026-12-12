@@ -126,3 +126,13 @@ uv run python -m analysis.playbook --compare data/storm_lake/results/noD2.jsonl 
 Outputs go to `data/storm_lake/results/playbook/` (`--out-dir` to change; `--runs` defaults to `$RESULTS_JSONL`). Credentials as for the engine: `ant auth login`, or `ANTHROPIC_API_KEY` in `.env`. The prompt is about 28K tokens for 20 juries, so one playbook costs roughly $0.30–0.60 (Opus 5.5: $4/M input, $20/M output, thinking included); the script prints the actual tokens and cost.
 
 **Read it with care:** the jurors are simulated from synthetic residents, 20 juries give wide intervals, the case is fictional with simplified law, and segment contrasts are leads (many are tested, so some are chance). It is a preparation aid, not a prediction or legal advice.
+
+## Pitch deck (PDF)
+
+`deck/trial-run.pdf` is built from the site's data, the playbook text and stills from the case film:
+
+```bash
+uv run --with reportlab --with matplotlib --with pillow --with imageio-ffmpeg python deck/make_deck.py
+```
+
+PDF can't play animation, so the film appears as still frames.
