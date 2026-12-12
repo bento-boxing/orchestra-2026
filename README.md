@@ -29,3 +29,12 @@ uv run python -m pipeline.validate   config/storm_lake.toml
 ```
 
 No API keys needed. Seeded, so the same output every time.
+
+## Simulation engine (in progress, `engine/`)
+
+Reads the case (`data/storm_lake/case/night_knock.json`, kept in sync with CASE_FILE.md by the tests) and the residents, and writes runs in the format in [RESULTS_SCHEMA.md](RESULTS_SCHEMA.md). Deliberation settings are in the `[deliberation]` section of `config/storm_lake.toml`; set `JURY_CONFIG` to use another config file.
+
+```bash
+uv sync
+uv run pytest
+```

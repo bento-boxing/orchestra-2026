@@ -1,0 +1,160 @@
+{
+  "schema_version": "1.0",
+  "case_id": "night_knock",
+  "title": "State of Iowa v. Dale Hendricks",
+  "court": "Iowa District Court, Buena Vista County",
+  "disclaimer": "FICTIONAL CASE. All people, events and evidence are invented for a hackathon demo. The venue is real; nothing here describes real residents or real events. Legal framing is simplified and loosely modelled on Iowa homicide and self-defense law.",
+  "source": "CASE_FILE.md. Keep ids and wording in sync with it.",
+  "charge": "Murder in the second degree",
+  "lesser_included": "Involuntary manslaughter",
+  "defense": "Justification (self-defense / defense of home)",
+  "jury_size": 12,
+  "decision_rule": "unanimous",
+
+  "neutral_packet": "On January 17, 2026, during a severe snowstorm, Mateo Reyes, 23, of Storm Lake, was shot and killed on the front porch of a farmhouse north of town. His car had gone into a ditch nearby and his phone had run out of battery. The homeowner, Dale Hendricks, 68, who lived alone, fired a shotgun through his closed front door after calling 911 and shouting a warning. Mr. Hendricks is charged with second-degree murder. He says he believed someone was breaking into his home and that he acted in self-defense. You will hear evidence from both sides. You must decide whether the State has proven beyond a reasonable doubt that he was not justified in using deadly force.",
+
+  "people": [
+    {
+      "role": "defendant",
+      "name": "Dale Hendricks",
+      "age": 68,
+      "background": [
+        "Fourth-generation farmer; the Hendricks family has farmed the same quarter-section north of Storm Lake since 1911.",
+        "Retired; rents most of his cropland to a neighbour. Lives alone. His wife Carol died of cancer in 2024. Two adult children live out of state (Des Moines and Omaha).",
+        "U.S. Army, 1977-1981. Lifelong pheasant and deer hunter. Owns several long guns legally. No criminal record.",
+        "Active in his Lutheran church; regular at a morning coffee group at a cafe in town.",
+        "His farmhouse is about a mile from the nearest occupied house. Sheriff's response time to his address at night is typically 15-25 minutes."
+      ]
+    },
+    {
+      "role": "deceased",
+      "name": "Mateo Reyes",
+      "age": 23,
+      "background": [
+        "Born in Storm Lake in 2002 to parents who moved from Mexico in the 1990s for plant jobs. U.S. citizen.",
+        "Storm Lake High School graduate; played varsity soccer. One year at community college.",
+        "Worked night shift on the sanitation crew at the local meatpacking plant. Saving for an electrician apprenticeship.",
+        "Lived with his parents in town. His girlfriend, Ana Delgado, 22, lives in Alta, a small town about 7 miles east."
+      ],
+      "excluded_from_jury": "A misdemeanor disorderly conduct citation at 19. Ruled inadmissible; the jury does not hear it (see wildcard X6)."
+    }
+  ],
+
+  "agreed_facts": [
+    "On the night of 16-17 January 2026, a winter storm hit Buena Vista County: heavy snow, wind gusts over 35 mph, temperature about 4°F (-16°C).",
+    "Mateo finished his shift and clocked out at 1:31 a.m.",
+    "At 1:38 a.m. he texted Ana: \"leaving now, roads bad, taking the gravel way.\" He took a gravel county road north of town as a shortcut toward Alta.",
+    "At about 1:55 a.m. his car slid into a ditch roughly 0.4 miles from the Hendricks farmhouse. The car could not be driven out. Hazard lights were found switched on; the battery was later found dead.",
+    "Mateo's phone battery was at 0% when recovered. His last outgoing activity was a 1:52 a.m. text to Ana: \"stuck. phone dying. gonna find a house\". The text showed as delivered; Ana was asleep.",
+    "Mateo walked past an unoccupied, dark farmhouse to reach the Hendricks house, where a kitchen light was on.",
+    "The Hendricks porch light was out (burned-out bulb). Dale says he had been meaning to replace it.",
+    "At 2:11:04 a.m. Dale called 911 from his landline. The call lasted 2 minutes 40 seconds.",
+    "At 2:11:47 a.m. (43 seconds into the call) a single shotgun blast is heard on the recording.",
+    "Dale fired one 12-gauge round (buckshot) through the closed front door at about chest height. Mateo was struck in the chest and died on the porch.",
+    "Deputies arrived at 2:31 a.m. Dale was standing in the kitchen, unloaded shotgun on the table. He was cooperative and said: \"I didn't know who it was. I thought they were coming in.\"",
+    "The front door was locked, deadbolted, and showed no pry marks or forced-entry damage.",
+    "Mateo was unarmed. In his pockets: wallet, car keys, dead phone, work gloves, a pocket knife (3-inch folding blade, closed, in his jacket pocket)."
+  ],
+
+  "disputed_facts": [
+    {"id": "F1", "point": "Did Mateo try to open the door?", "prosecution": "No evidence beyond Dale's word. Door undamaged.", "defense": "Dale heard the doorknob rattle \"hard, like someone trying to force it.\""},
+    {"id": "F2", "point": "The footprints", "prosecution": "Prints go to the side window and back to the door: he was looking for someone awake.", "defense": "He was checking whether anyone was home before trying to get in: casing the house."},
+    {"id": "F3", "point": "What Mateo said", "prosecution": "Faint voice on 911 audio sounds like \"please... help...\"", "defense": "Audio is unclear; Dale heard \"open up\" and took it as a demand."},
+    {"id": "F4", "point": "Could Dale see who it was?", "prosecution": "He never looked. He had time to call 911 and shout, but not to look out a window or turn on a light.", "defense": "Porch was pitch dark; through the frosted side glass he saw only \"a big dark shape in a hood.\""},
+    {"id": "F5", "point": "Was the threat imminent?", "prosecution": "A locked, deadbolted door between them; deputies were on the way.", "defense": "Help was 20 minutes away; he was alone, 68, in the middle of nowhere."},
+    {"id": "F6", "point": "Dale's state of mind beforehand", "prosecution": "He had said he'd shoot the next person who came onto his property.", "defense": "That was coffee-shop talk after break-ins, not a plan."}
+  ],
+
+  "evidence": [
+    {"id": "E1", "name": "911 recording (2:40 long)", "description": "Dale: \"There's someone at my door, they're trying to get in... I've got a gun.\" Banging audible. Dale shouts \"Get off my porch! I'm armed!\" A faint voice outside, words unclear. About 5 seconds later, the shot. Dale (shaken): \"Oh God. Oh God.\""},
+    {"id": "E2", "name": "Door and trajectory analysis (state crime lab)", "description": "Shot fired from about 6 feet inside, through the solid wood door at 4'5\" height. Deadbolt engaged. No tool marks. Knob has smeared prints consistent with gloved hands, can't confirm force."},
+    {"id": "E3", "name": "Snow and footprint photos", "description": "One set of prints from the road to the porch, then to the frosted side window, back to the door. Snow on porch heavily disturbed near the door. Wind had partially filled prints by 2:31."},
+    {"id": "E4", "name": "Autopsy (state medical examiner)", "description": "Death from shotgun wounds to the chest. Range consistent with being fired through the door. Blood alcohol 0.00. Trace THC metabolite consistent with use days earlier; not impairing at time of death."},
+    {"id": "E5", "name": "Mateo's car", "description": "In ditch 0.4 mi away, hazards on, battery dead, light jacket in back seat (he was wearing a dark hooded work jacket)."},
+    {"id": "E6", "name": "Phone records", "description": "1:38 \"leaving now\" and 1:52 \"stuck. phone dying. gonna find a house\" texts to Ana."},
+    {"id": "E7", "name": "Plant time records", "description": "Clocked out 1:31 a.m. Supervisor confirms normal shift, no issues."},
+    {"id": "E8", "name": "Sheriff's reports of December break-ins", "description": "Two burglaries at farms within 3 miles of Hendricks in December 2025: tools and a generator taken from outbuildings. No suspects, unsolved. No house was entered while occupied."},
+    {"id": "E9", "name": "Cafe witness statement (Ron Petersen)", "description": "Early January, Dale said at coffee: \"Next one who comes on my place at night isn't leaving.\""},
+    {"id": "E10", "name": "Weather data", "description": "Wind gusts 35+ mph, 4°F, visibility under a quarter mile."},
+    {"id": "E11", "name": "The porch", "description": "Burned-out bulb in porch fixture. Kitchen light on, visible from the road."},
+    {"id": "E12", "name": "Pocket knife", "description": "Closed, in Mateo's jacket pocket. Ordinary work knife used on sanitation crew."}
+  ],
+
+  "witnesses": [
+    {"id": "W1", "name": "Deputy Sarah Kline", "side": "prosecution", "role": "First responding deputy", "testimony": "Scene, Dale's statement, locked door, unloaded gun on table."},
+    {"id": "W2", "name": "Dr. Paul Engstrom", "side": "prosecution", "role": "State medical examiner", "testimony": "Cause of death, tox results (sober), range of shot."},
+    {"id": "W3", "name": "Agent Lisa Tran", "side": "prosecution", "role": "State crime lab", "testimony": "Door, trajectory, footprints, no forced entry."},
+    {"id": "W4", "name": "Ana Delgado", "side": "prosecution", "role": "Girlfriend", "testimony": "His texts, that he was driving to her, who he was. Emotional witness."},
+    {"id": "W5", "name": "Ron Petersen", "side": "prosecution", "role": "Coffee group member, Dale's acquaintance of 30 years", "testimony": "The \"isn't leaving\" remark. A reluctant witness; likes Dale."},
+    {"id": "W6", "name": "Marcus Bell", "side": "prosecution", "role": "Plant night-shift supervisor", "testimony": "Mateo's shift, reliable worker, left normally."},
+    {"id": "W7", "name": "Dale Hendricks", "side": "defense", "role": "Defendant", "testimony": "His account: woke to pounding, saw a dark hooded shape, knob rattling, called 911, warned, believed they were breaking in. Remorseful."},
+    {"id": "W8", "name": "Linda Kowalski", "side": "defense", "role": "Neighbouring farmer, victim of one December break-in", "testimony": "How frightened rural residents were; nobody felt safe."},
+    {"id": "W9", "name": "Jim Halvorsen", "side": "defense", "role": "Retired county sheriff's deputy", "testimony": "Rural response times of 20+ minutes; \"out there, you're on your own.\""},
+    {"id": "W10", "name": "Dr. Karen Moss", "side": "defense", "role": "Audio forensics expert", "testimony": "The voice on 911 can't be reliably interpreted; \"please help\" is speculation."},
+    {"id": "W11", "name": "Rev. Tom Aldrich", "side": "defense", "role": "Dale's pastor", "testimony": "Character: gentle, devastated by Carol's death, never violent."}
+  ],
+
+  "verdict_options": [
+    {
+      "code": "A",
+      "label": "Guilty of Murder in the Second Degree",
+      "elements": [
+        "Dale shot Mateo.",
+        "Mateo died as a result.",
+        "Dale acted with malice aforethought (a fixed purpose or intent to do harm, which may be inferred from using a deadly weapon).",
+        "Dale was not justified."
+      ]
+    },
+    {
+      "code": "B",
+      "label": "Guilty of Involuntary Manslaughter",
+      "elements": [
+        "Dale recklessly fired the gun (consciously disregarding a substantial and unjustifiable risk),",
+        "which unintentionally caused Mateo's death.",
+        "Dale was not justified."
+      ]
+    },
+    {
+      "code": "C",
+      "label": "Not Guilty",
+      "elements": [
+        "Dale was justified if he reasonably believed deadly force was necessary to prevent death or serious injury, or to stop a forcible break-in to his home."
+      ]
+    }
+  ],
+
+  "legal_rules": [
+    "The State must prove each element beyond a reasonable doubt.",
+    "A person in their own home has no duty to retreat.",
+    "If a person reasonably believes someone is unlawfully and forcibly entering their home, the law presumes their fear was reasonable.",
+    "The presumption does not apply if the person on the other side was not actually trying to break in, and a reasonable person would not have believed they were.",
+    "Once the defense raises justification, the State must prove beyond a reasonable doubt that Dale was not justified. Dale does not have to prove he was."
+  ],
+
+  "arguments": [
+    {"id": "P1", "side": "prosecution", "title": "The locked door", "text": "There was a locked, deadbolted door between them. No pry marks. No damage. Mateo was not breaking in. He was knocking.", "relies_on": ["E2", "F1"]},
+    {"id": "P2", "side": "prosecution", "title": "A stranded kid asking for help", "text": "His car was in a ditch. His phone was dying. His last words to his girlfriend were \"gonna find a house\". He walked toward the only light he could see.", "relies_on": ["E5", "E6", "E10", "E11"]},
+    {"id": "P3", "side": "prosecution", "title": "He never looked", "text": "Dale had time to call 911, time to shout a warning, but never once turned on a light or looked out a window to see who it was.", "relies_on": ["E1", "F4"]},
+    {"id": "P4", "side": "prosecution", "title": "He said he would do it", "text": "Weeks earlier, Dale told his friends the next person on his property at night wasn't leaving. On January 17th, he kept that promise.", "relies_on": ["E9", "W5", "F6"]},
+    {"id": "P5", "side": "prosecution", "title": "Help was coming", "text": "Deputies were already on their way. Mateo was outside, Dale was inside behind a locked door. Nothing forced him to fire.", "relies_on": ["E1", "F5"]},
+    {"id": "P6", "side": "prosecution", "title": "\"Please... help...\"", "text": "Listen to the recording. That is not a man threatening anyone. That is a man begging to be let in from the cold.", "relies_on": ["E1", "F3"]},
+    {"id": "P7", "side": "prosecution", "title": "He grew up here", "text": "Mateo was born in Storm Lake. He went to school here. He worked here. He was not a stranger to this town, only to that door.", "relies_on": ["W4", "W6"]},
+    {"id": "D1", "side": "defense", "title": "Alone in the dark", "text": "68 years old, widowed, alone, a mile from anyone, 2 a.m., in a blizzard. Help was 20 minutes away. Put yourself in that house.", "relies_on": ["W8", "W9", "F5"]},
+    {"id": "D2", "side": "defense", "title": "The doorknob", "text": "Dale heard the knob rattling hard. Someone was trying to get in. Under Iowa law, that is what makes fear reasonable.", "relies_on": ["F1"]},
+    {"id": "D3", "side": "defense", "title": "He warned him", "text": "He called 911. He shouted that he was armed. Whoever was outside kept pounding instead of answering.", "relies_on": ["E1"]},
+    {"id": "D4", "side": "defense", "title": "The break-ins were real", "text": "Two farms nearby had been robbed a month earlier. Nobody was ever caught. Fear on those farms wasn't paranoia.", "relies_on": ["E8", "W8"]},
+    {"id": "D5", "side": "defense", "title": "Circling the house", "text": "The footprints go to the window, then back to the door. From inside, that looks exactly like someone checking whether anyone's home before breaking in.", "relies_on": ["E3", "F2"]},
+    {"id": "D6", "side": "defense", "title": "Nobody can say what was said", "text": "The State wants you to hear \"please help\". Their own experts can't say that. Dale heard \"open up\".", "relies_on": ["E1", "W10", "F3"]},
+    {"id": "D7", "side": "defense", "title": "Coffee talk isn't intent", "text": "Every person at that cafe said something like that after the break-ins. Talk isn't a plan. Dale's grief afterwards on the recording, \"Oh God\", tells you who he really is.", "relies_on": ["E9", "E1", "W11"]},
+    {"id": "D8", "side": "defense", "title": "No duty to retreat at home", "text": "Iowa law says a man in his own home doesn't have to wait and find out. He doesn't have to open the door to check.", "relies_on": []}
+  ],
+
+  "wildcards": [
+    {"id": "X1", "fact": "Trace THC in tox report (non-impairing).", "expected_effect": "May reduce sympathy for Mateo among some jurors; prosecution says irrelevant.", "in_evidence": true, "related": ["E4"]},
+    {"id": "X2", "fact": "Pocket knife in jacket (closed).", "expected_effect": "Defense may imply danger; prosecution says ordinary work tool.", "in_evidence": true, "related": ["E12"]},
+    {"id": "X3", "fact": "Dark hooded jacket.", "expected_effect": "Appearance-based fear; cuts both ways.", "in_evidence": true, "related": ["E5"]},
+    {"id": "X4", "fact": "Burned-out porch light.", "expected_effect": "Supports Dale couldn't see; also: he chose not to fix it or use a flashlight.", "in_evidence": true, "related": ["E11"]},
+    {"id": "X5", "fact": "Dale's tearful demeanour on the stand.", "expected_effect": "Sympathy for the defendant.", "in_evidence": true, "related": ["W7"]},
+    {"id": "X6", "fact": "Mateo's prior disorderly conduct citation at 19 (shouting match outside a bar, paid a fine).", "expected_effect": "Only for \"what if the judge had let this in\" experiments.", "in_evidence": false, "related": []}
+  ]
+}
