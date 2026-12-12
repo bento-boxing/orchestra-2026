@@ -127,12 +127,13 @@ Outputs go to `data/storm_lake/results/playbook/` (`--out-dir` to change; `--run
 
 **Read it with care:** the jurors are simulated from synthetic residents, 20 juries give wide intervals, the case is fictional with simplified law, and segment contrasts are leads (many are tested, so some are chance). It is a preparation aid, not a prediction or legal advice.
 
-## Pitch deck (PDF)
+## Story as a PDF
 
-`deck/trial-run.pdf` is built from the site's data, the playbook text and stills from the case film:
+`deck/trial-run.pdf` is the website's Story, one page per chapter, plus a page of the Studio's Live view. With `npm run dev` running in `web/`:
 
 ```bash
-uv run --with reportlab --with matplotlib --with pillow --with imageio-ffmpeg python deck/make_deck.py
+uv run --with playwright --with pillow python -m playwright install --with-deps chromium-headless-shell
+uv run --with playwright --with pillow python scripts/story_pdf.py http://localhost:5173/ deck/trial-run.pdf /tmp/story_shots
 ```
 
-PDF can't play animation, so the film appears as still frames.
+PDF can't play animation, so each page is a still of the chapter.
