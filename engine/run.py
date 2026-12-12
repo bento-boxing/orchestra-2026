@@ -22,6 +22,10 @@ Examples (from the repo root, or any directory):
     # shorter deliberation, 4 juries at a time
     uv run python -m engine.run --n 8 --max-rounds 3 --jury-concurrency 4
 
+    # watch juries as they run (--live=deliberation: only rounds and the stop line;
+    # --live-run ID: only one jury; --live-jsonl PATH: also append events as JSON lines)
+    uv run python -m engine.run --n 1 --backend fake --out /tmp/mock_runs.jsonl --live
+
 Settings come from `.env` (see `.env.example`); real environment variables win over
 `.env`. Paths in environment variables are relative to the repo root; a path given
 with `--out` is relative to the current directory.
@@ -35,11 +39,11 @@ import dataclasses
 import json
 import os
 import time
-from collections import Counter
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from engine.live import LIVE_MODES, LiveView
 from engine.results import RunRecord, append_run, check_run, mark_invalid
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -116,6 +120,11 @@ class BatchSummary:
     total_tokens_out: int = 0
     avg_tokens: float = 0.0
     wall_s: float = 0.0
+    api_calls: int = 0
+    api_avg_s: float = 0.0
+    api_p90_s: float = 0.0
+    retried_responses: int = 0
+    retried_by_status: dict[int, int] = field(default_factory=dict)
 
     def verdict_pct(self, verdict: str) -> float:
         return 100.0 * self.verdicts.get(verdict, 0) / self.completed if self.completed else 0.0
@@ -126,9 +135,17 @@ def summarize(
     failures: Sequence[tuple[str, str]] = (),
     wall_s: float = 0.0,
     problem_counts: Sequence[int] | None = None,
+    call_stats: Mapping[str, float] | None = None,
 ) -> BatchSummary:
-    """Batch totals for finished `records` and `(run_id, error)` failures."""
+    """Batch totals for finished `records` and `(run_id, error)` failures.
+    `call_stats` is the backend's `call_stats()` (real backend only)."""
     s = BatchSummary(completed=len(records), failed=len(failures), failures=list(failures), wall_s=wall_s)
+    if call_stats:
+        s.api_calls = int(call_stats["calls"])
+        s.api_avg_s = float(call_stats["avg_s"])
+        s.api_p90_s = float(call_stats["p90_s"])
+        s.retried_responses = int(call_stats["retried_responses"])
+        s.retried_by_status = dict(call_stats.get("retried_by_status") or {})
     for r in records:
         s.verdicts[r.final_verdict] = s.verdicts.get(r.final_verdict, 0) + 1
         s.stop_reasons[r.stop_reason] = s.stop_reasons.get(r.stop_reason, 0) + 1
@@ -164,6 +181,13 @@ def format_summary(s: BatchSummary) -> str:
         f"{s.avg_tokens:,.0f} per run",
         f"wall time:   {s.wall_s:.1f}s",
     ]
+    if s.api_calls:
+        lines.append(
+            f"calls:       {s.api_calls:,} API calls, {s.api_avg_s:.1f}s average, {s.api_p90_s:.1f}s p90; "
+            f"{s.retried_responses:,} rate-limit/overload/server errors retried"
+            + (" (" + ", ".join(f"{c}: {n:,}" for c, n in sorted(s.retried_by_status.items())) + ")"
+               if s.retried_by_status else "")
+        )
     for run_id, error in s.failures:
         lines.append(f"FAILED       {run_id}: {error}")
     return "\n".join(lines)
@@ -199,11 +223,13 @@ async def run_batch(
     arguments_removed: Sequence[str] = (),
     wildcards: Sequence[str] = (),
     jury_concurrency: int,
+    on_event=None,
 ) -> list[RunRecord]:
     """Run `n` juries (seeds base_seed..base_seed+n-1), appending each as it finishes.
 
     Returns the finished runs in seed order. Raises RunIdConflict (before running
-    anything) if any run id it would write is already in `out_path`.
+    anything) if any run id it would write is already in `out_path`. `on_event` is
+    passed to every run_jury (live events, see engine/events.py).
     """
     from engine.jury import RunOptions, run_jury
 
@@ -228,6 +254,7 @@ async def run_batch(
     failures: list[tuple[str, str]] = []
     done = 0
     started = time.perf_counter()
+    live = {"on_event": on_event} if on_event is not None else {}
 
     async def one(seed: int) -> None:
         nonlocal done
@@ -240,7 +267,7 @@ async def run_batch(
         )
         try:
             async with sem:
-                record = await run_jury(case, residents, backend, settings, options)
+                record = await run_jury(case, residents, backend, settings, options, **live)
             problems = check_run(record)
             mark_invalid(record)
             append_run(out_path, record)
@@ -263,6 +290,7 @@ async def run_batch(
         failures=sorted(failures),
         wall_s=time.perf_counter() - started,
         problem_counts=[problem_counts[s] for s in seeds if s in finished],
+        call_stats=backend.call_stats() if hasattr(backend, "call_stats") else None,
     )
     print(format_summary(summary), flush=True)
     return records
@@ -292,6 +320,21 @@ def build_parser() -> argparse.ArgumentParser:
         help=f"max juries at once (default env {JURY_CONCURRENCY_ENV_VAR} or {DEFAULT_JURY_CONCURRENCY})",
     )
     p.add_argument("--max-rounds", type=int, help="override deliberation max_rounds from the config")
+    p.add_argument(
+        "--live",
+        nargs="?",
+        const="all",
+        choices=LIVE_MODES,
+        help="print what each juror says and decides as it happens: 'all' (default) or "
+        "'deliberation' (rounds and the stop line only)",
+    )
+    p.add_argument("--live-run", metavar="RUN_ID", help="with --live / --live-jsonl: only this run id's events")
+    p.add_argument(
+        "--live-jsonl",
+        metavar="PATH",
+        help="also append each live event as one JSON line to PATH (unstable format, "
+        "not runs.jsonl and not part of RESULTS_SCHEMA)",
+    )
     return p
 
 
@@ -311,11 +354,15 @@ def main(argv: Sequence[str] | None = None) -> list[RunRecord]:
         parser.error("--n must be >= 1")
     if args.backend:
         os.environ["LLM_BACKEND"] = args.backend
+    if args.live_run and not (args.live or args.live_jsonl):
+        parser.error("--live-run needs --live or --live-jsonl")
 
     if args.out:
         out_path = Path(args.out)
     else:
         out_path = _resolve_repo_path(os.environ.get(RESULTS_ENV_VAR, "").strip() or DEFAULT_RESULTS)
+    if args.live_jsonl and Path(args.live_jsonl).resolve() == out_path.resolve():
+        parser.error("--live-jsonl must be a different file from the results file")
 
     if args.jury_concurrency is not None:
         jury_concurrency = args.jury_concurrency
@@ -371,6 +418,11 @@ def main(argv: Sequence[str] | None = None) -> list[RunRecord]:
             flush=True,
         )
 
+    live = (
+        LiveView(args.live, run_id=args.live_run, jsonl_path=args.live_jsonl)
+        if args.live or args.live_jsonl
+        else None
+    )
     try:
         return asyncio.run(
             run_batch(
@@ -385,10 +437,14 @@ def main(argv: Sequence[str] | None = None) -> list[RunRecord]:
                 arguments_removed=tuple(args.remove),
                 wildcards=tuple(args.wildcard),
                 jury_concurrency=jury_concurrency,
+                on_event=live,
             )
         )
     except RunIdConflict as exc:
         raise SystemExit(f"error: {exc}") from None
+    finally:
+        if live is not None:
+            live.close()
 
 
 if __name__ == "__main__":

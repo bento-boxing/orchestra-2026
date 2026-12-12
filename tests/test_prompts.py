@@ -5,10 +5,12 @@ from pathlib import Path
 import pytest
 
 from engine.case import Case, load_case
+from engine.persona import BAND_LOW_MAX, BAND_MID_MAX
 from engine.prompts import (
     Block,
     JurorMeasurement,
     JurorStatement,
+    Position,
     SpokenTurn,
     Standing,
     argument_prompt,
@@ -17,6 +19,7 @@ from engine.prompts import (
     gut_prompt,
     listener_prompt,
     persona_block,
+    persuadability_note,
     speaker_prompt,
     system_for,
 )
@@ -45,6 +48,8 @@ RECENT = [
     SpokenTurn(turn_id="t-02", round=1, seat=1, text="Juror 4, coffee talk isn't a plan."),
     SpokenTurn(turn_id="t-03", round=2, seat=9, text="I keep coming back to the locked door."),
 ]
+PREV = Position(verdict="B", leaning=35, confidence=62, reason="Reckless, but I can't see malice.")
+UPD = dict(previous=PREV, persuadability=50)
 
 
 # --- base blocks -----------------------------------------------------------
@@ -127,7 +132,7 @@ def test_persona_and_system_for(case):
 
 
 def test_argument_prompt_order_and_scope(case):
-    text = argument_prompt(case, ["D3", "P2"])
+    text = argument_prompt(case, ["D3", "P2"], **UPD)
     assert text.index("[D3]") < text.index("[P2]")
     assert case.argument("D3").text in text and case.argument("P2").text in text
     assert 'just heard [P2]' in text
@@ -137,13 +142,13 @@ def test_argument_prompt_order_and_scope(case):
 
 def test_argument_prompt_rejects_bad_input(case):
     with pytest.raises(ValueError):
-        argument_prompt(case, [])
+        argument_prompt(case, [], **UPD)
     with pytest.raises(KeyError):
-        argument_prompt(case, ["P99"])
+        argument_prompt(case, ["P99"], **UPD)
 
 
 def test_speaker_prompt_has_context(case):
-    text = speaker_prompt(2, STANDINGS, RECENT, seat=9)
+    text = speaker_prompt(2, STANDINGS, RECENT, seat=9, **UPD)
     for s in STANDINGS:
         assert f"Juror {s.seat}" in text and s.reason in text
     assert "leaning +70" in text and "leaning -60" in text
@@ -154,7 +159,7 @@ def test_speaker_prompt_has_context(case):
 
 
 def test_listener_prompt_lists_speakers(case):
-    text = listener_prompt(2, STANDINGS, RECENT, seat=1, speaker_seats=[4, 9])
+    text = listener_prompt(2, STANDINGS, RECENT, seat=1, speaker_seats=[4, 9], **UPD)
     for s in STANDINGS:
         assert s.reason in text
     for t in RECENT:
@@ -164,7 +169,7 @@ def test_listener_prompt_lists_speakers(case):
 
 
 def test_empty_recent_turns():
-    text = speaker_prompt(1, STANDINGS, [], seat=4)
+    text = speaker_prompt(1, STANDINGS, [], seat=4, **UPD)
     assert "Nobody has spoken yet" in text
 
 
@@ -175,9 +180,9 @@ def _all_prompt_text(case: Case) -> str:
             _text(base_blocks(case, include_trial=True, wildcards_admitted=["X6"])),
             gut_prompt(),
             evidence_prompt(),
-            argument_prompt(case, [a.id for a in case.arguments]),
-            speaker_prompt(1, STANDINGS, RECENT, seat=4),
-            listener_prompt(1, STANDINGS, RECENT, seat=1, speaker_seats=[4]),
+            argument_prompt(case, [a.id for a in case.arguments], **UPD),
+            speaker_prompt(1, STANDINGS, RECENT, seat=4, **UPD),
+            listener_prompt(1, STANDINGS, RECENT, seat=1, speaker_seats=[4], **UPD),
         ]
     )
 
@@ -269,22 +274,107 @@ def test_report_rules_list_fields_in_schema_order(case):
 def test_report_rules_have_anchors(case):
     section = _report_section(case)
     for anchor in (
-        "-100: certain he is not guilty",
-        "-60: fairly sure he is not guilty",
+        "-100: certain the defendant is not guilty",
+        "-60: fairly sure the defendant is not guilty",
         "-25: leaning toward not guilty, but unsure",
         "0: genuinely torn",
         "+25: leaning toward a guilty verdict, but unsure",
-        "+60: fairly sure he is guilty of something",
-        "+100: certain he is guilty of murder in the second degree",
+        "+60: fairly sure the defendant is guilty of something",
+        "+100: certain the defendant is guilty of Murder in the Second Degree (A)",
     ):
         assert anchor in section, anchor
     assert "not just round numbers" in section
-    assert "recklessness but not of malice would choose B with a moderate positive leaning" in section
-    assert "C goes with a negative leaning" in section
+    assert (
+        "Your verdict and leaning should agree. A positive leaning goes with a guilty verdict (A or B)"
+    ) in section
+    assert (
+        "A negative leaning, or a leaning near 0 when you find the prosecution has not proven its "
+        "case, goes with C (Not Guilty)."
+    ) in section
     assert (
         "Your position should reflect your own life, values and reading of the evidence. "
         "Different jurors can reasonably reach very different numbers."
     ) in section
+
+
+def test_report_rules_have_no_worked_example_for_one_verdict(case):
+    section = _report_section(case)
+    for v in case.verdict_options:  # element text is case data; check only the template
+        for el in v.elements:
+            section = section.replace(el, "")
+    section = section.lower()
+    assert "recklessness but not of malice" not in section
+    assert "would choose" not in section
+    assert "moderate positive leaning" not in section
+    assert " he " not in section and "certain he" not in section
+
+
+def test_every_verdict_option_described_the_same_way(case):
+    section = _report_section(case)
+    intros = []
+    for v in case.verdict_options:
+        intro = f"  - {v.code} ({v.label}): choose this if you find that all of these are true:\n"
+        assert section.count(intro) == 1, v.code
+        body = section[section.index(intro) + len(intro) :]
+        for el in v.elements:
+            assert body.startswith(f"      - {el}\n"), (v.code, el)
+            body = body[len(f"      - {el}\n") :]
+        # the same template with code and label swapped out
+        intros.append(intro.replace(v.code, "<code>", 1).replace(v.label, "<label>", 1))
+    assert len(set(intros)) == 1
+    codes = [section.index(f"  - {v.code} (") for v in sorted(case.verdict_options, key=lambda v: v.code)]
+    assert codes == sorted(codes)
+
+
+def test_rules_block_follows_the_case(case):
+    data = case.model_dump()
+    data.update(
+        court="Superior Court of Elsewhere",
+        title="People v. Riley Quinn",
+        charge="Arson",
+        neutral_packet="A barn burned down one night.",
+    )
+    data["verdict_options"] = [
+        {"code": "A", "label": "Guilty of Arson in the First Degree", "elements": ["Riley set the fire.", "The barn was occupied."]},
+        {"code": "B", "label": "Guilty of Reckless Burning", "elements": ["Riley recklessly started a fire."]},
+        {"code": "C", "label": "Not Guilty", "elements": ["Riley did not start the fire."]},
+    ]
+    other = Case.model_validate(data)
+    text = base_blocks(other, include_trial=False)[0].text
+    assert "You are a juror in the Superior Court of Elsewhere, in the case of People v. Riley Quinn." in text
+    assert "The charge is arson." in text
+    for v in other.verdict_options:
+        assert f"{v.code} ({v.label}): choose this if" in text
+        for el in v.elements:
+            assert el in text
+    assert "+100: certain the defendant is guilty of Arson in the First Degree (A)" in text
+    assert "goes with C (Not Guilty)" in text
+    for gone in ("Storm Lake", "Murder", "Buena Vista", "Manslaughter", "Dale", "Iowa District"):
+        assert gone not in text, gone
+    assert base_blocks(other, include_trial=False) == base_blocks(Case.model_validate(data), include_trial=False)
+
+
+def test_prompts_source_has_no_case_specific_text():
+    src = (ROOT / "engine" / "prompts.py").read_text(encoding="utf-8")
+    for word in ("Storm Lake", "Iowa", "Buena Vista", "Dale", "Mateo", "Hendricks", "Reyes"):
+        assert word not in src, word
+    assert not re.search(r"murder|manslaughter", src, re.IGNORECASE)
+    assert not re.search(r"\b(he|him|his)\b", src, re.IGNORECASE)
+    assert not re.search(r"\bthe State\b", src)
+
+
+def test_deliberation_rule_is_balanced(case):
+    text = base_blocks(case, include_trial=False)[0].text
+    assert "listen with an open mind" not in text
+    assert "Never give up an honest conviction" not in text
+    for phrase in (
+        "with a view to reaching agreement, if you can do so without violating your individual judgment",
+        "Decide the case for yourself, but only after impartially considering the evidence with the other jurors",
+        "Do not hesitate to re-examine your own views and change your opinion if you are convinced it is wrong",
+        "do not give up your honest belief about the evidence solely because of the opinion of the other jurors, "
+        "or just to return a verdict",
+    ):
+        assert phrase in text, phrase
 
 
 def test_report_rules_in_trial_prefix_too(case):
@@ -296,11 +386,62 @@ def test_position_prompts_ask_reason_first(case):
     for text in (
         gut_prompt(),
         evidence_prompt(),
-        argument_prompt(case, ["P1"]),
-        speaker_prompt(1, STANDINGS, RECENT, seat=4),
-        listener_prompt(1, STANDINGS, RECENT, seat=1, speaker_seats=[4]),
+        argument_prompt(case, ["P1"], **UPD),
+        speaker_prompt(1, STANDINGS, RECENT, seat=4, **UPD),
+        listener_prompt(1, STANDINGS, RECENT, seat=1, speaker_seats=[4], **UPD),
     ):
         assert "First give your reason, then your verdict" in text
+
+
+def test_update_prompts_end_with_previous_position(case):
+    for text, before in (
+        (argument_prompt(case, ["D3", "P2"], **UPD), "this argument"),
+        (speaker_prompt(2, STANDINGS, RECENT, seat=9, **UPD), "this round"),
+        (listener_prompt(2, STANDINGS, RECENT, seat=1, speaker_seats=[4], **UPD), "this round"),
+    ):
+        tail = (
+            f"Your position before {before} was: verdict B, leaning +35, confidence 62. "
+            'Your reason then: "Reckless, but I can\'t see malice."\n'
+        )
+        assert tail in text
+        assert "Report your updated position; it may stay the same." in text
+        assert text.endswith(persuadability_note(50))
+        # the per-juror part comes last, after everything shared between jurors
+        assert text.index(tail) > text.index("First give your reason")
+    arg = argument_prompt(case, ["D3", "P2"], **UPD)
+    assert "Has this argument changed it?" in arg
+    assert arg.index("[P2]") < arg.index("Your position before this argument")
+
+
+def test_previous_position_values_vary(case):
+    text = argument_prompt(
+        case, ["P1"], previous=Position(verdict="C", leaning=-7, confidence=3, reason=""), persuadability=50
+    )
+    assert "verdict C, leaning -7, confidence 3. Your reason then: (none given)" in text
+    zero = argument_prompt(case, ["P1"], previous=Position("A", 0, 50, "x"), persuadability=50)
+    assert "leaning 0," in zero
+
+
+def test_persuadability_line_by_band(case):
+    low, mid, high = (persuadability_note(x) for x in (0, 50, 100))
+    assert len({low, mid, high}) == 3
+    assert persuadability_note(BAND_LOW_MAX) == low and persuadability_note(BAND_LOW_MAX + 1) == mid
+    assert persuadability_note(BAND_MID_MAX) == mid and persuadability_note(BAND_MID_MAX + 1) == high
+    assert "hard to move" in low and "something concrete" in low and "small shifts" in low
+    assert "good reason, not because of pressure" in mid
+    assert "open to persuasion" in high
+    for note in (low, mid, high):  # neutral about direction
+        assert not re.search(r"guilty|acquit|convict|prosecution|defense", note, re.IGNORECASE)
+    for p, note in ((10, low), (50, mid), (90, high)):
+        assert argument_prompt(case, ["P1"], previous=PREV, persuadability=p).endswith(note)
+        assert speaker_prompt(1, STANDINGS, RECENT, seat=4, previous=PREV, persuadability=p).endswith(note)
+        assert listener_prompt(1, STANDINGS, RECENT, seat=1, speaker_seats=[4], previous=PREV, persuadability=p).endswith(note)
+
+
+def test_persuadability_not_in_base_or_persona(case):
+    text = _text(system_for(case, "You are 52.", 3, include_trial=True))
+    for p in (10, 50, 90):
+        assert persuadability_note(p) not in text
 
 
 def test_models_parse():

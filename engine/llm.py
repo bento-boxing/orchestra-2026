@@ -23,6 +23,7 @@ import logging
 import os
 import random
 import re
+import time
 import types
 from dataclasses import dataclass
 from typing import Any, Generic, Literal, Protocol, TypeVar, Union, get_args, get_origin
@@ -48,7 +49,10 @@ CACHE_WRITE_MULTIPLIER = 1.25
 
 DEFAULT_MODEL = "claude-haiku-5-5"
 DEFAULT_EFFORT = "low"
-DEFAULT_CONCURRENCY = 16
+DEFAULT_CONCURRENCY = 50
+# The SDK waits out 429/529/5xx answers itself (honouring retry-after) before we see an error;
+# generous retries mean hitting a rate limit slows a batch down instead of producing invalid data.
+SDK_MAX_RETRIES = 10
 # Haiku 5.5 accepts thinking={"type": "disabled"} only at these effort levels.
 EFFORTS_WITH_THINKING_DISABLED = ("low", "medium", "high")
 
@@ -212,8 +216,36 @@ class AnthropicBackend:
             raise ValueError(f"MAX_CONCURRENCY must be >= 1, got {max_concurrency}")
         self.model = model
         self.effort = effort
-        self.client = client if client is not None else anthropic.AsyncAnthropic(max_retries=5)
+        self.call_times: list[float] = []  # seconds per call, SDK retries included
+        self.retried_responses = 0  # 429 / 529 / 5xx answers seen (the SDK retries them)
+        self.retried_by_status: dict[int, int] = {}
+        if client is None:
+            client = anthropic.AsyncAnthropic(
+                max_retries=SDK_MAX_RETRIES,
+                http_client=anthropic.DefaultAsyncHttpxClient(event_hooks={"response": [self._on_response]}),
+            )
+        self.client = client
         self._semaphore = asyncio.Semaphore(max_concurrency)
+
+    async def _on_response(self, response: Any) -> None:
+        code = response.status_code
+        if code in (429, 529) or code >= 500:
+            self.retried_responses += 1
+            self.retried_by_status[code] = self.retried_by_status.get(code, 0) + 1
+            if self.retried_by_status[code] == 1:  # say so the first time each kind appears
+                log.warning("API answered %d (the SDK will retry); further %d answers are counted in the summary",
+                            code, code)
+
+    def call_stats(self) -> dict[str, float]:
+        """Calls made, average and p90 seconds per call, and retryable error answers seen."""
+        times = sorted(self.call_times)
+        return {
+            "calls": len(times),
+            "avg_s": sum(times) / len(times) if times else 0.0,
+            "p90_s": times[min(len(times) - 1, int(0.9 * len(times)))] if times else 0.0,
+            "retried_responses": self.retried_responses,
+            "retried_by_status": dict(sorted(self.retried_by_status.items())),
+        }
 
     async def structured(
         self,
@@ -227,7 +259,11 @@ class AnthropicBackend:
         request = build_request(self.model, self.effort, system, user, max_tokens, output_model)
         try:
             async with self._semaphore:
-                response = await self.client.messages.create(**request)
+                started = time.monotonic()
+                try:
+                    response = await self.client.messages.create(**request)
+                finally:
+                    self.call_times.append(time.monotonic() - started)
         except anthropic.RateLimitError as e:
             return self._failed(f"rate_limit: {e.message}")
         except anthropic.APIStatusError as e:

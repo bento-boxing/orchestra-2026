@@ -6,8 +6,9 @@ Flow (see the schema's "Simulation flow"):
 2. Gut reaction to the neutral packet: one call per juror.
 3. Trial (facts, evidence, witnesses, legal rules, admitted wildcards): one call per juror.
 4. Arguments, in this run's shuffled order: one call per juror per argument, each call
-   carrying only the arguments heard so far. All of these are independent, so they are
-   issued together.
+   carrying the arguments heard so far and the juror's own position before this argument
+   (their previous measurement), so each juror's calls run in order; jurors run in
+   parallel with each other.
 5. Deliberation rounds. Each round, speakers are picked afresh from everyone's latest
    position (`rules.pick_speakers`: speakers rotate, every verdict group is heard),
    speak one after another (each hears the previous), then everyone else listens,
@@ -23,6 +24,8 @@ never crashes the run: the juror's previous position is carried forward with
 `valid: false` and the call's error.
 
 Nothing here writes files; the batch CLI (`engine/run.py`) appends the record.
+`on_event` (optional) receives live events as the run goes (`engine/events.py`); it
+only observes, so the record is the same with or without it.
 """
 
 from __future__ import annotations
@@ -37,11 +40,26 @@ from pydantic import BaseModel
 
 from engine import rules
 from engine.case import Case
+from engine.events import (
+    Emitter,
+    EventCallback,
+    JuryDrawn,
+    MeasurementTaken,
+    PhaseStarted,
+    RoundEnded,
+    RoundStarted,
+    RunStopped,
+    SeatInfo,
+    SpeakerStatement,
+    describe_resident,
+    tally,
+)
 from engine.llm import Block, LLMBackend, LLMResult, Usage
 from engine.persona import Persona, Resident, build_persona, excluded_reason
 from engine.prompts import (
     JurorMeasurement,
     JurorStatement,
+    Position,
     SpokenTurn,
     Standing,
     argument_prompt,
@@ -64,7 +82,7 @@ from engine.results import (
 )
 from engine.settings import DeliberationSettings
 
-PROMPT_VERSION = "v2"
+PROMPT_VERSION = "v3"
 
 MEASUREMENT_MAX_TOKENS = 400
 STATEMENT_MAX_TOKENS = 600
@@ -101,6 +119,14 @@ class _Juror:
         return ms[-1] if ms else None
 
 
+def _position(juror: _Juror) -> Position:
+    """The juror's position before their next call: their latest measurement."""
+    m = juror.latest
+    if m is None:
+        return Position(_DEFAULT_VERDICT, _DEFAULT_LEANING, _DEFAULT_CONFIDENCE, "")
+    return Position(verdict=m.verdict, leaning=m.leaning, confidence=m.confidence, reason=m.reason)
+
+
 class _Run:
     """State for one jury run: the jurors, turns and token usage."""
 
@@ -110,8 +136,11 @@ class _Run:
         backend: LLMBackend,
         settings: DeliberationSettings,
         options: RunOptions,
+        events: Emitter | None = None,
     ) -> None:
         self.case = case
+        self.events = events  # None: no live events (and no work to build them)
+        self._args_started: set[str] = set()
         self.backend = backend
         self.settings = settings
         self.options = options
@@ -180,11 +209,12 @@ class _Run:
         pos: int | None = None,
         round_: int | None = None,
         influenced_by: str | None = None,
+        role: str | None = None,
     ) -> Measurement:
         """Append one measurement to the juror from a call result (or carry forward on failure)."""
         out = result.output
+        prev = juror.latest
         if out is None:
-            prev = juror.latest
             m = Measurement(
                 phase=phase,
                 trigger=trigger,
@@ -219,11 +249,43 @@ class _Run:
                 influenced_by=influenced_by,
             )
         juror.record.measurements.append(m)
+        if self.events is not None:
+            self.events.emit(self._measurement_event(juror, m, prev, role))
         return m
+
+    def _measurement_event(
+        self, juror: _Juror, m: Measurement, prev: Measurement | None, role: str | None
+    ) -> MeasurementTaken:
+        moved_by = next((j.seat for j in self.jurors if j.rid == m.influenced_by), None) if m.influenced_by else None
+        return MeasurementTaken(
+            run_id=self.options.run_id,
+            seat=juror.seat,
+            resident_id=juror.rid,
+            phase=m.phase,
+            trigger=m.trigger,
+            pos=m.pos,
+            round=m.round,
+            role=role,
+            verdict=m.verdict,
+            leaning=m.leaning,
+            confidence=m.confidence,
+            reason=m.reason,
+            prev_verdict=prev.verdict if prev else None,
+            prev_leaning=prev.leaning if prev else None,
+            leaning_delta=m.leaning - prev.leaning if prev else None,
+            verdict_changed=prev is not None and m.verdict != prev.verdict,
+            influenced_by=m.influenced_by,
+            influenced_by_seat=moved_by,
+            question=m.question,
+            valid=m.valid is not False,
+            error=m.error,
+        )
 
     # ------------------------------------------------------------------ phases
 
     async def gut(self) -> None:
+        if self.events is not None:
+            self.events.emit(PhaseStarted(run_id=self.options.run_id, phase="gut", trigger=GUT_TRIGGER))
         user = gut_prompt()
         results = await asyncio.gather(
             *(
@@ -242,6 +304,8 @@ class _Run:
             self._record(j, res, phase="gut", trigger=GUT_TRIGGER)
 
     async def trial(self) -> None:
+        if self.events is not None:
+            self.events.emit(PhaseStarted(run_id=self.options.run_id, phase="evidence", trigger=EVIDENCE_TRIGGER))
         user = evidence_prompt()
         results = await asyncio.gather(
             *(
@@ -262,25 +326,42 @@ class _Run:
     async def arguments(self, order: Sequence[str]) -> None:
         if not order:
             return
-        prompts = [argument_prompt(self.case, order[:k]) for k in range(1, len(order) + 1)]
-        systems = {j.rid: self._system(j, include_trial=True) for j in self.jurors}
-        calls = [
-            self._call(
-                j,
-                systems[j.rid],
-                prompts[k],
+        await asyncio.gather(*(self._juror_arguments(j, order) for j in self.jurors))
+
+    async def _juror_arguments(self, juror: _Juror, order: Sequence[str]) -> None:
+        """One juror's argument calls, in order: each starts from the previous result
+        (a failed call carries the previous position forward, and the next call uses it)."""
+        system = self._system(juror, include_trial=True)
+        for k, arg_id in enumerate(order):
+            if self.events is not None and arg_id not in self._args_started:
+                self._args_started.add(arg_id)  # announced once, by the first juror to reach it
+                arg = next(a for a in self.case.arguments if a.id == arg_id)
+                self.events.emit(
+                    PhaseStarted(
+                        run_id=self.options.run_id,
+                        phase="argument",
+                        trigger=arg_id,
+                        pos=k + 1,
+                        of=len(order),
+                        title=arg.title,
+                        side=arg.side,
+                    )
+                )
+            user = argument_prompt(
+                self.case,
+                order[: k + 1],
+                previous=_position(juror),
+                persuadability=juror.persona.persuadability,
+            )
+            res = await self._call(
+                juror,
+                system,
+                user,
                 JurorMeasurement,
                 max_tokens=MEASUREMENT_MAX_TOKENS,
-                seed_key=self._seed_key(j, "argument", arg_id, 0),
+                seed_key=self._seed_key(juror, "argument", arg_id, 0),
             )
-            for j in self.jurors
-            for k, arg_id in enumerate(order)
-        ]
-        results = await asyncio.gather(*calls)
-        it = iter(results)
-        for j in self.jurors:
-            for k, arg_id in enumerate(order):
-                self._record(j, next(it), phase="argument", trigger=arg_id, pos=k + 1)
+            self._record(juror, res, phase="argument", trigger=arg_id, pos=k + 1)
 
     def standings(self) -> list[Standing]:
         out = []
@@ -298,7 +379,14 @@ class _Run:
         spoke: list[_Juror] = []
 
         for sp in speakers:
-            user = speaker_prompt(round_, self.standings(), self.spoken[-RECENT_TURNS:], sp.seat)
+            user = speaker_prompt(
+                round_,
+                self.standings(),
+                self.spoken[-RECENT_TURNS:],
+                sp.seat,
+                previous=_position(sp),
+                persuadability=sp.persona.persuadability,
+            )
             turn_id = f"t-{len(self.turns) + 1:02d}"
             res = await self._call(
                 sp,
@@ -320,10 +408,29 @@ class _Run:
                 )
                 self.spoken.append(SpokenTurn(turn_id=turn_id, round=round_, seat=sp.seat, text=res.output.text))
                 spoke.append(sp)
-                self._record(sp, res, phase="deliberation", trigger=turn_id, round_=round_)
+                prev = sp.latest
+                m = self._record(sp, res, phase="deliberation", trigger=turn_id, round_=round_, role="speaker")
+                if self.events is not None:
+                    self.events.emit(
+                        SpeakerStatement(
+                            run_id=self.options.run_id,
+                            round=round_,
+                            turn_id=turn_id,
+                            seat=sp.seat,
+                            resident_id=sp.rid,
+                            text=res.output.text,
+                            verdict=m.verdict,
+                            leaning=m.leaning,
+                            confidence=m.confidence,
+                            prev_verdict=prev.verdict if prev else None,
+                            leaning_delta=m.leaning - prev.leaning if prev else None,
+                        )
+                    )
             else:
                 # No turn recorded; the measurement points at the latest real turn (if any).
-                self._record(sp, res, phase="deliberation", trigger=self._last_turn_id(), round_=round_)
+                self._record(
+                    sp, res, phase="deliberation", trigger=self._last_turn_id(), round_=round_, role="speaker"
+                )
 
         if not listeners:
             return
@@ -337,7 +444,15 @@ class _Run:
                 self._call(
                     j,
                     systems[j.rid],
-                    listener_prompt(round_, standings, recent, j.seat, speaker_seats),
+                    listener_prompt(
+                        round_,
+                        standings,
+                        recent,
+                        j.seat,
+                        speaker_seats,
+                        previous=_position(j),
+                        persuadability=j.persona.persuadability,
+                    ),
                     JurorMeasurement,
                     max_tokens=MEASUREMENT_MAX_TOKENS,
                     seed_key=self._seed_key(j, "deliberation", trigger, round_),
@@ -349,7 +464,13 @@ class _Run:
             seat = getattr(res.output, "influenced_by_seat", None) if res.output is not None else None
             influenced_by = by_seat.get(seat) if seat is not None else None
             self._record(
-                j, res, phase="deliberation", trigger=trigger, round_=round_, influenced_by=influenced_by
+                j,
+                res,
+                phase="deliberation",
+                trigger=trigger,
+                round_=round_,
+                influenced_by=influenced_by,
+                role="listener",
             )
 
     def latest_verdicts(self) -> list[str]:
@@ -431,12 +552,18 @@ async def run_jury(
     backend: LLMBackend,
     settings: DeliberationSettings,
     options: RunOptions,
+    on_event: EventCallback | None = None,
 ) -> RunRecord:
-    """Simulate one jury and return its RunRecord (checked with mark_invalid, not written)."""
+    """Simulate one jury and return its RunRecord (checked with mark_invalid, not written).
+
+    `on_event`, if given, is called with each live event (`engine/events.py`) as it
+    happens; it cannot change or break the run.
+    """
     started = time.monotonic()
     _validate_options(case, options)
     rng = random.Random(options.seed)
-    run = _Run(case, backend, settings, options)
+    events = Emitter(on_event, options.run_id) if on_event is not None else None
+    run = _Run(case, backend, settings, options, events)
 
     # 1. Draw.
     for seat, resident in enumerate(draw_jury(residents, settings.jury_size, rng), start=1):
@@ -453,6 +580,23 @@ async def run_jury(
 
     # 2. Argument order.
     order = argument_order(case, options.arguments_removed, rng)
+    if events is not None:
+        events.emit(
+            JuryDrawn(
+                run_id=options.run_id,
+                seats=tuple(
+                    SeatInfo(
+                        seat=j.seat,
+                        resident_id=j.rid,
+                        description=describe_resident(j.resident),
+                        persuadability=j.persona.persuadability,
+                        assertiveness=j.persona.assertiveness,
+                    )
+                    for j in run.jurors
+                ),
+                argument_order=tuple(order),
+            )
+        )
 
     # 3-5. Gut, trial, arguments.
     await run.gut()
@@ -470,11 +614,29 @@ async def run_jury(
             for j in run.jurors:
                 j.record.role = rules.round1_role(j.rid, pick, standings)
         speakers = [by_id[rid] for rid in pick.speakers]
+        if events is not None:
+            events.emit(
+                RoundStarted(
+                    run_id=options.run_id,
+                    round=round_,
+                    speakers=tuple(by_id[rid].seat for rid in pick.speakers),
+                    swing=tuple(by_id[rid].seat for rid in pick.speakers if rid in pick.swing),
+                )
+            )
         chosen = set(pick.speakers)
         listeners = [j for j in run.jurors if j.rid not in chosen]
         await run.deliberation_round(round_, speakers, listeners)
         rounds_used = round_
         history.append(tuple(run.latest_verdicts()))
+        if events is not None:
+            events.emit(
+                RoundEnded(
+                    run_id=options.run_id,
+                    round=round_,
+                    tally=tally(history[-1]),
+                    verdict_changes=sum(a != b for a, b in zip(history[-2], history[-1])),
+                )
+            )
         stop_reason = rules.stop_reason_after_round(round_, history, settings)
         if stop_reason is not None:
             break
@@ -482,6 +644,17 @@ async def run_jury(
 
     # 7. Final vote.
     verdict = rules.final_verdict(run.latest_verdicts(), settings.decision_rule, settings.jury_size)
+    if events is not None:
+        events.emit(
+            RunStopped(
+                run_id=options.run_id,
+                stop_reason=stop_reason,
+                rounds_used=rounds_used,
+                final_verdict=verdict,
+                tally=tally(run.latest_verdicts()),
+            )
+        )
+        await events.drain()
 
     # 8. Record.
     u = run.usage

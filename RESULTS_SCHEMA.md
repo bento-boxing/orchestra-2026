@@ -136,7 +136,12 @@ Calls per jury: 12 (gut) + 12 (trial) + 12 × 15 (one per argument) + up to 6 ×
 | `influenced_by` | str | LLM | optional, deliberation | `resident_id` of who moved them; always someone who spoke in that round. Becomes the `PERSUADED` edge. Ask directly; don't infer |
 | `valid` / `error` | bool / str | code | only when a check failed | `"valid": false` + reason. Report a quality rate instead of silently dropping rows |
 
-**Not stored, derived on read:** `delta` (this leaning minus the juror's previous one), `step` (array index), `is_speaker`, the turn that influenced a listener (match `influenced_by` + `round` to `turns`).
+**Not stored, derived on read:** `delta` (this leaning minus the juror's previous one), `step` (array index), `is_speaker`, the turn that influenced a listener (match `influenced_by` + `round` to `turns`), and for each run:
+- `final_votes`: count of each juror's last `verdict`, e.g. `{"A": 1, "B": 11, "C": 0}`
+- `majority_verdict`: the verdict with the most final votes; `split` if two verdicts tie for most
+- `strong_majority`: `true` if at least `jury_size − 2` jurors (10 of 12) share the `majority_verdict`
+
+Use these to show where a `hung` jury ended up (e.g. "hung, 11–1 for B"). They never replace `final_verdict`, which is the legal outcome under `decision_rule`.
 
 ### Turn level (`turns[]`, deliberation utterances)
 

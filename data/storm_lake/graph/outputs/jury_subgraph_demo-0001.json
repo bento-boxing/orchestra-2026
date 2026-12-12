@@ -1,0 +1,5932 @@
+{
+ "source": "pandas_fallback",
+ "runs": {
+  "mock": false,
+  "juries": 20,
+  "sha256": "b5e2fd4e6b8f98a432251f3df5b0eaa4bcfb1018e3d44c555eedf88cd71f744b"
+ },
+ "run_id": "demo-0001",
+ "nodes": [
+  {
+   "id": "Jury:demo-0001",
+   "label": "Jury",
+   "key": "demo-0001",
+   "final_verdict": "hung",
+   "stop_reason": "stalemate",
+   "rounds_used": 4,
+   "mock": false
+  },
+  {
+   "id": "Resident:BV-02340",
+   "label": "Resident",
+   "key": "BV-02340",
+   "age": 25,
+   "sex": "female",
+   "community": "small_city_town",
+   "party": "independent",
+   "ideology": "moderate",
+   "educ": "some_college",
+   "occupation": "EAT-Chefs And Head Cooks",
+   "gun_in_home": "no",
+   "trust_in_people": "cant_be_too_careful",
+   "seat": 1,
+   "final_leaning": 38,
+   "final_verdict": "B"
+  },
+  {
+   "id": "Resident:BV-09901",
+   "label": "Resident",
+   "key": "BV-09901",
+   "age": 23,
+   "sex": "female",
+   "community": "small_city_town",
+   "party": "independent",
+   "ideology": "liberal",
+   "educ": "high_school",
+   "gun_in_home": "no",
+   "trust_in_people": "cant_be_too_careful",
+   "seat": 2,
+   "final_leaning": 30,
+   "final_verdict": "B"
+  },
+  {
+   "id": "Resident:BV-01101",
+   "label": "Resident",
+   "key": "BV-01101",
+   "age": 20,
+   "sex": "female",
+   "community": "small_city_town",
+   "party": "independent",
+   "ideology": "moderate",
+   "educ": "some_college",
+   "occupation": "PRS-Childcare Workers",
+   "gun_in_home": "yes",
+   "trust_in_people": "cant_be_too_careful",
+   "seat": 3,
+   "final_leaning": 40,
+   "final_verdict": "A"
+  },
+  {
+   "id": "Resident:BV-04445",
+   "label": "Resident",
+   "key": "BV-04445",
+   "age": 48,
+   "sex": "male",
+   "community": "rural",
+   "party": "republican",
+   "ideology": "moderate",
+   "educ": "9th_12th_no_diploma",
+   "gun_in_home": "no",
+   "trust_in_people": "cant_be_too_careful",
+   "seat": 4,
+   "final_leaning": 25,
+   "final_verdict": "B"
+  },
+  {
+   "id": "Resident:BV-02038",
+   "label": "Resident",
+   "key": "BV-02038",
+   "age": 75,
+   "sex": "female",
+   "community": "rural",
+   "party": "republican",
+   "ideology": "conservative",
+   "educ": "9th_12th_no_diploma",
+   "gun_in_home": "no",
+   "trust_in_people": "cant_be_too_careful",
+   "seat": 5,
+   "final_leaning": 40,
+   "final_verdict": "A"
+  },
+  {
+   "id": "Resident:BV-08606",
+   "label": "Resident",
+   "key": "BV-08606",
+   "age": 31,
+   "sex": "female",
+   "community": "small_city_town",
+   "party": "independent",
+   "ideology": "moderate",
+   "educ": "high_school",
+   "occupation": "PRD-Dental And Ophthalmic Laboratory Technicians And Medical Appliance Technicians",
+   "gun_in_home": "yes",
+   "trust_in_people": "cant_be_too_careful",
+   "seat": 6,
+   "final_leaning": 35,
+   "final_verdict": "B"
+  },
+  {
+   "id": "Resident:BV-07810",
+   "label": "Resident",
+   "key": "BV-07810",
+   "age": 61,
+   "sex": "male",
+   "community": "rural",
+   "party": "republican",
+   "ideology": "conservative",
+   "educ": "bachelor",
+   "occupation": "ENG-Civil Engineers",
+   "gun_in_home": "yes",
+   "trust_in_people": "cant_be_too_careful",
+   "seat": 7,
+   "final_leaning": 35,
+   "final_verdict": "B"
+  },
+  {
+   "id": "Resident:BV-08211",
+   "label": "Resident",
+   "key": "BV-08211",
+   "age": 69,
+   "sex": "male",
+   "community": "rural",
+   "party": "independent",
+   "ideology": "moderate",
+   "educ": "graduate",
+   "occupation": "CMS-Clergy",
+   "gun_in_home": "yes",
+   "trust_in_people": "cant_be_too_careful",
+   "seat": 8,
+   "final_leaning": -15,
+   "final_verdict": "C"
+  },
+  {
+   "id": "Resident:BV-11337",
+   "label": "Resident",
+   "key": "BV-11337",
+   "age": 40,
+   "sex": "female",
+   "community": "small_city_town",
+   "party": "republican",
+   "ideology": "liberal",
+   "educ": "some_college",
+   "occupation": "SAL-Cashiers",
+   "gun_in_home": "yes",
+   "trust_in_people": "depends",
+   "seat": 9,
+   "final_leaning": 25,
+   "final_verdict": "B"
+  },
+  {
+   "id": "Resident:BV-06604",
+   "label": "Resident",
+   "key": "BV-06604",
+   "age": 72,
+   "sex": "male",
+   "community": "small_city_town",
+   "party": "republican",
+   "ideology": "conservative",
+   "educ": "some_college",
+   "occupation": "SAL-First-Line Supervisors Of Retail Sales Workers",
+   "gun_in_home": "yes",
+   "trust_in_people": "can_trust",
+   "seat": 10,
+   "final_leaning": 25,
+   "final_verdict": "B"
+  },
+  {
+   "id": "Resident:BV-03662",
+   "label": "Resident",
+   "key": "BV-03662",
+   "age": 47,
+   "sex": "female",
+   "community": "rural",
+   "party": "republican",
+   "ideology": "conservative",
+   "educ": "bachelor",
+   "occupation": "MGR-Other Managers",
+   "gun_in_home": "yes",
+   "trust_in_people": "can_trust",
+   "seat": 11,
+   "final_leaning": 35,
+   "final_verdict": "B"
+  },
+  {
+   "id": "Resident:BV-01627",
+   "label": "Resident",
+   "key": "BV-01627",
+   "age": 33,
+   "sex": "male",
+   "community": "rural",
+   "party": "republican",
+   "ideology": "moderate",
+   "educ": "some_college",
+   "occupation": "MED-Paramedics",
+   "gun_in_home": "yes",
+   "trust_in_people": "cant_be_too_careful",
+   "seat": 12,
+   "final_leaning": 35,
+   "final_verdict": "B"
+  },
+  {
+   "id": "Argument:P1",
+   "label": "Argument",
+   "key": "P1",
+   "side": "prosecution",
+   "title": "The locked door"
+  },
+  {
+   "id": "Argument:P2",
+   "label": "Argument",
+   "key": "P2",
+   "side": "prosecution",
+   "title": "A stranded kid asking for help"
+  },
+  {
+   "id": "Argument:P3",
+   "label": "Argument",
+   "key": "P3",
+   "side": "prosecution",
+   "title": "He never looked"
+  },
+  {
+   "id": "Argument:P4",
+   "label": "Argument",
+   "key": "P4",
+   "side": "prosecution",
+   "title": "He said he would do it"
+  },
+  {
+   "id": "Argument:P5",
+   "label": "Argument",
+   "key": "P5",
+   "side": "prosecution",
+   "title": "Help was coming"
+  },
+  {
+   "id": "Argument:P6",
+   "label": "Argument",
+   "key": "P6",
+   "side": "prosecution",
+   "title": "\"Please... help...\""
+  },
+  {
+   "id": "Argument:P7",
+   "label": "Argument",
+   "key": "P7",
+   "side": "prosecution",
+   "title": "He grew up here"
+  },
+  {
+   "id": "Argument:D1",
+   "label": "Argument",
+   "key": "D1",
+   "side": "defense",
+   "title": "Alone in the dark"
+  },
+  {
+   "id": "Argument:D2",
+   "label": "Argument",
+   "key": "D2",
+   "side": "defense",
+   "title": "The doorknob"
+  },
+  {
+   "id": "Argument:D3",
+   "label": "Argument",
+   "key": "D3",
+   "side": "defense",
+   "title": "He warned him"
+  },
+  {
+   "id": "Argument:D4",
+   "label": "Argument",
+   "key": "D4",
+   "side": "defense",
+   "title": "The break-ins were real"
+  },
+  {
+   "id": "Argument:D5",
+   "label": "Argument",
+   "key": "D5",
+   "side": "defense",
+   "title": "Circling the house"
+  },
+  {
+   "id": "Argument:D6",
+   "label": "Argument",
+   "key": "D6",
+   "side": "defense",
+   "title": "Nobody can say what was said"
+  },
+  {
+   "id": "Argument:D7",
+   "label": "Argument",
+   "key": "D7",
+   "side": "defense",
+   "title": "Coffee talk isn't intent"
+  },
+  {
+   "id": "Argument:D8",
+   "label": "Argument",
+   "key": "D8",
+   "side": "defense",
+   "title": "No duty to retreat at home"
+  },
+  {
+   "id": "Evidence:E1",
+   "label": "Evidence",
+   "key": "E1",
+   "title": "911 recording (2:40 long)"
+  },
+  {
+   "id": "Evidence:E11",
+   "label": "Evidence",
+   "key": "E11",
+   "title": "The porch"
+  },
+  {
+   "id": "Evidence:E2",
+   "label": "Evidence",
+   "key": "E2",
+   "title": "Door and trajectory analysis (state crime lab)"
+  },
+  {
+   "id": "Evidence:E3",
+   "label": "Evidence",
+   "key": "E3",
+   "title": "Snow and footprint photos"
+  },
+  {
+   "id": "Evidence:E8",
+   "label": "Evidence",
+   "key": "E8",
+   "title": "Sheriff's reports of December break-ins"
+  },
+  {
+   "id": "Evidence:E9",
+   "label": "Evidence",
+   "key": "E9",
+   "title": "Cafe witness statement (Ron Petersen)"
+  },
+  {
+   "id": "Fact:F1",
+   "label": "Fact",
+   "key": "F1",
+   "title": "Did Mateo try to open the door?"
+  },
+  {
+   "id": "Fact:F2",
+   "label": "Fact",
+   "key": "F2",
+   "title": "The footprints"
+  },
+  {
+   "id": "Fact:F3",
+   "label": "Fact",
+   "key": "F3",
+   "title": "What Mateo said"
+  },
+  {
+   "id": "Fact:F4",
+   "label": "Fact",
+   "key": "F4",
+   "title": "Could Dale see who it was?"
+  },
+  {
+   "id": "Fact:F5",
+   "label": "Fact",
+   "key": "F5",
+   "title": "Was the threat imminent?"
+  },
+  {
+   "id": "Fact:F6",
+   "label": "Fact",
+   "key": "F6",
+   "title": "Dale's state of mind beforehand"
+  },
+  {
+   "id": "Question:demo-0001/BV-02340/0",
+   "label": "Question",
+   "key": "demo-0001/BV-02340/0",
+   "text": "Did Mr. Hendricks have a reasonable basis to believe someone was breaking in, and did Mr. Reyes do anything to make that look like a threat?",
+   "phase": "gut"
+  },
+  {
+   "id": "Question:demo-0001/BV-02340/1",
+   "label": "Question",
+   "key": "demo-0001/BV-02340/1",
+   "text": "Did Dale actually see or hear anyone try the knob, or was it only what he says he heard?",
+   "phase": "evidence"
+  },
+  {
+   "id": "Question:demo-0001/BV-02340/2",
+   "label": "Question",
+   "key": "demo-0001/BV-02340/2",
+   "text": "Did Dale ever try to see through the frosted side glass or turn on any light before firing?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-02340/3",
+   "label": "Question",
+   "key": "demo-0001/BV-02340/3",
+   "text": "Did Dale say the threat was about break-ins, and was he ever asked what he meant?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-02340/4",
+   "label": "Question",
+   "key": "demo-0001/BV-02340/4",
+   "text": "Did Dale ever actually see Mateo's face or hood through the frosted glass before he fired?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-02340/5",
+   "label": "Question",
+   "key": "demo-0001/BV-02340/5",
+   "text": "Did Dale ever actually see who was at the door before firing?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-02340/6",
+   "label": "Question",
+   "key": "demo-0001/BV-02340/6",
+   "text": "Was the doorknob movement clearly forceful, or could it have been someone just trying the handle?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-02340/7",
+   "label": "Question",
+   "key": "demo-0001/BV-02340/7",
+   "text": "Did the 911 audio actually capture Mateo saying 'please help', or is that just a guess?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-02340/8",
+   "label": "Question",
+   "key": "demo-0001/BV-02340/8",
+   "text": "Did Dale actually see who was outside, and was the threat real or only assumed?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-02340/9",
+   "label": "Question",
+   "key": "demo-0001/BV-02340/9",
+   "text": "Did Dale actually see or hear anything that showed Mateo was forcing the door, beyond the rattling knob?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-02340/10",
+   "label": "Question",
+   "key": "demo-0001/BV-02340/10",
+   "text": "Did Dale have any real basis to think the person was forcing entry, given the locked door and no damage?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-02340/11",
+   "label": "Question",
+   "key": "demo-0001/BV-02340/11",
+   "text": "Did Dale actually see anything through the frosted glass before he fired?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-02340/12",
+   "label": "Question",
+   "key": "demo-0001/BV-02340/12",
+   "text": "Did Dale ever try to see who was outside before firing, and what exactly does the faint voice on the 911 recording say?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-02340/13",
+   "label": "Question",
+   "key": "demo-0001/BV-02340/13",
+   "text": "Did Dale ever actually see Mateo's face or hear clearly what was said before firing?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-02340/14",
+   "label": "Question",
+   "key": "demo-0001/BV-02340/14",
+   "text": "Did anyone ever establish whether Dale could have turned on a light or looked out before firing?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-02340/15",
+   "label": "Question",
+   "key": "demo-0001/BV-02340/15",
+   "text": "Did Dale ever actually see Mateo or hear what was said before he fired?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-02340/16",
+   "label": "Question",
+   "key": "demo-0001/BV-02340/16",
+   "text": "Did Dale have any real basis to think the person was forcing the door, given the locked deadbolt and the 'please help' voice?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-02340/17",
+   "label": "Question",
+   "key": "demo-0001/BV-02340/17",
+   "text": "Could Dale have seen anything through the frosted side glass before he fired?",
+   "phase": "deliberation"
+  },
+  {
+   "id": "Question:demo-0001/BV-02340/18",
+   "label": "Question",
+   "key": "demo-0001/BV-02340/18",
+   "text": "Could Dale have seen anything through the frosted side glass before he fired?",
+   "phase": "deliberation"
+  },
+  {
+   "id": "Question:demo-0001/BV-02340/19",
+   "label": "Question",
+   "key": "demo-0001/BV-02340/19",
+   "text": "Did anyone establish whether Dale could have seen anything through the frosted side glass before firing?",
+   "phase": "deliberation"
+  },
+  {
+   "id": "Question:demo-0001/BV-02340/20",
+   "label": "Question",
+   "key": "demo-0001/BV-02340/20",
+   "text": "What did Dale actually see through the frosted side glass before he fired?",
+   "phase": "deliberation"
+  },
+  {
+   "id": "Question:demo-0001/BV-09901/0",
+   "label": "Question",
+   "key": "demo-0001/BV-09901/0",
+   "text": "Did Mr. Hendricks actually see or hear someone threatening him before he fired, and did he know who was on the porch?",
+   "phase": "gut"
+  },
+  {
+   "id": "Question:demo-0001/BV-09901/1",
+   "label": "Question",
+   "key": "demo-0001/BV-09901/1",
+   "text": "Did Dale actually see or hear anything showing Mateo was trying to force the door, beyond the rattling he described?",
+   "phase": "evidence"
+  },
+  {
+   "id": "Question:demo-0001/BV-09901/2",
+   "label": "Question",
+   "key": "demo-0001/BV-09901/2",
+   "text": "Did Dale ever try to see outside before firing, or was the frosted glass the only view he had?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-09901/3",
+   "label": "Question",
+   "key": "demo-0001/BV-09901/3",
+   "text": "Did Dale ever say anything about the person being armed or about shooting through a door, and what exactly was the 'open up' he claims he heard?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-09901/4",
+   "label": "Question",
+   "key": "demo-0001/BV-09901/4",
+   "text": "Did anyone actually see Mateo at the window, or do the footprints alone show what he was doing?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-09901/5",
+   "label": "Question",
+   "key": "demo-0001/BV-09901/5",
+   "text": "Did Dale ever have a reasonable chance to see who was at the door before firing?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-09901/6",
+   "label": "Question",
+   "key": "demo-0001/BV-09901/6",
+   "text": "Did anyone besides Dale actually hear or see the doorknob being forced, or is it only his word?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-09901/7",
+   "label": "Question",
+   "key": "demo-0001/BV-09901/7",
+   "text": "Did Mateo actually say anything at the door that someone could hear clearly, and did Dale ever say whether he could see that the person was unarmed?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-09901/8",
+   "label": "Question",
+   "key": "demo-0001/BV-09901/8",
+   "text": "Did the knob really rattle hard, or did Dale only assume someone was forcing it in the dark?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-09901/9",
+   "label": "Question",
+   "key": "demo-0001/BV-09901/9",
+   "text": "Did Dale ever actually see who was at the door before firing?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-09901/10",
+   "label": "Question",
+   "key": "demo-0001/BV-09901/10",
+   "text": "Did anyone actually confirm whether the door was being forced, and what did Dale see through the frosted glass?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-09901/11",
+   "label": "Question",
+   "key": "demo-0001/BV-09901/11",
+   "text": "Did Dale have any real way to tell who was at the door before he fired?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-09901/12",
+   "label": "Question",
+   "key": "demo-0001/BV-09901/12",
+   "text": "Did Dale have any real chance to see who was at the door before he fired?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-09901/13",
+   "label": "Question",
+   "key": "demo-0001/BV-09901/13",
+   "text": "Did Dale ever try to see who was outside before firing, and what exactly did the 911 audio capture?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-09901/14",
+   "label": "Question",
+   "key": "demo-0001/BV-09901/14",
+   "text": "Did Dale ever try to see who was at the door before he fired, and what exactly did he hear through the door?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-09901/15",
+   "label": "Question",
+   "key": "demo-0001/BV-09901/15",
+   "text": "Did Dale actually see that the person outside was a threat, or was he firing blind?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-09901/16",
+   "label": "Question",
+   "key": "demo-0001/BV-09901/16",
+   "text": "Did Dale ever actually see who was on the porch before he fired?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-09901/18",
+   "label": "Question",
+   "key": "demo-0001/BV-09901/18",
+   "text": "What exactly could Dale see through the frosted side glass before he fired, and did he try?",
+   "phase": "deliberation"
+  },
+  {
+   "id": "Question:demo-0001/BV-09901/19",
+   "label": "Question",
+   "key": "demo-0001/BV-09901/19",
+   "text": "What did Dale actually see through the frosted side glass before he fired?",
+   "phase": "deliberation"
+  },
+  {
+   "id": "Question:demo-0001/BV-09901/20",
+   "label": "Question",
+   "key": "demo-0001/BV-09901/20",
+   "text": "What did Dale actually see through the frosted side glass before he fired?",
+   "phase": "deliberation"
+  },
+  {
+   "id": "Question:demo-0001/BV-01101/0",
+   "label": "Question",
+   "key": "demo-0001/BV-01101/0",
+   "text": "Did Mr. Hendricks have a reasonable basis to believe someone was breaking in, and did Mr. Reyes's car and phone situation make clear he needed help?",
+   "phase": "gut"
+  },
+  {
+   "id": "Question:demo-0001/BV-01101/1",
+   "label": "Question",
+   "key": "demo-0001/BV-01101/1",
+   "text": "Did Dale actually see Mateo's face or any threat before firing, and what did the frosted glass really show?",
+   "phase": "evidence"
+  },
+  {
+   "id": "Question:demo-0001/BV-01101/2",
+   "label": "Question",
+   "key": "demo-0001/BV-01101/2",
+   "text": "Did Dale ever try to see who was outside before firing, through the side window or any light?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-01101/3",
+   "label": "Question",
+   "key": "demo-0001/BV-01101/3",
+   "text": "Did anyone other than Ron hear Dale make threats, and was there any sign Dale had been planning to confront someone?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-01101/4",
+   "label": "Question",
+   "key": "demo-0001/BV-01101/4",
+   "text": "Did the prints show anyone actually reached the door, or only walked around it?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-01101/5",
+   "label": "Question",
+   "key": "demo-0001/BV-01101/5",
+   "text": "Did Dale have any reasonable way to see who was at the door before firing?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-01101/6",
+   "label": "Question",
+   "key": "demo-0001/BV-01101/6",
+   "text": "Did the knob rattling leave any physical trace on the hardware or the snow at the door?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-01101/7",
+   "label": "Question",
+   "key": "demo-0001/BV-01101/7",
+   "text": "Did the doorknob actually rattle hard, or is that only Dale's word against the lack of any damage?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-01101/8",
+   "label": "Question",
+   "key": "demo-0001/BV-01101/8",
+   "text": "Did Dale ever actually see Mateo or hear a threat clearly, or only a shape and a knock?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-01101/9",
+   "label": "Question",
+   "key": "demo-0001/BV-01101/9",
+   "text": "Did Dale ever actually see who was at the door before he fired?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-01101/10",
+   "label": "Question",
+   "key": "demo-0001/BV-01101/10",
+   "text": "Did Dale actually see anything through the frosted glass before he fired, or only a dark shape?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-01101/11",
+   "label": "Question",
+   "key": "demo-0001/BV-01101/11",
+   "text": "Did Dale ever make any attempt to see who was outside before he fired?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-01101/12",
+   "label": "Question",
+   "key": "demo-0001/BV-01101/12",
+   "text": "Did anyone ever check whether the porch light was working, and could Dale have seen anything through the frosted glass?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-01101/13",
+   "label": "Question",
+   "key": "demo-0001/BV-01101/13",
+   "text": "Did Dale have any way to see who was outside before he fired, and did the 911 audio show what the caller actually said?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-01101/14",
+   "label": "Question",
+   "key": "demo-0001/BV-01101/14",
+   "text": "Did Dale have any real basis to think the man outside was a threat, or was the warning and the gunshot his only reaction?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-01101/15",
+   "label": "Question",
+   "key": "demo-0001/BV-01101/15",
+   "text": "Did anyone see Mateo's face or hear him clearly say anything at the door?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-01101/16",
+   "label": "Question",
+   "key": "demo-0001/BV-01101/16",
+   "text": "Did Dale ever see anything through the frosted glass that showed Mateo was a threat, or only a dark hooded shape?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-04445/0",
+   "label": "Question",
+   "key": "demo-0001/BV-04445/0",
+   "text": "Did Mr. Hendricks have any reason to believe someone was breaking in, and did he warn the man before firing?",
+   "phase": "gut"
+  },
+  {
+   "id": "Question:demo-0001/BV-04445/1",
+   "label": "Question",
+   "key": "demo-0001/BV-04445/1",
+   "text": "Did Dale actually see who was at the door, or did he only assume a break-in from the shape and the rattling?",
+   "phase": "evidence"
+  },
+  {
+   "id": "Question:demo-0001/BV-04445/2",
+   "label": "Question",
+   "key": "demo-0001/BV-04445/2",
+   "text": "Did Dale have any light available in the kitchen to look out the side window before firing, or was the porch fully dark?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-04445/3",
+   "label": "Question",
+   "key": "demo-0001/BV-04445/3",
+   "text": "Did Dale ever say the threat was meant literally, or was it talk after the break-ins?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-04445/4",
+   "label": "Question",
+   "key": "demo-0001/BV-04445/4",
+   "text": "Did the footprints show someone trying the door or just looking through the side window?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-04445/5",
+   "label": "Question",
+   "key": "demo-0001/BV-04445/5",
+   "text": "Did Dale have any way to see who was outside before he fired, and was the porch truly too dark to make out anyone?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-04445/6",
+   "label": "Question",
+   "key": "demo-0001/BV-04445/6",
+   "text": "Did anyone actually see Mateo try the knob, or is it only Dale's word about the rattling?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-04445/7",
+   "label": "Question",
+   "key": "demo-0001/BV-04445/7",
+   "text": "Did Mateo actually try the doorknob, or was it Dale's guess in the dark?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-04445/8",
+   "label": "Question",
+   "key": "demo-0001/BV-04445/8",
+   "text": "Did the 911 audio actually capture a voice asking for help, and could the sheriff confirm whether Dale ever turned on a light?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-04445/9",
+   "label": "Question",
+   "key": "demo-0001/BV-04445/9",
+   "text": "Did Dale actually see anything through the frosted glass, or only a shape?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-04445/10",
+   "label": "Question",
+   "key": "demo-0001/BV-04445/10",
+   "text": "Did Dale have any real way to see who was at the door before he fired, given the dark porch and frosted glass?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-04445/11",
+   "label": "Question",
+   "key": "demo-0001/BV-04445/11",
+   "text": "Did the doorknob rattle hard enough to show someone forcing entry, or was it just wind and the storm?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-04445/12",
+   "label": "Question",
+   "key": "demo-0001/BV-04445/12",
+   "text": "Did Dale ever actually look through the frosted glass before firing, or only guess from a dark shape?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-04445/13",
+   "label": "Question",
+   "key": "demo-0001/BV-04445/13",
+   "text": "Did Mateo's voice say 'please help' or 'open up', and could Dale have seen who was outside before firing?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-04445/14",
+   "label": "Question",
+   "key": "demo-0001/BV-04445/14",
+   "text": "Did the prosecution show Dale knew Mateo was unarmed and begging, or only that he fired without looking?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-04445/15",
+   "label": "Question",
+   "key": "demo-0001/BV-04445/15",
+   "text": "Did the prosecution ever establish whether Dale could have seen anything through the frosted glass before firing?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-04445/16",
+   "label": "Question",
+   "key": "demo-0001/BV-04445/16",
+   "text": "Did Dale ever see anything at all through the frosted glass before firing, and how hard was the knob really being pushed?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-04445/17",
+   "label": "Question",
+   "key": "demo-0001/BV-04445/17",
+   "text": "Could Dale have seen anything through the frosted side glass before firing?",
+   "phase": "deliberation"
+  },
+  {
+   "id": "Question:demo-0001/BV-04445/19",
+   "label": "Question",
+   "key": "demo-0001/BV-04445/19",
+   "text": "What did Dale actually see through the frosted side glass before he fired?",
+   "phase": "deliberation"
+  },
+  {
+   "id": "Question:demo-0001/BV-04445/20",
+   "label": "Question",
+   "key": "demo-0001/BV-04445/20",
+   "text": "What exactly did Dale see through the frosted side glass before he fired?",
+   "phase": "deliberation"
+  },
+  {
+   "id": "Question:demo-0001/BV-02038/0",
+   "label": "Question",
+   "key": "demo-0001/BV-02038/0",
+   "text": "Did Mr. Hendricks have a real reason to believe someone was breaking into his house, and did he warn before firing?",
+   "phase": "gut"
+  },
+  {
+   "id": "Question:demo-0001/BV-02038/1",
+   "label": "Question",
+   "key": "demo-0001/BV-02038/1",
+   "text": "Did Mr. Hendricks ever actually see who was on the porch before he fired, and did the threat he made at coffee get acted on?",
+   "phase": "evidence"
+  },
+  {
+   "id": "Question:demo-0001/BV-02038/2",
+   "label": "Question",
+   "key": "demo-0001/BV-02038/2",
+   "text": "Did Dale ever check the window or flip a switch before firing, and how long was the gap?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-02038/3",
+   "label": "Question",
+   "key": "demo-0001/BV-02038/3",
+   "text": "Did Dale actually see anyone or hear a forced entry before firing?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-02038/4",
+   "label": "Question",
+   "key": "demo-0001/BV-02038/4",
+   "text": "Did Dale actually try to see who was outside before firing, or only shout a warning?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-02038/5",
+   "label": "Question",
+   "key": "demo-0001/BV-02038/5",
+   "text": "Did Dale ever try to see who was outside before firing, or did he only hear the door?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-02038/6",
+   "label": "Question",
+   "key": "demo-0001/BV-02038/6",
+   "text": "Did anyone actually see Mateo test the door, or is the rattling only Dale's word?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-02038/7",
+   "label": "Question",
+   "key": "demo-0001/BV-02038/7",
+   "text": "Did Dale ever see who was outside before he fired, or is the 'big dark shape' only his word?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-02038/8",
+   "label": "Question",
+   "key": "demo-0001/BV-02038/8",
+   "text": "Did the knob actually move hard, or was it just wind rattling a loose latch?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-02038/9",
+   "label": "Question",
+   "key": "demo-0001/BV-02038/9",
+   "text": "Did Dale ever actually see or hear anything that made him think the person was trying to force in?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-02038/10",
+   "label": "Question",
+   "key": "demo-0001/BV-02038/10",
+   "text": "Did Dale ever see who was at the door before he fired?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-02038/11",
+   "label": "Question",
+   "key": "demo-0001/BV-02038/11",
+   "text": "Did Dale ever try to see who was at the door before firing, and what exactly did the faint voice on the recording say?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-02038/12",
+   "label": "Question",
+   "key": "demo-0001/BV-02038/12",
+   "text": "Did Dale ever try to see who was outside before firing, and could the knob rattling have been the stranded man trying to get in from the cold?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-02038/13",
+   "label": "Question",
+   "key": "demo-0001/BV-02038/13",
+   "text": "Did Dale ever try to see who was outside before firing, and what exactly did the 911 audio capture?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-02038/14",
+   "label": "Question",
+   "key": "demo-0001/BV-02038/14",
+   "text": "Did Dale actually see anything, or any light, before he fired?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-02038/15",
+   "label": "Question",
+   "key": "demo-0001/BV-02038/15",
+   "text": "Did Dale have any real reason to think the person outside meant him harm before he fired?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-02038/16",
+   "label": "Question",
+   "key": "demo-0001/BV-02038/16",
+   "text": "Did anyone ever establish what Mateo was actually doing at the door, and why he didn't answer Dale's shouted warning?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-08606/0",
+   "label": "Question",
+   "key": "demo-0001/BV-08606/0",
+   "text": "What exactly did Mr. Hendricks see or hear that made him believe someone was breaking in, and did he know who was on the porch?",
+   "phase": "gut"
+  },
+  {
+   "id": "Question:demo-0001/BV-08606/1",
+   "label": "Question",
+   "key": "demo-0001/BV-08606/1",
+   "text": "Did Dale actually see or hear anything that showed Mateo was trying to force the door, beyond his own word?",
+   "phase": "evidence"
+  },
+  {
+   "id": "Question:demo-0001/BV-08606/2",
+   "label": "Question",
+   "key": "demo-0001/BV-08606/2",
+   "text": "Did Dale ever try to turn on the porch light or look through the side window before firing?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-08606/3",
+   "label": "Question",
+   "key": "demo-0001/BV-08606/3",
+   "text": "Did Dale actually see anyone through the frosted glass before firing, or only hear banging?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-08606/4",
+   "label": "Question",
+   "key": "demo-0001/BV-08606/4",
+   "text": "Did Dale ever actually see the person, or only a dark hooded shape through frosted glass?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-08606/5",
+   "label": "Question",
+   "key": "demo-0001/BV-08606/5",
+   "text": "Did Dale ever try to see who was outside before firing, and how long did the banging last?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-08606/6",
+   "label": "Question",
+   "key": "demo-0001/BV-08606/6",
+   "text": "Was the knob rattling actually forceful, or could it have been someone just turning it?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-08606/7",
+   "label": "Question",
+   "key": "demo-0001/BV-08606/7",
+   "text": "Did Mateo say \"please help\" or \"open up\" on the 911 recording, and did Dale ever check who it was before firing?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-08606/8",
+   "label": "Question",
+   "key": "demo-0001/BV-08606/8",
+   "text": "Was the 'please help' voice actually audible on the recording, and did the knob rattling show up anywhere besides Dale's account?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-08606/9",
+   "label": "Question",
+   "key": "demo-0001/BV-08606/9",
+   "text": "Did the deputies' 20-minute response time and the unclear 911 audio leave Dale truly unable to tell who was at his door?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-08606/10",
+   "label": "Question",
+   "key": "demo-0001/BV-08606/10",
+   "text": "Did the doorknob really rattle hard, or was it only the wind and the banging on the porch?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-08606/11",
+   "label": "Question",
+   "key": "demo-0001/BV-08606/11",
+   "text": "Did Dale ever have any real view of who was at the door before he fired, or only the frosted glass shape?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-08606/12",
+   "label": "Question",
+   "key": "demo-0001/BV-08606/12",
+   "text": "Did Dale actually see that the person outside was not a threat, or was the porch too dark for him to tell anything?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-08606/13",
+   "label": "Question",
+   "key": "demo-0001/BV-08606/13",
+   "text": "Did Dale ever actually see the person or try to check who was outside before firing?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-08606/14",
+   "label": "Question",
+   "key": "demo-0001/BV-08606/14",
+   "text": "Did Dale ever try to see who was outside before firing, and how long did the pounding and rattling last?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-08606/15",
+   "label": "Question",
+   "key": "demo-0001/BV-08606/15",
+   "text": "Did Dale ever see who was outside before he fired, and did anyone actually try to force the door?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-08606/16",
+   "label": "Question",
+   "key": "demo-0001/BV-08606/16",
+   "text": "Did Dale ever have any real basis to think Mateo was breaking in rather than seeking help?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-08606/17",
+   "label": "Question",
+   "key": "demo-0001/BV-08606/17",
+   "text": "Could Dale have seen anything through the frosted side glass before firing?",
+   "phase": "deliberation"
+  },
+  {
+   "id": "Question:demo-0001/BV-08606/18",
+   "label": "Question",
+   "key": "demo-0001/BV-08606/18",
+   "text": "Could Dale have seen anything through the frosted side glass or turned on a light before firing?",
+   "phase": "deliberation"
+  },
+  {
+   "id": "Question:demo-0001/BV-08606/19",
+   "label": "Question",
+   "key": "demo-0001/BV-08606/19",
+   "text": "What did Dale actually see through the frosted side glass before he fired?",
+   "phase": "deliberation"
+  },
+  {
+   "id": "Question:demo-0001/BV-07810/0",
+   "label": "Question",
+   "key": "demo-0001/BV-07810/0",
+   "text": "Was there any real sign that someone was breaking in, and what did Mr. Hendricks actually see before he fired?",
+   "phase": "gut"
+  },
+  {
+   "id": "Question:demo-0001/BV-07810/1",
+   "label": "Question",
+   "key": "demo-0001/BV-07810/1",
+   "text": "Did Dale actually see or hear anything showing Mateo was trying to force the door, beyond the rattling he described?",
+   "phase": "evidence"
+  },
+  {
+   "id": "Question:demo-0001/BV-07810/2",
+   "label": "Question",
+   "key": "demo-0001/BV-07810/2",
+   "text": "Did Dale ever have a clear view of the porch before firing, or was it only the frosted glass?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-07810/3",
+   "label": "Question",
+   "key": "demo-0001/BV-07810/3",
+   "text": "Did Dale's remark to Ron Petersen come close to the night of January 17, or was it weeks before?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-07810/4",
+   "label": "Question",
+   "key": "demo-0001/BV-07810/4",
+   "text": "Did Dale ever see the figure before firing, or did he only hear the banging and rattling?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-07810/5",
+   "label": "Question",
+   "key": "demo-0001/BV-07810/5",
+   "text": "Did Dale have any real reason to believe the person at his door was armed or about to force entry?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-07810/6",
+   "label": "Question",
+   "key": "demo-0001/BV-07810/6",
+   "text": "Did anyone else hear the knob rattling, or was Dale the only witness to it?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-07810/7",
+   "label": "Question",
+   "key": "demo-0001/BV-07810/7",
+   "text": "Did Dale ever actually see Mateo or hear him try the knob hard enough to force it, apart from his own word?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-07810/8",
+   "label": "Question",
+   "key": "demo-0001/BV-07810/8",
+   "text": "Did the deputies or the dispatcher hear the doorknob rattling or any words from outside on the 911 call itself?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-07810/9",
+   "label": "Question",
+   "key": "demo-0001/BV-07810/9",
+   "text": "Did Dale see or hear anything at the door that showed Mateo was trying to force entry, beyond the knob rattling?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-07810/10",
+   "label": "Question",
+   "key": "demo-0001/BV-07810/10",
+   "text": "Did Dale ever have a reasonable chance to see who was outside before he fired?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-07810/11",
+   "label": "Question",
+   "key": "demo-0001/BV-07810/11",
+   "text": "Did Dale actually see the figure before firing, or only a dark shape through frosted glass?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-07810/12",
+   "label": "Question",
+   "key": "demo-0001/BV-07810/12",
+   "text": "Did Dale actually see the figure before firing, or only a dark shape through frosted glass?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-07810/13",
+   "label": "Question",
+   "key": "demo-0001/BV-07810/13",
+   "text": "Did Dale ever try to see who was outside before firing, or did he just assume the worst?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-07810/14",
+   "label": "Question",
+   "key": "demo-0001/BV-07810/14",
+   "text": "Did Dale ever actually see who was at the door, or only a dark hooded shape through frosted glass?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-07810/15",
+   "label": "Question",
+   "key": "demo-0001/BV-07810/15",
+   "text": "Did Dale actually believe Mateo was forcing the door, or did he fire without seeing who was there?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-07810/16",
+   "label": "Question",
+   "key": "demo-0001/BV-07810/16",
+   "text": "Did Dale have any reasonable way to see who was outside before he fired?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-07810/17",
+   "label": "Question",
+   "key": "demo-0001/BV-07810/17",
+   "text": "Could Dale have seen anything through the frosted side glass before he fired?",
+   "phase": "deliberation"
+  },
+  {
+   "id": "Question:demo-0001/BV-07810/18",
+   "label": "Question",
+   "key": "demo-0001/BV-07810/18",
+   "text": "Could Dale have seen anything through the frosted side glass before firing?",
+   "phase": "deliberation"
+  },
+  {
+   "id": "Question:demo-0001/BV-07810/20",
+   "label": "Question",
+   "key": "demo-0001/BV-07810/20",
+   "text": "What exactly did Dale see through the frosted side glass before he fired?",
+   "phase": "deliberation"
+  },
+  {
+   "id": "Question:demo-0001/BV-08211/0",
+   "label": "Question",
+   "key": "demo-0001/BV-08211/0",
+   "text": "Did Mr. Reyes or anyone with him actually threaten Mr. Hendricks before the shot was fired?",
+   "phase": "gut"
+  },
+  {
+   "id": "Question:demo-0001/BV-08211/1",
+   "label": "Question",
+   "key": "demo-0001/BV-08211/1",
+   "text": "Did Mateo actually try to force the door, or was that only Dale's account?",
+   "phase": "evidence"
+  },
+  {
+   "id": "Question:demo-0001/BV-08211/2",
+   "label": "Question",
+   "key": "demo-0001/BV-08211/2",
+   "text": "Did Dale have any light or view of the porch before he fired?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-08211/3",
+   "label": "Question",
+   "key": "demo-0001/BV-08211/3",
+   "text": "Did Dale ever say anything like this to anyone else, or was Ron Petersen's account the only one?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-08211/4",
+   "label": "Question",
+   "key": "demo-0001/BV-08211/4",
+   "text": "Did anyone actually see the person at the window or near the porch before the shot?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-08211/5",
+   "label": "Question",
+   "key": "demo-0001/BV-08211/5",
+   "text": "Did Dale ever have any reason to think the December burglaries involved anyone entering occupied houses?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-08211/6",
+   "label": "Question",
+   "key": "demo-0001/BV-08211/6",
+   "text": "Did anyone besides Dale hear the knob rattling, or is it only his word?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-08211/7",
+   "label": "Question",
+   "key": "demo-0001/BV-08211/7",
+   "text": "Did Dale actually hear the knob turn hard, or only a sound he took to mean that?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-08211/8",
+   "label": "Question",
+   "key": "demo-0001/BV-08211/8",
+   "text": "Did Dale ever try to see who was outside before firing, and how long did the knob rattling actually last?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-08211/9",
+   "label": "Question",
+   "key": "demo-0001/BV-08211/9",
+   "text": "Did Dale have any way to see or reach the deputies' ETA before firing, and was the knob rattle on the recording?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-08211/10",
+   "label": "Question",
+   "key": "demo-0001/BV-08211/10",
+   "text": "Did Dale ever try to see who was at the door before he fired, and what exactly did the 911 audio capture?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-08211/11",
+   "label": "Question",
+   "key": "demo-0001/BV-08211/11",
+   "text": "Did Dale actually see who was at the door before firing, or only a dark shape through frosted glass?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-08211/12",
+   "label": "Question",
+   "key": "demo-0001/BV-08211/12",
+   "text": "Did Dale ever try to see who was outside before firing, and how far away were the deputies?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-08211/13",
+   "label": "Question",
+   "key": "demo-0001/BV-08211/13",
+   "text": "Did Dale ever see or hear anything that clearly showed Mateo's intentions before firing?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-08211/14",
+   "label": "Question",
+   "key": "demo-0001/BV-08211/14",
+   "text": "Did Dale ever have a real chance to see who was at the door before he fired?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-08211/15",
+   "label": "Question",
+   "key": "demo-0001/BV-08211/15",
+   "text": "Did the knob rattle hard enough to be a forced attempt, or was it a stranger simply testing the door?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-08211/16",
+   "label": "Question",
+   "key": "demo-0001/BV-08211/16",
+   "text": "Did the shot come before or after any further pounding, and could Dale have seen anything through the side glass?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-11337/0",
+   "label": "Question",
+   "key": "demo-0001/BV-11337/0",
+   "text": "Did Mr. Hendricks have a reasonable basis to believe he was in danger when he fired?",
+   "phase": "gut"
+  },
+  {
+   "id": "Question:demo-0001/BV-11337/1",
+   "label": "Question",
+   "key": "demo-0001/BV-11337/1",
+   "text": "Did Dale actually see or hear the doorknob being forced, or was the fear based only on the dark shape and pounding?",
+   "phase": "evidence"
+  },
+  {
+   "id": "Question:demo-0001/BV-11337/2",
+   "label": "Question",
+   "key": "demo-0001/BV-11337/2",
+   "text": "Could Dale have seen anyone through the frosted side glass or from the kitchen before he fired?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-11337/3",
+   "label": "Question",
+   "key": "demo-0001/BV-11337/3",
+   "text": "Did Dale ever say what he meant by 'isn't leaving' beyond that one remark?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-11337/4",
+   "label": "Question",
+   "key": "demo-0001/BV-11337/4",
+   "text": "Did Dale ever look out or turn on a light before firing, and what did the frosted glass really show him?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-11337/5",
+   "label": "Question",
+   "key": "demo-0001/BV-11337/5",
+   "text": "Did anyone ever check whether Dale could see the figure through the frosted glass before he fired?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-11337/6",
+   "label": "Question",
+   "key": "demo-0001/BV-11337/6",
+   "text": "Did the knob rattle sound like someone forcing entry, or just someone testing the door?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-11337/7",
+   "label": "Question",
+   "key": "demo-0001/BV-11337/7",
+   "text": "Did the knob really rattle hard, or is that only Dale's word, and what did the voice outside actually say?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-11337/8",
+   "label": "Question",
+   "key": "demo-0001/BV-11337/8",
+   "text": "Did Dale actually see the knob move, or only hear it, and how far did the shot go past reasonable care?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-11337/9",
+   "label": "Question",
+   "key": "demo-0001/BV-11337/9",
+   "text": "Did the deputies' 20-minute response estimate leave any real window of time for Dale to wait instead of firing?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-11337/10",
+   "label": "Question",
+   "key": "demo-0001/BV-11337/10",
+   "text": "Did Dale ever actually see who was on the porch before he fired, or only a dark shape?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-11337/11",
+   "label": "Question",
+   "key": "demo-0001/BV-11337/11",
+   "text": "Did Dale ever see who was outside before he fired, and did the doorknob really rattle hard?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-11337/12",
+   "label": "Question",
+   "key": "demo-0001/BV-11337/12",
+   "text": "Did the deputies or the crime lab find anything showing the knob was forced, or does it rest only on Dale's word?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-11337/13",
+   "label": "Question",
+   "key": "demo-0001/BV-11337/13",
+   "text": "Did the 911 audio or anything else show whether Mateo ever touched the knob or tried to force the door?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-11337/14",
+   "label": "Question",
+   "key": "demo-0001/BV-11337/14",
+   "text": "Did Dale ever actually see Mateo's face or hear clearly what he said before firing?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-11337/15",
+   "label": "Question",
+   "key": "demo-0001/BV-11337/15",
+   "text": "Did the knob really get forced, or was it only tried once? Is there any sign on the knob or the door frame that someone pushed hard?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-11337/16",
+   "label": "Question",
+   "key": "demo-0001/BV-11337/16",
+   "text": "Did Dale ever hear anyone actually try to turn the knob hard, or is that only his word?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-11337/17",
+   "label": "Question",
+   "key": "demo-0001/BV-11337/17",
+   "text": "Could Dale have seen anything through the frosted side glass before firing, and did he try to look?",
+   "phase": "deliberation"
+  },
+  {
+   "id": "Question:demo-0001/BV-11337/19",
+   "label": "Question",
+   "key": "demo-0001/BV-11337/19",
+   "text": "What exactly did Dale see through the frosted side glass before he fired?",
+   "phase": "deliberation"
+  },
+  {
+   "id": "Question:demo-0001/BV-11337/20",
+   "label": "Question",
+   "key": "demo-0001/BV-11337/20",
+   "text": "What exactly did Dale see through the frosted side glass before he fired?",
+   "phase": "deliberation"
+  },
+  {
+   "id": "Question:demo-0001/BV-06604/0",
+   "label": "Question",
+   "key": "demo-0001/BV-06604/0",
+   "text": "Did Mr. Hendricks actually see or know who was on the porch before he fired, and was the victim armed or making threats?",
+   "phase": "gut"
+  },
+  {
+   "id": "Question:demo-0001/BV-06604/1",
+   "label": "Question",
+   "key": "demo-0001/BV-06604/1",
+   "text": "Did the State's evidence show whether Mateo was actually trying to force the door, or only walking the porch?",
+   "phase": "evidence"
+  },
+  {
+   "id": "Question:demo-0001/BV-06604/2",
+   "label": "Question",
+   "key": "demo-0001/BV-06604/2",
+   "text": "Did Dale have any real chance to turn on a light or see through the side glass before firing?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-06604/3",
+   "label": "Question",
+   "key": "demo-0001/BV-06604/3",
+   "text": "Did Dale ever say anything to Ana, Ron or anyone else that showed he meant to shoot someone rather than just scare off thieves?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-06604/4",
+   "label": "Question",
+   "key": "demo-0001/BV-06604/4",
+   "text": "Did the footprints show any attempt to force the door, or only looking through the window?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-06604/5",
+   "label": "Question",
+   "key": "demo-0001/BV-06604/5",
+   "text": "Did Dale ever actually see who was on the porch before he fired?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-06604/6",
+   "label": "Question",
+   "key": "demo-0001/BV-06604/6",
+   "text": "Did Dale ever actually see who was on the porch before he fired?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-06604/7",
+   "label": "Question",
+   "key": "demo-0001/BV-06604/7",
+   "text": "Did the knob rattle hard enough that a reasonable man would think someone was forcing in?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-06604/8",
+   "label": "Question",
+   "key": "demo-0001/BV-06604/8",
+   "text": "Did Dale ever see the face of the person before firing, or only the hooded shape through the frosted glass?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-06604/9",
+   "label": "Question",
+   "key": "demo-0001/BV-06604/9",
+   "text": "Did Dale try to see who was on the porch before firing, and how long did the knocking and rattling go on before the shot?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-06604/10",
+   "label": "Question",
+   "key": "demo-0001/BV-06604/10",
+   "text": "Did Dale ever actually see Mateo, or any sign of a weapon, before firing?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-06604/11",
+   "label": "Question",
+   "key": "demo-0001/BV-06604/11",
+   "text": "Did Dale ever actually see anything through the frosted glass before firing, or did he only hear the knob?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-06604/12",
+   "label": "Question",
+   "key": "demo-0001/BV-06604/12",
+   "text": "Did anyone actually see Mateo at the door before the shot, or only hear him?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-06604/13",
+   "label": "Question",
+   "key": "demo-0001/BV-06604/13",
+   "text": "Did the State's experts ever say they could rule out 'open up' as the words spoken outside?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-06604/14",
+   "label": "Question",
+   "key": "demo-0001/BV-06604/14",
+   "text": "Did Dale ever try to see who was outside before firing, and did the knob really rattle hard?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-06604/15",
+   "label": "Question",
+   "key": "demo-0001/BV-06604/15",
+   "text": "Did Dale ever try to see who was outside before he fired, and did the door ever actually move under force?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-06604/16",
+   "label": "Question",
+   "key": "demo-0001/BV-06604/16",
+   "text": "Did the deadbolted door actually face any real force before the shot?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-06604/18",
+   "label": "Question",
+   "key": "demo-0001/BV-06604/18",
+   "text": "Could Dale have seen anything through the frosted side glass or turned on a light before he fired?",
+   "phase": "deliberation"
+  },
+  {
+   "id": "Question:demo-0001/BV-06604/19",
+   "label": "Question",
+   "key": "demo-0001/BV-06604/19",
+   "text": "What did Dale actually see through the frosted side glass before firing?",
+   "phase": "deliberation"
+  },
+  {
+   "id": "Question:demo-0001/BV-06604/20",
+   "label": "Question",
+   "key": "demo-0001/BV-06604/20",
+   "text": "What did Dale actually see through the frosted side glass before he fired?",
+   "phase": "deliberation"
+  },
+  {
+   "id": "Question:demo-0001/BV-03662/0",
+   "label": "Question",
+   "key": "demo-0001/BV-03662/0",
+   "text": "Did Mr. Hendricks actually see or hear a threat before he fired, and what exactly did he do after calling 911?",
+   "phase": "gut"
+  },
+  {
+   "id": "Question:demo-0001/BV-03662/1",
+   "label": "Question",
+   "key": "demo-0001/BV-03662/1",
+   "text": "Did Dale have any way to see who was outside before he fired, such as a light or the side window?",
+   "phase": "evidence"
+  },
+  {
+   "id": "Question:demo-0001/BV-03662/2",
+   "label": "Question",
+   "key": "demo-0001/BV-03662/2",
+   "text": "Did Dale have any light source or window view that would have let him identify the person before firing?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-03662/3",
+   "label": "Question",
+   "key": "demo-0001/BV-03662/3",
+   "text": "Did anyone actually try to force the door, or is that only Dale's word?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-03662/4",
+   "label": "Question",
+   "key": "demo-0001/BV-03662/4",
+   "text": "Did anyone actually see whether the person at the door was trying to force it, or is that only Dale's word?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-03662/5",
+   "label": "Question",
+   "key": "demo-0001/BV-03662/5",
+   "text": "Did the burglaries in December involve anyone threatening a person, or only outbuildings?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-03662/6",
+   "label": "Question",
+   "key": "demo-0001/BV-03662/6",
+   "text": "Did anyone actually hear or see the knob being forced, or is it only Dale's word?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-03662/7",
+   "label": "Question",
+   "key": "demo-0001/BV-03662/7",
+   "text": "Did Dale actually see anything through the frosted glass, or only a shape he assumed was a threat?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-03662/8",
+   "label": "Question",
+   "key": "demo-0001/BV-03662/8",
+   "text": "Did Dale ever look through the frosted glass or check who was at the door before firing?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-03662/9",
+   "label": "Question",
+   "key": "demo-0001/BV-03662/9",
+   "text": "Did anyone actually hear Mateo make a threat or try to force the knob hard, beyond Dale's word?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-03662/10",
+   "label": "Question",
+   "key": "demo-0001/BV-03662/10",
+   "text": "Did Dale have any way to see who was outside before firing, such as the frosted side glass or a light switch?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-03662/11",
+   "label": "Question",
+   "key": "demo-0001/BV-03662/11",
+   "text": "Did anyone ever establish whether the knob rattled hard, or what Dale actually saw through the frosted glass?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-03662/12",
+   "label": "Question",
+   "key": "demo-0001/BV-03662/12",
+   "text": "Did Mateo actually try to break in or was he begging to be let in, and did Dale have any reasonable way to see who was outside?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-03662/13",
+   "label": "Question",
+   "key": "demo-0001/BV-03662/13",
+   "text": "Did Dale have any real basis to think the person outside was an intruder, given he never looked and the porch light was out?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-03662/14",
+   "label": "Question",
+   "key": "demo-0001/BV-03662/14",
+   "text": "Did Dale have any real basis to think the rattling was a forced entry rather than the wind?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-03662/15",
+   "label": "Question",
+   "key": "demo-0001/BV-03662/15",
+   "text": "Did Dale actually see or hear anything that made him think the door was being forced, beyond the knob rattling?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-03662/16",
+   "label": "Question",
+   "key": "demo-0001/BV-03662/16",
+   "text": "Did Dale actually see the figure through the frosted glass, or only a dark shape, before he fired?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-03662/17",
+   "label": "Question",
+   "key": "demo-0001/BV-03662/17",
+   "text": "Could Dale have seen anything through the frosted side glass before firing?",
+   "phase": "deliberation"
+  },
+  {
+   "id": "Question:demo-0001/BV-03662/18",
+   "label": "Question",
+   "key": "demo-0001/BV-03662/18",
+   "text": "Did the side glass or porch give Dale any real view of who was outside before he fired?",
+   "phase": "deliberation"
+  },
+  {
+   "id": "Question:demo-0001/BV-03662/19",
+   "label": "Question",
+   "key": "demo-0001/BV-03662/19",
+   "text": "Did the frosted side glass or any light give Dale a clear view of who was at the door before he fired?",
+   "phase": "deliberation"
+  },
+  {
+   "id": "Question:demo-0001/BV-01627/0",
+   "label": "Question",
+   "key": "demo-0001/BV-01627/0",
+   "text": "Did Mr. Hendricks actually see or hear someone trying to get in, and what exactly did he say on the 911 call?",
+   "phase": "gut"
+  },
+  {
+   "id": "Question:demo-0001/BV-01627/1",
+   "label": "Question",
+   "key": "demo-0001/BV-01627/1",
+   "text": "Did Dale have any reasonable way to identify who was on the porch before firing?",
+   "phase": "evidence"
+  },
+  {
+   "id": "Question:demo-0001/BV-01627/2",
+   "label": "Question",
+   "key": "demo-0001/BV-01627/2",
+   "text": "Did Dale have any real chance to see the person through the frosted glass before he fired?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-01627/3",
+   "label": "Question",
+   "key": "demo-0001/BV-01627/3",
+   "text": "Did anyone else hear Dale say that, or was it only Ron Petersen, and was it tied to any specific threat?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-01627/4",
+   "label": "Question",
+   "key": "demo-0001/BV-01627/4",
+   "text": "Did anyone see the figure at the window or hear the rattling before the shot?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-01627/5",
+   "label": "Question",
+   "key": "demo-0001/BV-01627/5",
+   "text": "Did Dale actually see the figure or hear the knob before firing?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-01627/6",
+   "label": "Question",
+   "key": "demo-0001/BV-01627/6",
+   "text": "Did anyone actually test whether the knob could be forced, or only that the deadbolt held?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-01627/7",
+   "label": "Question",
+   "key": "demo-0001/BV-01627/7",
+   "text": "Did Mateo have any reason to think a stranger's house was safe, and did anyone verify the voice saying 'please help'?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-01627/8",
+   "label": "Question",
+   "key": "demo-0001/BV-01627/8",
+   "text": "Did Dale actually see a person, or only a shape, before he fired?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-01627/9",
+   "label": "Question",
+   "key": "demo-0001/BV-01627/9",
+   "text": "Did the 911 recording capture the doorknob rattling, or only Dale's word that it did?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-01627/10",
+   "label": "Question",
+   "key": "demo-0001/BV-01627/10",
+   "text": "Did Dale have any way to see outside before firing, such as the frosted glass or a light switch within reach?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-01627/11",
+   "label": "Question",
+   "key": "demo-0001/BV-01627/11",
+   "text": "Did the defense's footprint evidence and the frosted-glass sighting establish that Dale actually saw a threat, or was the knob rattling only Dale's word?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-01627/12",
+   "label": "Question",
+   "key": "demo-0001/BV-01627/12",
+   "text": "Did Dale actually see anything through the frosted glass before he fired, or only a dark shape?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-01627/13",
+   "label": "Question",
+   "key": "demo-0001/BV-01627/13",
+   "text": "Did Dale have any real way to see who was outside before firing?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-01627/14",
+   "label": "Question",
+   "key": "demo-0001/BV-01627/14",
+   "text": "Did Dale ever see who was on the porch before he fired, or only a dark shape?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-01627/15",
+   "label": "Question",
+   "key": "demo-0001/BV-01627/15",
+   "text": "Did Dale actually see that the person was a threat, or only a dark shape through frosted glass?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-01627/16",
+   "label": "Question",
+   "key": "demo-0001/BV-01627/16",
+   "text": "Did the State's experts ever establish whether the knob rattling was forceful or just a hand on the knob?",
+   "phase": "argument"
+  },
+  {
+   "id": "Question:demo-0001/BV-01627/17",
+   "label": "Question",
+   "key": "demo-0001/BV-01627/17",
+   "text": "Could Dale actually have seen anything through the frosted side glass before firing?",
+   "phase": "deliberation"
+  },
+  {
+   "id": "Question:demo-0001/BV-01627/18",
+   "label": "Question",
+   "key": "demo-0001/BV-01627/18",
+   "text": "Did Dale have any way to see who was at the door before he fired?",
+   "phase": "deliberation"
+  },
+  {
+   "id": "Question:demo-0001/BV-01627/20",
+   "label": "Question",
+   "key": "demo-0001/BV-01627/20",
+   "text": "Did Dale ever look through the frosted side glass or see anything beyond the dark hooded shape before firing?",
+   "phase": "deliberation"
+  }
+ ],
+ "links": [
+  {
+   "source": "Resident:BV-02340",
+   "target": "Jury:demo-0001",
+   "type": "SEATED_ON",
+   "seat": 1,
+   "role": "listener"
+  },
+  {
+   "source": "Resident:BV-09901",
+   "target": "Jury:demo-0001",
+   "type": "SEATED_ON",
+   "seat": 2,
+   "role": "swing"
+  },
+  {
+   "source": "Resident:BV-01101",
+   "target": "Jury:demo-0001",
+   "type": "SEATED_ON",
+   "seat": 3,
+   "role": "speaker_guilty"
+  },
+  {
+   "source": "Resident:BV-04445",
+   "target": "Jury:demo-0001",
+   "type": "SEATED_ON",
+   "seat": 4,
+   "role": "listener"
+  },
+  {
+   "source": "Resident:BV-02038",
+   "target": "Jury:demo-0001",
+   "type": "SEATED_ON",
+   "seat": 5,
+   "role": "speaker_guilty"
+  },
+  {
+   "source": "Resident:BV-08606",
+   "target": "Jury:demo-0001",
+   "type": "SEATED_ON",
+   "seat": 6,
+   "role": "listener"
+  },
+  {
+   "source": "Resident:BV-07810",
+   "target": "Jury:demo-0001",
+   "type": "SEATED_ON",
+   "seat": 7,
+   "role": "listener"
+  },
+  {
+   "source": "Resident:BV-08211",
+   "target": "Jury:demo-0001",
+   "type": "SEATED_ON",
+   "seat": 8,
+   "role": "speaker_not_guilty"
+  },
+  {
+   "source": "Resident:BV-11337",
+   "target": "Jury:demo-0001",
+   "type": "SEATED_ON",
+   "seat": 9,
+   "role": "listener"
+  },
+  {
+   "source": "Resident:BV-06604",
+   "target": "Jury:demo-0001",
+   "type": "SEATED_ON",
+   "seat": 10,
+   "role": "speaker_guilty"
+  },
+  {
+   "source": "Resident:BV-03662",
+   "target": "Jury:demo-0001",
+   "type": "SEATED_ON",
+   "seat": 11,
+   "role": "listener"
+  },
+  {
+   "source": "Resident:BV-01627",
+   "target": "Jury:demo-0001",
+   "type": "SEATED_ON",
+   "seat": 12,
+   "role": "listener"
+  },
+  {
+   "source": "Argument:P3",
+   "target": "Resident:BV-02340",
+   "type": "SHIFTED",
+   "pos": 1,
+   "delta": 10
+  },
+  {
+   "source": "Argument:P4",
+   "target": "Resident:BV-02340",
+   "type": "SHIFTED",
+   "pos": 2,
+   "delta": -50
+  },
+  {
+   "source": "Argument:D5",
+   "target": "Resident:BV-02340",
+   "type": "SHIFTED",
+   "pos": 3,
+   "delta": 55
+  },
+  {
+   "source": "Argument:D4",
+   "target": "Resident:BV-02340",
+   "type": "SHIFTED",
+   "pos": 4,
+   "delta": 5
+  },
+  {
+   "source": "Argument:D2",
+   "target": "Resident:BV-02340",
+   "type": "SHIFTED",
+   "pos": 5,
+   "delta": -50
+  },
+  {
+   "source": "Argument:P2",
+   "target": "Resident:BV-02340",
+   "type": "SHIFTED",
+   "pos": 6,
+   "delta": 55
+  },
+  {
+   "source": "Argument:P6",
+   "target": "Resident:BV-02340",
+   "type": "SHIFTED",
+   "pos": 7,
+   "delta": -25
+  },
+  {
+   "source": "Argument:P5",
+   "target": "Resident:BV-02340",
+   "type": "SHIFTED",
+   "pos": 8,
+   "delta": 10
+  },
+  {
+   "source": "Argument:D8",
+   "target": "Resident:BV-02340",
+   "type": "SHIFTED",
+   "pos": 9,
+   "delta": 5
+  },
+  {
+   "source": "Argument:D7",
+   "target": "Resident:BV-02340",
+   "type": "SHIFTED",
+   "pos": 10,
+   "delta": 0
+  },
+  {
+   "source": "Argument:D3",
+   "target": "Resident:BV-02340",
+   "type": "SHIFTED",
+   "pos": 11,
+   "delta": -15
+  },
+  {
+   "source": "Argument:D6",
+   "target": "Resident:BV-02340",
+   "type": "SHIFTED",
+   "pos": 12,
+   "delta": 10
+  },
+  {
+   "source": "Argument:P7",
+   "target": "Resident:BV-02340",
+   "type": "SHIFTED",
+   "pos": 13,
+   "delta": -50
+  },
+  {
+   "source": "Argument:P1",
+   "target": "Resident:BV-02340",
+   "type": "SHIFTED",
+   "pos": 14,
+   "delta": 60
+  },
+  {
+   "source": "Argument:D1",
+   "target": "Resident:BV-02340",
+   "type": "SHIFTED",
+   "pos": 15,
+   "delta": -5
+  },
+  {
+   "source": "Argument:P3",
+   "target": "Resident:BV-09901",
+   "type": "SHIFTED",
+   "pos": 1,
+   "delta": 10
+  },
+  {
+   "source": "Argument:P4",
+   "target": "Resident:BV-09901",
+   "type": "SHIFTED",
+   "pos": 2,
+   "delta": -50
+  },
+  {
+   "source": "Argument:D5",
+   "target": "Resident:BV-09901",
+   "type": "SHIFTED",
+   "pos": 3,
+   "delta": 40
+  },
+  {
+   "source": "Argument:D4",
+   "target": "Resident:BV-09901",
+   "type": "SHIFTED",
+   "pos": 4,
+   "delta": 15
+  },
+  {
+   "source": "Argument:D2",
+   "target": "Resident:BV-09901",
+   "type": "SHIFTED",
+   "pos": 5,
+   "delta": -5
+  },
+  {
+   "source": "Argument:P2",
+   "target": "Resident:BV-09901",
+   "type": "SHIFTED",
+   "pos": 6,
+   "delta": -10
+  },
+  {
+   "source": "Argument:P6",
+   "target": "Resident:BV-09901",
+   "type": "SHIFTED",
+   "pos": 7,
+   "delta": 0
+  },
+  {
+   "source": "Argument:P5",
+   "target": "Resident:BV-09901",
+   "type": "SHIFTED",
+   "pos": 8,
+   "delta": 15
+  },
+  {
+   "source": "Argument:D8",
+   "target": "Resident:BV-09901",
+   "type": "SHIFTED",
+   "pos": 9,
+   "delta": -45
+  },
+  {
+   "source": "Argument:D7",
+   "target": "Resident:BV-09901",
+   "type": "SHIFTED",
+   "pos": 10,
+   "delta": 45
+  },
+  {
+   "source": "Argument:D3",
+   "target": "Resident:BV-09901",
+   "type": "SHIFTED",
+   "pos": 11,
+   "delta": -15
+  },
+  {
+   "source": "Argument:D6",
+   "target": "Resident:BV-09901",
+   "type": "SHIFTED",
+   "pos": 12,
+   "delta": 15
+  },
+  {
+   "source": "Argument:P7",
+   "target": "Resident:BV-09901",
+   "type": "SHIFTED",
+   "pos": 13,
+   "delta": 5
+  },
+  {
+   "source": "Argument:P1",
+   "target": "Resident:BV-09901",
+   "type": "SHIFTED",
+   "pos": 14,
+   "delta": -20
+  },
+  {
+   "source": "Argument:D1",
+   "target": "Resident:BV-09901",
+   "type": "SHIFTED",
+   "pos": 15,
+   "delta": 0
+  },
+  {
+   "source": "Argument:P3",
+   "target": "Resident:BV-01101",
+   "type": "SHIFTED",
+   "pos": 1,
+   "delta": -5
+  },
+  {
+   "source": "Argument:P4",
+   "target": "Resident:BV-01101",
+   "type": "SHIFTED",
+   "pos": 2,
+   "delta": -15
+  },
+  {
+   "source": "Argument:D5",
+   "target": "Resident:BV-01101",
+   "type": "SHIFTED",
+   "pos": 3,
+   "delta": 0
+  },
+  {
+   "source": "Argument:D4",
+   "target": "Resident:BV-01101",
+   "type": "SHIFTED",
+   "pos": 4,
+   "delta": 0
+  },
+  {
+   "source": "Argument:D2",
+   "target": "Resident:BV-01101",
+   "type": "SHIFTED",
+   "pos": 5,
+   "delta": -30
+  },
+  {
+   "source": "Argument:P2",
+   "target": "Resident:BV-01101",
+   "type": "SHIFTED",
+   "pos": 6,
+   "delta": 25
+  },
+  {
+   "source": "Argument:P6",
+   "target": "Resident:BV-01101",
+   "type": "SHIFTED",
+   "pos": 7,
+   "delta": 5
+  },
+  {
+   "source": "Argument:P5",
+   "target": "Resident:BV-01101",
+   "type": "SHIFTED",
+   "pos": 8,
+   "delta": 10
+  },
+  {
+   "source": "Argument:D8",
+   "target": "Resident:BV-01101",
+   "type": "SHIFTED",
+   "pos": 9,
+   "delta": 5
+  },
+  {
+   "source": "Argument:D7",
+   "target": "Resident:BV-01101",
+   "type": "SHIFTED",
+   "pos": 10,
+   "delta": 20
+  },
+  {
+   "source": "Argument:D3",
+   "target": "Resident:BV-01101",
+   "type": "SHIFTED",
+   "pos": 11,
+   "delta": -35
+  },
+  {
+   "source": "Argument:D6",
+   "target": "Resident:BV-01101",
+   "type": "SHIFTED",
+   "pos": 12,
+   "delta": 15
+  },
+  {
+   "source": "Argument:P7",
+   "target": "Resident:BV-01101",
+   "type": "SHIFTED",
+   "pos": 13,
+   "delta": 5
+  },
+  {
+   "source": "Argument:P1",
+   "target": "Resident:BV-01101",
+   "type": "SHIFTED",
+   "pos": 14,
+   "delta": 15
+  },
+  {
+   "source": "Argument:D1",
+   "target": "Resident:BV-01101",
+   "type": "SHIFTED",
+   "pos": 15,
+   "delta": 0
+  },
+  {
+   "source": "Argument:P3",
+   "target": "Resident:BV-04445",
+   "type": "SHIFTED",
+   "pos": 1,
+   "delta": 45
+  },
+  {
+   "source": "Argument:P4",
+   "target": "Resident:BV-04445",
+   "type": "SHIFTED",
+   "pos": 2,
+   "delta": 0
+  },
+  {
+   "source": "Argument:D5",
+   "target": "Resident:BV-04445",
+   "type": "SHIFTED",
+   "pos": 3,
+   "delta": -55
+  },
+  {
+   "source": "Argument:D4",
+   "target": "Resident:BV-04445",
+   "type": "SHIFTED",
+   "pos": 4,
+   "delta": 35
+  },
+  {
+   "source": "Argument:D2",
+   "target": "Resident:BV-04445",
+   "type": "SHIFTED",
+   "pos": 5,
+   "delta": -45
+  },
+  {
+   "source": "Argument:P2",
+   "target": "Resident:BV-04445",
+   "type": "SHIFTED",
+   "pos": 6,
+   "delta": 10
+  },
+  {
+   "source": "Argument:P6",
+   "target": "Resident:BV-04445",
+   "type": "SHIFTED",
+   "pos": 7,
+   "delta": 55
+  },
+  {
+   "source": "Argument:P5",
+   "target": "Resident:BV-04445",
+   "type": "SHIFTED",
+   "pos": 8,
+   "delta": -5
+  },
+  {
+   "source": "Argument:D8",
+   "target": "Resident:BV-04445",
+   "type": "SHIFTED",
+   "pos": 9,
+   "delta": 5
+  },
+  {
+   "source": "Argument:D7",
+   "target": "Resident:BV-04445",
+   "type": "SHIFTED",
+   "pos": 10,
+   "delta": 5
+  },
+  {
+   "source": "Argument:D3",
+   "target": "Resident:BV-04445",
+   "type": "SHIFTED",
+   "pos": 11,
+   "delta": -10
+  },
+  {
+   "source": "Argument:D6",
+   "target": "Resident:BV-04445",
+   "type": "SHIFTED",
+   "pos": 12,
+   "delta": -40
+  },
+  {
+   "source": "Argument:P7",
+   "target": "Resident:BV-04445",
+   "type": "SHIFTED",
+   "pos": 13,
+   "delta": 45
+  },
+  {
+   "source": "Argument:P1",
+   "target": "Resident:BV-04445",
+   "type": "SHIFTED",
+   "pos": 14,
+   "delta": -5
+  },
+  {
+   "source": "Argument:D1",
+   "target": "Resident:BV-04445",
+   "type": "SHIFTED",
+   "pos": 15,
+   "delta": -15
+  },
+  {
+   "source": "Argument:P3",
+   "target": "Resident:BV-02038",
+   "type": "SHIFTED",
+   "pos": 1,
+   "delta": 0
+  },
+  {
+   "source": "Argument:P4",
+   "target": "Resident:BV-02038",
+   "type": "SHIFTED",
+   "pos": 2,
+   "delta": -55
+  },
+  {
+   "source": "Argument:D5",
+   "target": "Resident:BV-02038",
+   "type": "SHIFTED",
+   "pos": 3,
+   "delta": 60
+  },
+  {
+   "source": "Argument:D4",
+   "target": "Resident:BV-02038",
+   "type": "SHIFTED",
+   "pos": 4,
+   "delta": 15
+  },
+  {
+   "source": "Argument:D2",
+   "target": "Resident:BV-02038",
+   "type": "SHIFTED",
+   "pos": 5,
+   "delta": 0
+  },
+  {
+   "source": "Argument:P2",
+   "target": "Resident:BV-02038",
+   "type": "SHIFTED",
+   "pos": 6,
+   "delta": -20
+  },
+  {
+   "source": "Argument:P6",
+   "target": "Resident:BV-02038",
+   "type": "SHIFTED",
+   "pos": 7,
+   "delta": 0
+  },
+  {
+   "source": "Argument:P5",
+   "target": "Resident:BV-02038",
+   "type": "SHIFTED",
+   "pos": 8,
+   "delta": 10
+  },
+  {
+   "source": "Argument:D8",
+   "target": "Resident:BV-02038",
+   "type": "SHIFTED",
+   "pos": 9,
+   "delta": -10
+  },
+  {
+   "source": "Argument:D7",
+   "target": "Resident:BV-02038",
+   "type": "SHIFTED",
+   "pos": 10,
+   "delta": 20
+  },
+  {
+   "source": "Argument:D3",
+   "target": "Resident:BV-02038",
+   "type": "SHIFTED",
+   "pos": 11,
+   "delta": 0
+  },
+  {
+   "source": "Argument:D6",
+   "target": "Resident:BV-02038",
+   "type": "SHIFTED",
+   "pos": 12,
+   "delta": 0
+  },
+  {
+   "source": "Argument:P7",
+   "target": "Resident:BV-02038",
+   "type": "SHIFTED",
+   "pos": 13,
+   "delta": -15
+  },
+  {
+   "source": "Argument:P1",
+   "target": "Resident:BV-02038",
+   "type": "SHIFTED",
+   "pos": 14,
+   "delta": -10
+  },
+  {
+   "source": "Argument:D1",
+   "target": "Resident:BV-02038",
+   "type": "SHIFTED",
+   "pos": 15,
+   "delta": 10
+  },
+  {
+   "source": "Argument:P3",
+   "target": "Resident:BV-08606",
+   "type": "SHIFTED",
+   "pos": 1,
+   "delta": -25
+  },
+  {
+   "source": "Argument:P4",
+   "target": "Resident:BV-08606",
+   "type": "SHIFTED",
+   "pos": 2,
+   "delta": -10
+  },
+  {
+   "source": "Argument:D5",
+   "target": "Resident:BV-08606",
+   "type": "SHIFTED",
+   "pos": 3,
+   "delta": 15
+  },
+  {
+   "source": "Argument:D4",
+   "target": "Resident:BV-08606",
+   "type": "SHIFTED",
+   "pos": 4,
+   "delta": -5
+  },
+  {
+   "source": "Argument:D2",
+   "target": "Resident:BV-08606",
+   "type": "SHIFTED",
+   "pos": 5,
+   "delta": -20
+  },
+  {
+   "source": "Argument:P2",
+   "target": "Resident:BV-08606",
+   "type": "SHIFTED",
+   "pos": 6,
+   "delta": 45
+  },
+  {
+   "source": "Argument:P6",
+   "target": "Resident:BV-08606",
+   "type": "SHIFTED",
+   "pos": 7,
+   "delta": -75
+  },
+  {
+   "source": "Argument:P5",
+   "target": "Resident:BV-08606",
+   "type": "SHIFTED",
+   "pos": 8,
+   "delta": 10
+  },
+  {
+   "source": "Argument:D8",
+   "target": "Resident:BV-08606",
+   "type": "SHIFTED",
+   "pos": 9,
+   "delta": 30
+  },
+  {
+   "source": "Argument:D7",
+   "target": "Resident:BV-08606",
+   "type": "SHIFTED",
+   "pos": 10,
+   "delta": 15
+  },
+  {
+   "source": "Argument:D3",
+   "target": "Resident:BV-08606",
+   "type": "SHIFTED",
+   "pos": 11,
+   "delta": -55
+  },
+  {
+   "source": "Argument:D6",
+   "target": "Resident:BV-08606",
+   "type": "SHIFTED",
+   "pos": 12,
+   "delta": 55
+  },
+  {
+   "source": "Argument:P7",
+   "target": "Resident:BV-08606",
+   "type": "SHIFTED",
+   "pos": 13,
+   "delta": 20
+  },
+  {
+   "source": "Argument:P1",
+   "target": "Resident:BV-08606",
+   "type": "SHIFTED",
+   "pos": 14,
+   "delta": -15
+  },
+  {
+   "source": "Argument:D1",
+   "target": "Resident:BV-08606",
+   "type": "SHIFTED",
+   "pos": 15,
+   "delta": -5
+  },
+  {
+   "source": "Argument:P3",
+   "target": "Resident:BV-07810",
+   "type": "SHIFTED",
+   "pos": 1,
+   "delta": -5
+  },
+  {
+   "source": "Argument:P4",
+   "target": "Resident:BV-07810",
+   "type": "SHIFTED",
+   "pos": 2,
+   "delta": -50
+  },
+  {
+   "source": "Argument:D5",
+   "target": "Resident:BV-07810",
+   "type": "SHIFTED",
+   "pos": 3,
+   "delta": 40
+  },
+  {
+   "source": "Argument:D4",
+   "target": "Resident:BV-07810",
+   "type": "SHIFTED",
+   "pos": 4,
+   "delta": 15
+  },
+  {
+   "source": "Argument:D2",
+   "target": "Resident:BV-07810",
+   "type": "SHIFTED",
+   "pos": 5,
+   "delta": 5
+  },
+  {
+   "source": "Argument:P2",
+   "target": "Resident:BV-07810",
+   "type": "SHIFTED",
+   "pos": 6,
+   "delta": 0
+  },
+  {
+   "source": "Argument:P6",
+   "target": "Resident:BV-07810",
+   "type": "SHIFTED",
+   "pos": 7,
+   "delta": -5
+  },
+  {
+   "source": "Argument:P5",
+   "target": "Resident:BV-07810",
+   "type": "SHIFTED",
+   "pos": 8,
+   "delta": 0
+  },
+  {
+   "source": "Argument:D8",
+   "target": "Resident:BV-07810",
+   "type": "SHIFTED",
+   "pos": 9,
+   "delta": 0
+  },
+  {
+   "source": "Argument:D7",
+   "target": "Resident:BV-07810",
+   "type": "SHIFTED",
+   "pos": 10,
+   "delta": 0
+  },
+  {
+   "source": "Argument:D3",
+   "target": "Resident:BV-07810",
+   "type": "SHIFTED",
+   "pos": 11,
+   "delta": 0
+  },
+  {
+   "source": "Argument:D6",
+   "target": "Resident:BV-07810",
+   "type": "SHIFTED",
+   "pos": 12,
+   "delta": 0
+  },
+  {
+   "source": "Argument:P7",
+   "target": "Resident:BV-07810",
+   "type": "SHIFTED",
+   "pos": 13,
+   "delta": 0
+  },
+  {
+   "source": "Argument:P1",
+   "target": "Resident:BV-07810",
+   "type": "SHIFTED",
+   "pos": 14,
+   "delta": -15
+  },
+  {
+   "source": "Argument:D1",
+   "target": "Resident:BV-07810",
+   "type": "SHIFTED",
+   "pos": 15,
+   "delta": 15
+  },
+  {
+   "source": "Argument:P3",
+   "target": "Resident:BV-08211",
+   "type": "SHIFTED",
+   "pos": 1,
+   "delta": 50
+  },
+  {
+   "source": "Argument:P4",
+   "target": "Resident:BV-08211",
+   "type": "SHIFTED",
+   "pos": 2,
+   "delta": -50
+  },
+  {
+   "source": "Argument:D5",
+   "target": "Resident:BV-08211",
+   "type": "SHIFTED",
+   "pos": 3,
+   "delta": 0
+  },
+  {
+   "source": "Argument:D4",
+   "target": "Resident:BV-08211",
+   "type": "SHIFTED",
+   "pos": 4,
+   "delta": 55
+  },
+  {
+   "source": "Argument:D2",
+   "target": "Resident:BV-08211",
+   "type": "SHIFTED",
+   "pos": 5,
+   "delta": -15
+  },
+  {
+   "source": "Argument:P2",
+   "target": "Resident:BV-08211",
+   "type": "SHIFTED",
+   "pos": 6,
+   "delta": 0
+  },
+  {
+   "source": "Argument:P6",
+   "target": "Resident:BV-08211",
+   "type": "SHIFTED",
+   "pos": 7,
+   "delta": 10
+  },
+  {
+   "source": "Argument:P5",
+   "target": "Resident:BV-08211",
+   "type": "SHIFTED",
+   "pos": 8,
+   "delta": -10
+  },
+  {
+   "source": "Argument:D8",
+   "target": "Resident:BV-08211",
+   "type": "SHIFTED",
+   "pos": 9,
+   "delta": 0
+  },
+  {
+   "source": "Argument:D7",
+   "target": "Resident:BV-08211",
+   "type": "SHIFTED",
+   "pos": 10,
+   "delta": -40
+  },
+  {
+   "source": "Argument:D3",
+   "target": "Resident:BV-08211",
+   "type": "SHIFTED",
+   "pos": 11,
+   "delta": 55
+  },
+  {
+   "source": "Argument:D6",
+   "target": "Resident:BV-08211",
+   "type": "SHIFTED",
+   "pos": 12,
+   "delta": -15
+  },
+  {
+   "source": "Argument:P7",
+   "target": "Resident:BV-08211",
+   "type": "SHIFTED",
+   "pos": 13,
+   "delta": 20
+  },
+  {
+   "source": "Argument:P1",
+   "target": "Resident:BV-08211",
+   "type": "SHIFTED",
+   "pos": 14,
+   "delta": -20
+  },
+  {
+   "source": "Argument:D1",
+   "target": "Resident:BV-08211",
+   "type": "SHIFTED",
+   "pos": 15,
+   "delta": -60
+  },
+  {
+   "source": "Argument:P3",
+   "target": "Resident:BV-11337",
+   "type": "SHIFTED",
+   "pos": 1,
+   "delta": -55
+  },
+  {
+   "source": "Argument:P4",
+   "target": "Resident:BV-11337",
+   "type": "SHIFTED",
+   "pos": 2,
+   "delta": 0
+  },
+  {
+   "source": "Argument:D5",
+   "target": "Resident:BV-11337",
+   "type": "SHIFTED",
+   "pos": 3,
+   "delta": 40
+  },
+  {
+   "source": "Argument:D4",
+   "target": "Resident:BV-11337",
+   "type": "SHIFTED",
+   "pos": 4,
+   "delta": 0
+  },
+  {
+   "source": "Argument:D2",
+   "target": "Resident:BV-11337",
+   "type": "SHIFTED",
+   "pos": 5,
+   "delta": 0
+  },
+  {
+   "source": "Argument:P2",
+   "target": "Resident:BV-11337",
+   "type": "SHIFTED",
+   "pos": 6,
+   "delta": -5
+  },
+  {
+   "source": "Argument:P6",
+   "target": "Resident:BV-11337",
+   "type": "SHIFTED",
+   "pos": 7,
+   "delta": 20
+  },
+  {
+   "source": "Argument:P5",
+   "target": "Resident:BV-11337",
+   "type": "SHIFTED",
+   "pos": 8,
+   "delta": -15
+  },
+  {
+   "source": "Argument:D8",
+   "target": "Resident:BV-11337",
+   "type": "SHIFTED",
+   "pos": 9,
+   "delta": -10
+  },
+  {
+   "source": "Argument:D7",
+   "target": "Resident:BV-11337",
+   "type": "SHIFTED",
+   "pos": 10,
+   "delta": 25
+  },
+  {
+   "source": "Argument:D3",
+   "target": "Resident:BV-11337",
+   "type": "SHIFTED",
+   "pos": 11,
+   "delta": 0
+  },
+  {
+   "source": "Argument:D6",
+   "target": "Resident:BV-11337",
+   "type": "SHIFTED",
+   "pos": 12,
+   "delta": 0
+  },
+  {
+   "source": "Argument:P7",
+   "target": "Resident:BV-11337",
+   "type": "SHIFTED",
+   "pos": 13,
+   "delta": -5
+  },
+  {
+   "source": "Argument:P1",
+   "target": "Resident:BV-11337",
+   "type": "SHIFTED",
+   "pos": 14,
+   "delta": 0
+  },
+  {
+   "source": "Argument:D1",
+   "target": "Resident:BV-11337",
+   "type": "SHIFTED",
+   "pos": 15,
+   "delta": -45
+  },
+  {
+   "source": "Argument:P3",
+   "target": "Resident:BV-06604",
+   "type": "SHIFTED",
+   "pos": 1,
+   "delta": -5
+  },
+  {
+   "source": "Argument:P4",
+   "target": "Resident:BV-06604",
+   "type": "SHIFTED",
+   "pos": 2,
+   "delta": -65
+  },
+  {
+   "source": "Argument:D5",
+   "target": "Resident:BV-06604",
+   "type": "SHIFTED",
+   "pos": 3,
+   "delta": 70
+  },
+  {
+   "source": "Argument:D4",
+   "target": "Resident:BV-06604",
+   "type": "SHIFTED",
+   "pos": 4,
+   "delta": -15
+  },
+  {
+   "source": "Argument:D2",
+   "target": "Resident:BV-06604",
+   "type": "SHIFTED",
+   "pos": 5,
+   "delta": 0
+  },
+  {
+   "source": "Argument:P2",
+   "target": "Resident:BV-06604",
+   "type": "SHIFTED",
+   "pos": 6,
+   "delta": 15
+  },
+  {
+   "source": "Argument:P6",
+   "target": "Resident:BV-06604",
+   "type": "SHIFTED",
+   "pos": 7,
+   "delta": -15
+  },
+  {
+   "source": "Argument:P5",
+   "target": "Resident:BV-06604",
+   "type": "SHIFTED",
+   "pos": 8,
+   "delta": -40
+  },
+  {
+   "source": "Argument:D8",
+   "target": "Resident:BV-06604",
+   "type": "SHIFTED",
+   "pos": 9,
+   "delta": 55
+  },
+  {
+   "source": "Argument:D7",
+   "target": "Resident:BV-06604",
+   "type": "SHIFTED",
+   "pos": 10,
+   "delta": 5
+  },
+  {
+   "source": "Argument:D3",
+   "target": "Resident:BV-06604",
+   "type": "SHIFTED",
+   "pos": 11,
+   "delta": -20
+  },
+  {
+   "source": "Argument:D6",
+   "target": "Resident:BV-06604",
+   "type": "SHIFTED",
+   "pos": 12,
+   "delta": -55
+  },
+  {
+   "source": "Argument:P7",
+   "target": "Resident:BV-06604",
+   "type": "SHIFTED",
+   "pos": 13,
+   "delta": 70
+  },
+  {
+   "source": "Argument:P1",
+   "target": "Resident:BV-06604",
+   "type": "SHIFTED",
+   "pos": 14,
+   "delta": 0
+  },
+  {
+   "source": "Argument:D1",
+   "target": "Resident:BV-06604",
+   "type": "SHIFTED",
+   "pos": 15,
+   "delta": -20
+  },
+  {
+   "source": "Argument:P3",
+   "target": "Resident:BV-03662",
+   "type": "SHIFTED",
+   "pos": 1,
+   "delta": 0
+  },
+  {
+   "source": "Argument:P4",
+   "target": "Resident:BV-03662",
+   "type": "SHIFTED",
+   "pos": 2,
+   "delta": -10
+  },
+  {
+   "source": "Argument:D5",
+   "target": "Resident:BV-03662",
+   "type": "SHIFTED",
+   "pos": 3,
+   "delta": -65
+  },
+  {
+   "source": "Argument:D4",
+   "target": "Resident:BV-03662",
+   "type": "SHIFTED",
+   "pos": 4,
+   "delta": 35
+  },
+  {
+   "source": "Argument:D2",
+   "target": "Resident:BV-03662",
+   "type": "SHIFTED",
+   "pos": 5,
+   "delta": -25
+  },
+  {
+   "source": "Argument:P2",
+   "target": "Resident:BV-03662",
+   "type": "SHIFTED",
+   "pos": 6,
+   "delta": 25
+  },
+  {
+   "source": "Argument:P6",
+   "target": "Resident:BV-03662",
+   "type": "SHIFTED",
+   "pos": 7,
+   "delta": -10
+  },
+  {
+   "source": "Argument:P5",
+   "target": "Resident:BV-03662",
+   "type": "SHIFTED",
+   "pos": 8,
+   "delta": 60
+  },
+  {
+   "source": "Argument:D8",
+   "target": "Resident:BV-03662",
+   "type": "SHIFTED",
+   "pos": 9,
+   "delta": -10
+  },
+  {
+   "source": "Argument:D7",
+   "target": "Resident:BV-03662",
+   "type": "SHIFTED",
+   "pos": 10,
+   "delta": 5
+  },
+  {
+   "source": "Argument:D3",
+   "target": "Resident:BV-03662",
+   "type": "SHIFTED",
+   "pos": 11,
+   "delta": 0
+  },
+  {
+   "source": "Argument:D6",
+   "target": "Resident:BV-03662",
+   "type": "SHIFTED",
+   "pos": 12,
+   "delta": 0
+  },
+  {
+   "source": "Argument:P7",
+   "target": "Resident:BV-03662",
+   "type": "SHIFTED",
+   "pos": 13,
+   "delta": -15
+  },
+  {
+   "source": "Argument:P1",
+   "target": "Resident:BV-03662",
+   "type": "SHIFTED",
+   "pos": 14,
+   "delta": 35
+  },
+  {
+   "source": "Argument:D1",
+   "target": "Resident:BV-03662",
+   "type": "SHIFTED",
+   "pos": 15,
+   "delta": -20
+  },
+  {
+   "source": "Argument:P3",
+   "target": "Resident:BV-01627",
+   "type": "SHIFTED",
+   "pos": 1,
+   "delta": -5
+  },
+  {
+   "source": "Argument:P4",
+   "target": "Resident:BV-01627",
+   "type": "SHIFTED",
+   "pos": 2,
+   "delta": -70
+  },
+  {
+   "source": "Argument:D5",
+   "target": "Resident:BV-01627",
+   "type": "SHIFTED",
+   "pos": 3,
+   "delta": 45
+  },
+  {
+   "source": "Argument:D4",
+   "target": "Resident:BV-01627",
+   "type": "SHIFTED",
+   "pos": 4,
+   "delta": 10
+  },
+  {
+   "source": "Argument:D2",
+   "target": "Resident:BV-01627",
+   "type": "SHIFTED",
+   "pos": 5,
+   "delta": -50
+  },
+  {
+   "source": "Argument:P2",
+   "target": "Resident:BV-01627",
+   "type": "SHIFTED",
+   "pos": 6,
+   "delta": 45
+  },
+  {
+   "source": "Argument:P6",
+   "target": "Resident:BV-01627",
+   "type": "SHIFTED",
+   "pos": 7,
+   "delta": 20
+  },
+  {
+   "source": "Argument:P5",
+   "target": "Resident:BV-01627",
+   "type": "SHIFTED",
+   "pos": 8,
+   "delta": -20
+  },
+  {
+   "source": "Argument:D8",
+   "target": "Resident:BV-01627",
+   "type": "SHIFTED",
+   "pos": 9,
+   "delta": 15
+  },
+  {
+   "source": "Argument:D7",
+   "target": "Resident:BV-01627",
+   "type": "SHIFTED",
+   "pos": 10,
+   "delta": 10
+  },
+  {
+   "source": "Argument:D3",
+   "target": "Resident:BV-01627",
+   "type": "SHIFTED",
+   "pos": 11,
+   "delta": -60
+  },
+  {
+   "source": "Argument:D6",
+   "target": "Resident:BV-01627",
+   "type": "SHIFTED",
+   "pos": 12,
+   "delta": 55
+  },
+  {
+   "source": "Argument:P7",
+   "target": "Resident:BV-01627",
+   "type": "SHIFTED",
+   "pos": 13,
+   "delta": -15
+  },
+  {
+   "source": "Argument:P1",
+   "target": "Resident:BV-01627",
+   "type": "SHIFTED",
+   "pos": 14,
+   "delta": 15
+  },
+  {
+   "source": "Argument:D1",
+   "target": "Resident:BV-01627",
+   "type": "SHIFTED",
+   "pos": 15,
+   "delta": 0
+  },
+  {
+   "source": "Resident:BV-02038",
+   "target": "Resident:BV-02340",
+   "type": "PERSUADED",
+   "round": 2,
+   "delta": 5,
+   "turn_id": "t-10"
+  },
+  {
+   "source": "Resident:BV-02038",
+   "target": "Resident:BV-02340",
+   "type": "PERSUADED",
+   "round": 3,
+   "delta": 3,
+   "turn_id": "t-15"
+  },
+  {
+   "source": "Resident:BV-02038",
+   "target": "Resident:BV-09901",
+   "type": "PERSUADED",
+   "round": 2,
+   "delta": 5,
+   "turn_id": "t-10"
+  },
+  {
+   "source": "Resident:BV-02038",
+   "target": "Resident:BV-04445",
+   "type": "PERSUADED",
+   "round": 4,
+   "delta": 5,
+   "turn_id": "t-19"
+  },
+  {
+   "source": "Resident:BV-02038",
+   "target": "Resident:BV-08606",
+   "type": "PERSUADED",
+   "round": 2,
+   "delta": 0,
+   "turn_id": "t-10"
+  },
+  {
+   "source": "Resident:BV-01101",
+   "target": "Resident:BV-11337",
+   "type": "PERSUADED",
+   "round": 1,
+   "delta": 35,
+   "turn_id": "t-03"
+  },
+  {
+   "source": "Resident:BV-09901",
+   "target": "Resident:BV-01627",
+   "type": "PERSUADED",
+   "round": 1,
+   "delta": -5,
+   "turn_id": "t-05"
+  },
+  {
+   "source": "Resident:BV-02038",
+   "target": "Resident:BV-01627",
+   "type": "PERSUADED",
+   "round": 2,
+   "delta": 0,
+   "turn_id": "t-10"
+  },
+  {
+   "source": "Resident:BV-02038",
+   "target": "Resident:BV-01627",
+   "type": "PERSUADED",
+   "round": 4,
+   "delta": 5,
+   "turn_id": "t-19"
+  },
+  {
+   "source": "Resident:BV-02340",
+   "target": "Question:demo-0001/BV-02340/0",
+   "type": "ASKED",
+   "phase": "gut"
+  },
+  {
+   "source": "Resident:BV-02340",
+   "target": "Question:demo-0001/BV-02340/1",
+   "type": "ASKED",
+   "phase": "evidence"
+  },
+  {
+   "source": "Resident:BV-02340",
+   "target": "Question:demo-0001/BV-02340/2",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-02340",
+   "target": "Question:demo-0001/BV-02340/3",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-02340",
+   "target": "Question:demo-0001/BV-02340/4",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-02340",
+   "target": "Question:demo-0001/BV-02340/5",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-02340",
+   "target": "Question:demo-0001/BV-02340/6",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-02340",
+   "target": "Question:demo-0001/BV-02340/7",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-02340",
+   "target": "Question:demo-0001/BV-02340/8",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-02340",
+   "target": "Question:demo-0001/BV-02340/9",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-02340",
+   "target": "Question:demo-0001/BV-02340/10",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-02340",
+   "target": "Question:demo-0001/BV-02340/11",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-02340",
+   "target": "Question:demo-0001/BV-02340/12",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-02340",
+   "target": "Question:demo-0001/BV-02340/13",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-02340",
+   "target": "Question:demo-0001/BV-02340/14",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-02340",
+   "target": "Question:demo-0001/BV-02340/15",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-02340",
+   "target": "Question:demo-0001/BV-02340/16",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-02340",
+   "target": "Question:demo-0001/BV-02340/17",
+   "type": "ASKED",
+   "phase": "deliberation"
+  },
+  {
+   "source": "Resident:BV-02340",
+   "target": "Question:demo-0001/BV-02340/18",
+   "type": "ASKED",
+   "phase": "deliberation"
+  },
+  {
+   "source": "Resident:BV-02340",
+   "target": "Question:demo-0001/BV-02340/19",
+   "type": "ASKED",
+   "phase": "deliberation"
+  },
+  {
+   "source": "Resident:BV-02340",
+   "target": "Question:demo-0001/BV-02340/20",
+   "type": "ASKED",
+   "phase": "deliberation"
+  },
+  {
+   "source": "Resident:BV-09901",
+   "target": "Question:demo-0001/BV-09901/0",
+   "type": "ASKED",
+   "phase": "gut"
+  },
+  {
+   "source": "Resident:BV-09901",
+   "target": "Question:demo-0001/BV-09901/1",
+   "type": "ASKED",
+   "phase": "evidence"
+  },
+  {
+   "source": "Resident:BV-09901",
+   "target": "Question:demo-0001/BV-09901/2",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-09901",
+   "target": "Question:demo-0001/BV-09901/3",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-09901",
+   "target": "Question:demo-0001/BV-09901/4",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-09901",
+   "target": "Question:demo-0001/BV-09901/5",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-09901",
+   "target": "Question:demo-0001/BV-09901/6",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-09901",
+   "target": "Question:demo-0001/BV-09901/7",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-09901",
+   "target": "Question:demo-0001/BV-09901/8",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-09901",
+   "target": "Question:demo-0001/BV-09901/9",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-09901",
+   "target": "Question:demo-0001/BV-09901/10",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-09901",
+   "target": "Question:demo-0001/BV-09901/11",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-09901",
+   "target": "Question:demo-0001/BV-09901/12",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-09901",
+   "target": "Question:demo-0001/BV-09901/13",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-09901",
+   "target": "Question:demo-0001/BV-09901/14",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-09901",
+   "target": "Question:demo-0001/BV-09901/15",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-09901",
+   "target": "Question:demo-0001/BV-09901/16",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-09901",
+   "target": "Question:demo-0001/BV-09901/18",
+   "type": "ASKED",
+   "phase": "deliberation"
+  },
+  {
+   "source": "Resident:BV-09901",
+   "target": "Question:demo-0001/BV-09901/19",
+   "type": "ASKED",
+   "phase": "deliberation"
+  },
+  {
+   "source": "Resident:BV-09901",
+   "target": "Question:demo-0001/BV-09901/20",
+   "type": "ASKED",
+   "phase": "deliberation"
+  },
+  {
+   "source": "Resident:BV-01101",
+   "target": "Question:demo-0001/BV-01101/0",
+   "type": "ASKED",
+   "phase": "gut"
+  },
+  {
+   "source": "Resident:BV-01101",
+   "target": "Question:demo-0001/BV-01101/1",
+   "type": "ASKED",
+   "phase": "evidence"
+  },
+  {
+   "source": "Resident:BV-01101",
+   "target": "Question:demo-0001/BV-01101/2",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-01101",
+   "target": "Question:demo-0001/BV-01101/3",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-01101",
+   "target": "Question:demo-0001/BV-01101/4",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-01101",
+   "target": "Question:demo-0001/BV-01101/5",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-01101",
+   "target": "Question:demo-0001/BV-01101/6",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-01101",
+   "target": "Question:demo-0001/BV-01101/7",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-01101",
+   "target": "Question:demo-0001/BV-01101/8",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-01101",
+   "target": "Question:demo-0001/BV-01101/9",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-01101",
+   "target": "Question:demo-0001/BV-01101/10",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-01101",
+   "target": "Question:demo-0001/BV-01101/11",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-01101",
+   "target": "Question:demo-0001/BV-01101/12",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-01101",
+   "target": "Question:demo-0001/BV-01101/13",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-01101",
+   "target": "Question:demo-0001/BV-01101/14",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-01101",
+   "target": "Question:demo-0001/BV-01101/15",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-01101",
+   "target": "Question:demo-0001/BV-01101/16",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-04445",
+   "target": "Question:demo-0001/BV-04445/0",
+   "type": "ASKED",
+   "phase": "gut"
+  },
+  {
+   "source": "Resident:BV-04445",
+   "target": "Question:demo-0001/BV-04445/1",
+   "type": "ASKED",
+   "phase": "evidence"
+  },
+  {
+   "source": "Resident:BV-04445",
+   "target": "Question:demo-0001/BV-04445/2",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-04445",
+   "target": "Question:demo-0001/BV-04445/3",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-04445",
+   "target": "Question:demo-0001/BV-04445/4",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-04445",
+   "target": "Question:demo-0001/BV-04445/5",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-04445",
+   "target": "Question:demo-0001/BV-04445/6",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-04445",
+   "target": "Question:demo-0001/BV-04445/7",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-04445",
+   "target": "Question:demo-0001/BV-04445/8",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-04445",
+   "target": "Question:demo-0001/BV-04445/9",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-04445",
+   "target": "Question:demo-0001/BV-04445/10",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-04445",
+   "target": "Question:demo-0001/BV-04445/11",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-04445",
+   "target": "Question:demo-0001/BV-04445/12",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-04445",
+   "target": "Question:demo-0001/BV-04445/13",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-04445",
+   "target": "Question:demo-0001/BV-04445/14",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-04445",
+   "target": "Question:demo-0001/BV-04445/15",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-04445",
+   "target": "Question:demo-0001/BV-04445/16",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-04445",
+   "target": "Question:demo-0001/BV-04445/17",
+   "type": "ASKED",
+   "phase": "deliberation"
+  },
+  {
+   "source": "Resident:BV-04445",
+   "target": "Question:demo-0001/BV-04445/19",
+   "type": "ASKED",
+   "phase": "deliberation"
+  },
+  {
+   "source": "Resident:BV-04445",
+   "target": "Question:demo-0001/BV-04445/20",
+   "type": "ASKED",
+   "phase": "deliberation"
+  },
+  {
+   "source": "Resident:BV-02038",
+   "target": "Question:demo-0001/BV-02038/0",
+   "type": "ASKED",
+   "phase": "gut"
+  },
+  {
+   "source": "Resident:BV-02038",
+   "target": "Question:demo-0001/BV-02038/1",
+   "type": "ASKED",
+   "phase": "evidence"
+  },
+  {
+   "source": "Resident:BV-02038",
+   "target": "Question:demo-0001/BV-02038/2",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-02038",
+   "target": "Question:demo-0001/BV-02038/3",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-02038",
+   "target": "Question:demo-0001/BV-02038/4",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-02038",
+   "target": "Question:demo-0001/BV-02038/5",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-02038",
+   "target": "Question:demo-0001/BV-02038/6",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-02038",
+   "target": "Question:demo-0001/BV-02038/7",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-02038",
+   "target": "Question:demo-0001/BV-02038/8",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-02038",
+   "target": "Question:demo-0001/BV-02038/9",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-02038",
+   "target": "Question:demo-0001/BV-02038/10",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-02038",
+   "target": "Question:demo-0001/BV-02038/11",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-02038",
+   "target": "Question:demo-0001/BV-02038/12",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-02038",
+   "target": "Question:demo-0001/BV-02038/13",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-02038",
+   "target": "Question:demo-0001/BV-02038/14",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-02038",
+   "target": "Question:demo-0001/BV-02038/15",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-02038",
+   "target": "Question:demo-0001/BV-02038/16",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-08606",
+   "target": "Question:demo-0001/BV-08606/0",
+   "type": "ASKED",
+   "phase": "gut"
+  },
+  {
+   "source": "Resident:BV-08606",
+   "target": "Question:demo-0001/BV-08606/1",
+   "type": "ASKED",
+   "phase": "evidence"
+  },
+  {
+   "source": "Resident:BV-08606",
+   "target": "Question:demo-0001/BV-08606/2",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-08606",
+   "target": "Question:demo-0001/BV-08606/3",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-08606",
+   "target": "Question:demo-0001/BV-08606/4",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-08606",
+   "target": "Question:demo-0001/BV-08606/5",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-08606",
+   "target": "Question:demo-0001/BV-08606/6",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-08606",
+   "target": "Question:demo-0001/BV-08606/7",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-08606",
+   "target": "Question:demo-0001/BV-08606/8",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-08606",
+   "target": "Question:demo-0001/BV-08606/9",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-08606",
+   "target": "Question:demo-0001/BV-08606/10",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-08606",
+   "target": "Question:demo-0001/BV-08606/11",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-08606",
+   "target": "Question:demo-0001/BV-08606/12",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-08606",
+   "target": "Question:demo-0001/BV-08606/13",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-08606",
+   "target": "Question:demo-0001/BV-08606/14",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-08606",
+   "target": "Question:demo-0001/BV-08606/15",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-08606",
+   "target": "Question:demo-0001/BV-08606/16",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-08606",
+   "target": "Question:demo-0001/BV-08606/17",
+   "type": "ASKED",
+   "phase": "deliberation"
+  },
+  {
+   "source": "Resident:BV-08606",
+   "target": "Question:demo-0001/BV-08606/18",
+   "type": "ASKED",
+   "phase": "deliberation"
+  },
+  {
+   "source": "Resident:BV-08606",
+   "target": "Question:demo-0001/BV-08606/19",
+   "type": "ASKED",
+   "phase": "deliberation"
+  },
+  {
+   "source": "Resident:BV-07810",
+   "target": "Question:demo-0001/BV-07810/0",
+   "type": "ASKED",
+   "phase": "gut"
+  },
+  {
+   "source": "Resident:BV-07810",
+   "target": "Question:demo-0001/BV-07810/1",
+   "type": "ASKED",
+   "phase": "evidence"
+  },
+  {
+   "source": "Resident:BV-07810",
+   "target": "Question:demo-0001/BV-07810/2",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-07810",
+   "target": "Question:demo-0001/BV-07810/3",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-07810",
+   "target": "Question:demo-0001/BV-07810/4",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-07810",
+   "target": "Question:demo-0001/BV-07810/5",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-07810",
+   "target": "Question:demo-0001/BV-07810/6",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-07810",
+   "target": "Question:demo-0001/BV-07810/7",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-07810",
+   "target": "Question:demo-0001/BV-07810/8",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-07810",
+   "target": "Question:demo-0001/BV-07810/9",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-07810",
+   "target": "Question:demo-0001/BV-07810/10",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-07810",
+   "target": "Question:demo-0001/BV-07810/11",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-07810",
+   "target": "Question:demo-0001/BV-07810/12",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-07810",
+   "target": "Question:demo-0001/BV-07810/13",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-07810",
+   "target": "Question:demo-0001/BV-07810/14",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-07810",
+   "target": "Question:demo-0001/BV-07810/15",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-07810",
+   "target": "Question:demo-0001/BV-07810/16",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-07810",
+   "target": "Question:demo-0001/BV-07810/17",
+   "type": "ASKED",
+   "phase": "deliberation"
+  },
+  {
+   "source": "Resident:BV-07810",
+   "target": "Question:demo-0001/BV-07810/18",
+   "type": "ASKED",
+   "phase": "deliberation"
+  },
+  {
+   "source": "Resident:BV-07810",
+   "target": "Question:demo-0001/BV-07810/20",
+   "type": "ASKED",
+   "phase": "deliberation"
+  },
+  {
+   "source": "Resident:BV-08211",
+   "target": "Question:demo-0001/BV-08211/0",
+   "type": "ASKED",
+   "phase": "gut"
+  },
+  {
+   "source": "Resident:BV-08211",
+   "target": "Question:demo-0001/BV-08211/1",
+   "type": "ASKED",
+   "phase": "evidence"
+  },
+  {
+   "source": "Resident:BV-08211",
+   "target": "Question:demo-0001/BV-08211/2",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-08211",
+   "target": "Question:demo-0001/BV-08211/3",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-08211",
+   "target": "Question:demo-0001/BV-08211/4",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-08211",
+   "target": "Question:demo-0001/BV-08211/5",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-08211",
+   "target": "Question:demo-0001/BV-08211/6",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-08211",
+   "target": "Question:demo-0001/BV-08211/7",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-08211",
+   "target": "Question:demo-0001/BV-08211/8",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-08211",
+   "target": "Question:demo-0001/BV-08211/9",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-08211",
+   "target": "Question:demo-0001/BV-08211/10",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-08211",
+   "target": "Question:demo-0001/BV-08211/11",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-08211",
+   "target": "Question:demo-0001/BV-08211/12",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-08211",
+   "target": "Question:demo-0001/BV-08211/13",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-08211",
+   "target": "Question:demo-0001/BV-08211/14",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-08211",
+   "target": "Question:demo-0001/BV-08211/15",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-08211",
+   "target": "Question:demo-0001/BV-08211/16",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-11337",
+   "target": "Question:demo-0001/BV-11337/0",
+   "type": "ASKED",
+   "phase": "gut"
+  },
+  {
+   "source": "Resident:BV-11337",
+   "target": "Question:demo-0001/BV-11337/1",
+   "type": "ASKED",
+   "phase": "evidence"
+  },
+  {
+   "source": "Resident:BV-11337",
+   "target": "Question:demo-0001/BV-11337/2",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-11337",
+   "target": "Question:demo-0001/BV-11337/3",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-11337",
+   "target": "Question:demo-0001/BV-11337/4",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-11337",
+   "target": "Question:demo-0001/BV-11337/5",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-11337",
+   "target": "Question:demo-0001/BV-11337/6",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-11337",
+   "target": "Question:demo-0001/BV-11337/7",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-11337",
+   "target": "Question:demo-0001/BV-11337/8",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-11337",
+   "target": "Question:demo-0001/BV-11337/9",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-11337",
+   "target": "Question:demo-0001/BV-11337/10",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-11337",
+   "target": "Question:demo-0001/BV-11337/11",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-11337",
+   "target": "Question:demo-0001/BV-11337/12",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-11337",
+   "target": "Question:demo-0001/BV-11337/13",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-11337",
+   "target": "Question:demo-0001/BV-11337/14",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-11337",
+   "target": "Question:demo-0001/BV-11337/15",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-11337",
+   "target": "Question:demo-0001/BV-11337/16",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-11337",
+   "target": "Question:demo-0001/BV-11337/17",
+   "type": "ASKED",
+   "phase": "deliberation"
+  },
+  {
+   "source": "Resident:BV-11337",
+   "target": "Question:demo-0001/BV-11337/19",
+   "type": "ASKED",
+   "phase": "deliberation"
+  },
+  {
+   "source": "Resident:BV-11337",
+   "target": "Question:demo-0001/BV-11337/20",
+   "type": "ASKED",
+   "phase": "deliberation"
+  },
+  {
+   "source": "Resident:BV-06604",
+   "target": "Question:demo-0001/BV-06604/0",
+   "type": "ASKED",
+   "phase": "gut"
+  },
+  {
+   "source": "Resident:BV-06604",
+   "target": "Question:demo-0001/BV-06604/1",
+   "type": "ASKED",
+   "phase": "evidence"
+  },
+  {
+   "source": "Resident:BV-06604",
+   "target": "Question:demo-0001/BV-06604/2",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-06604",
+   "target": "Question:demo-0001/BV-06604/3",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-06604",
+   "target": "Question:demo-0001/BV-06604/4",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-06604",
+   "target": "Question:demo-0001/BV-06604/5",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-06604",
+   "target": "Question:demo-0001/BV-06604/6",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-06604",
+   "target": "Question:demo-0001/BV-06604/7",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-06604",
+   "target": "Question:demo-0001/BV-06604/8",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-06604",
+   "target": "Question:demo-0001/BV-06604/9",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-06604",
+   "target": "Question:demo-0001/BV-06604/10",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-06604",
+   "target": "Question:demo-0001/BV-06604/11",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-06604",
+   "target": "Question:demo-0001/BV-06604/12",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-06604",
+   "target": "Question:demo-0001/BV-06604/13",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-06604",
+   "target": "Question:demo-0001/BV-06604/14",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-06604",
+   "target": "Question:demo-0001/BV-06604/15",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-06604",
+   "target": "Question:demo-0001/BV-06604/16",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-06604",
+   "target": "Question:demo-0001/BV-06604/18",
+   "type": "ASKED",
+   "phase": "deliberation"
+  },
+  {
+   "source": "Resident:BV-06604",
+   "target": "Question:demo-0001/BV-06604/19",
+   "type": "ASKED",
+   "phase": "deliberation"
+  },
+  {
+   "source": "Resident:BV-06604",
+   "target": "Question:demo-0001/BV-06604/20",
+   "type": "ASKED",
+   "phase": "deliberation"
+  },
+  {
+   "source": "Resident:BV-03662",
+   "target": "Question:demo-0001/BV-03662/0",
+   "type": "ASKED",
+   "phase": "gut"
+  },
+  {
+   "source": "Resident:BV-03662",
+   "target": "Question:demo-0001/BV-03662/1",
+   "type": "ASKED",
+   "phase": "evidence"
+  },
+  {
+   "source": "Resident:BV-03662",
+   "target": "Question:demo-0001/BV-03662/2",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-03662",
+   "target": "Question:demo-0001/BV-03662/3",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-03662",
+   "target": "Question:demo-0001/BV-03662/4",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-03662",
+   "target": "Question:demo-0001/BV-03662/5",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-03662",
+   "target": "Question:demo-0001/BV-03662/6",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-03662",
+   "target": "Question:demo-0001/BV-03662/7",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-03662",
+   "target": "Question:demo-0001/BV-03662/8",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-03662",
+   "target": "Question:demo-0001/BV-03662/9",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-03662",
+   "target": "Question:demo-0001/BV-03662/10",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-03662",
+   "target": "Question:demo-0001/BV-03662/11",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-03662",
+   "target": "Question:demo-0001/BV-03662/12",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-03662",
+   "target": "Question:demo-0001/BV-03662/13",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-03662",
+   "target": "Question:demo-0001/BV-03662/14",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-03662",
+   "target": "Question:demo-0001/BV-03662/15",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-03662",
+   "target": "Question:demo-0001/BV-03662/16",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-03662",
+   "target": "Question:demo-0001/BV-03662/17",
+   "type": "ASKED",
+   "phase": "deliberation"
+  },
+  {
+   "source": "Resident:BV-03662",
+   "target": "Question:demo-0001/BV-03662/18",
+   "type": "ASKED",
+   "phase": "deliberation"
+  },
+  {
+   "source": "Resident:BV-03662",
+   "target": "Question:demo-0001/BV-03662/19",
+   "type": "ASKED",
+   "phase": "deliberation"
+  },
+  {
+   "source": "Resident:BV-01627",
+   "target": "Question:demo-0001/BV-01627/0",
+   "type": "ASKED",
+   "phase": "gut"
+  },
+  {
+   "source": "Resident:BV-01627",
+   "target": "Question:demo-0001/BV-01627/1",
+   "type": "ASKED",
+   "phase": "evidence"
+  },
+  {
+   "source": "Resident:BV-01627",
+   "target": "Question:demo-0001/BV-01627/2",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-01627",
+   "target": "Question:demo-0001/BV-01627/3",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-01627",
+   "target": "Question:demo-0001/BV-01627/4",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-01627",
+   "target": "Question:demo-0001/BV-01627/5",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-01627",
+   "target": "Question:demo-0001/BV-01627/6",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-01627",
+   "target": "Question:demo-0001/BV-01627/7",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-01627",
+   "target": "Question:demo-0001/BV-01627/8",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-01627",
+   "target": "Question:demo-0001/BV-01627/9",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-01627",
+   "target": "Question:demo-0001/BV-01627/10",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-01627",
+   "target": "Question:demo-0001/BV-01627/11",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-01627",
+   "target": "Question:demo-0001/BV-01627/12",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-01627",
+   "target": "Question:demo-0001/BV-01627/13",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-01627",
+   "target": "Question:demo-0001/BV-01627/14",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-01627",
+   "target": "Question:demo-0001/BV-01627/15",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-01627",
+   "target": "Question:demo-0001/BV-01627/16",
+   "type": "ASKED",
+   "phase": "argument"
+  },
+  {
+   "source": "Resident:BV-01627",
+   "target": "Question:demo-0001/BV-01627/17",
+   "type": "ASKED",
+   "phase": "deliberation"
+  },
+  {
+   "source": "Resident:BV-01627",
+   "target": "Question:demo-0001/BV-01627/18",
+   "type": "ASKED",
+   "phase": "deliberation"
+  },
+  {
+   "source": "Resident:BV-01627",
+   "target": "Question:demo-0001/BV-01627/20",
+   "type": "ASKED",
+   "phase": "deliberation"
+  },
+  {
+   "source": "Question:demo-0001/BV-02340/1",
+   "target": "Fact:F1",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-02340/2",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-02340/3",
+   "target": "Evidence:E9",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-02340/4",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-02340/5",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-02340/6",
+   "target": "Fact:F1",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-02340/7",
+   "target": "Fact:F3",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-02340/8",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-02340/9",
+   "target": "Fact:F1",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-02340/10",
+   "target": "Evidence:E2",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-02340/11",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-02340/12",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-02340/13",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-02340/14",
+   "target": "Argument:P3",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-02340/15",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-02340/16",
+   "target": "Fact:F1",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-02340/17",
+   "target": "Evidence:E11",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-02340/18",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-02340/19",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-02340/20",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-09901/1",
+   "target": "Fact:F1",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-09901/2",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-09901/3",
+   "target": "Fact:F6",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-09901/4",
+   "target": "Fact:F2",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-09901/5",
+   "target": "Argument:P3",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-09901/6",
+   "target": "Fact:F1",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-09901/7",
+   "target": "Fact:F3",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-09901/8",
+   "target": "Fact:F1",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-09901/9",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-09901/10",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-09901/11",
+   "target": "Argument:P3",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-09901/12",
+   "target": "Argument:P3",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-09901/13",
+   "target": "Argument:P3",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-09901/14",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-09901/15",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-09901/16",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-09901/18",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-09901/19",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-09901/20",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-01101/1",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-01101/2",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-01101/3",
+   "target": "Fact:F6",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-01101/4",
+   "target": "Fact:F2",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-01101/5",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-01101/6",
+   "target": "Evidence:E2",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-01101/7",
+   "target": "Fact:F1",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-01101/8",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-01101/9",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-01101/10",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-01101/11",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-01101/12",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-01101/13",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-01101/14",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-01101/15",
+   "target": "Fact:F3",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-01101/16",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-04445/1",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-04445/2",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-04445/3",
+   "target": "Fact:F6",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-04445/4",
+   "target": "Evidence:E3",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-04445/5",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-04445/6",
+   "target": "Fact:F1",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-04445/7",
+   "target": "Fact:F1",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-04445/8",
+   "target": "Evidence:E1",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-04445/9",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-04445/10",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-04445/11",
+   "target": "Argument:D2",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-04445/12",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-04445/13",
+   "target": "Fact:F3",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-04445/14",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-04445/15",
+   "target": "Argument:P3",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-04445/16",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-04445/17",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-04445/19",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-04445/20",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-02038/1",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-02038/2",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-02038/3",
+   "target": "Fact:F1",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-02038/4",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-02038/5",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-02038/6",
+   "target": "Fact:F1",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-02038/7",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-02038/8",
+   "target": "Fact:F1",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-02038/9",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-02038/10",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-02038/11",
+   "target": "Argument:P3",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-02038/12",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-02038/13",
+   "target": "Argument:P3",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-02038/14",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-02038/15",
+   "target": "Argument:D2",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-02038/16",
+   "target": "Fact:F1",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-08606/1",
+   "target": "Fact:F1",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-08606/2",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-08606/3",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-08606/4",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-08606/5",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-08606/6",
+   "target": "Fact:F1",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-08606/7",
+   "target": "Fact:F3",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-08606/8",
+   "target": "Fact:F3",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-08606/9",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-08606/10",
+   "target": "Fact:F1",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-08606/11",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-08606/12",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-08606/13",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-08606/14",
+   "target": "Argument:P3",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-08606/15",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-08606/16",
+   "target": "Argument:D2",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-08606/17",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-08606/18",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-08606/19",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-07810/1",
+   "target": "Fact:F1",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-07810/2",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-07810/3",
+   "target": "Evidence:E9",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-07810/4",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-07810/5",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-07810/6",
+   "target": "Fact:F1",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-07810/7",
+   "target": "Fact:F1",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-07810/8",
+   "target": "Evidence:E1",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-07810/9",
+   "target": "Fact:F1",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-07810/10",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-07810/11",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-07810/12",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-07810/13",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-07810/14",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-07810/15",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-07810/16",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-07810/17",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-07810/18",
+   "target": "Evidence:E11",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-07810/20",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-08211/1",
+   "target": "Fact:F1",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-08211/2",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-08211/3",
+   "target": "Evidence:E9",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-08211/4",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-08211/5",
+   "target": "Evidence:E8",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-08211/6",
+   "target": "Fact:F1",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-08211/7",
+   "target": "Fact:F1",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-08211/8",
+   "target": "Argument:P3",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-08211/9",
+   "target": "Evidence:E1",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-08211/10",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-08211/11",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-08211/12",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-08211/13",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-08211/14",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-08211/15",
+   "target": "Fact:F1",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-08211/16",
+   "target": "Evidence:E1",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-11337/1",
+   "target": "Fact:F1",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-11337/2",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-11337/3",
+   "target": "Evidence:E9",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-11337/4",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-11337/5",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-11337/6",
+   "target": "Fact:F1",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-11337/7",
+   "target": "Fact:F1",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-11337/8",
+   "target": "Fact:F1",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-11337/9",
+   "target": "Fact:F5",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-11337/10",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-11337/11",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-11337/12",
+   "target": "Fact:F1",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-11337/13",
+   "target": "Fact:F1",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-11337/14",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-11337/15",
+   "target": "Fact:F1",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-11337/16",
+   "target": "Fact:F1",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-11337/17",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-11337/19",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-11337/20",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-06604/1",
+   "target": "Fact:F1",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-06604/2",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-06604/3",
+   "target": "Fact:F6",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-06604/4",
+   "target": "Evidence:E3",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-06604/5",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-06604/6",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-06604/7",
+   "target": "Argument:D2",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-06604/8",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-06604/9",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-06604/10",
+   "target": "Argument:P3",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-06604/11",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-06604/12",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-06604/13",
+   "target": "Fact:F3",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-06604/14",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-06604/15",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-06604/16",
+   "target": "Evidence:E2",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-06604/18",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-06604/19",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-06604/20",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-03662/1",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-03662/2",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-03662/3",
+   "target": "Fact:F1",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-03662/4",
+   "target": "Fact:F1",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-03662/5",
+   "target": "Evidence:E8",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-03662/6",
+   "target": "Fact:F1",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-03662/7",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-03662/8",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-03662/9",
+   "target": "Fact:F1",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-03662/10",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-03662/11",
+   "target": "Fact:F1",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-03662/12",
+   "target": "Fact:F1",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-03662/13",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-03662/14",
+   "target": "Argument:D2",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-03662/15",
+   "target": "Fact:F1",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-03662/16",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-03662/17",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-03662/18",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-03662/19",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-01627/1",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-01627/2",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-01627/3",
+   "target": "Evidence:E9",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-01627/4",
+   "target": "Fact:F1",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-01627/5",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-01627/6",
+   "target": "Fact:F1",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-01627/7",
+   "target": "Fact:F3",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-01627/8",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-01627/9",
+   "target": "Fact:F1",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-01627/10",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-01627/11",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-01627/12",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-01627/13",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-01627/14",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-01627/15",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-01627/16",
+   "target": "Evidence:E2",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-01627/17",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-01627/18",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  },
+  {
+   "source": "Question:demo-0001/BV-01627/20",
+   "target": "Fact:F4",
+   "type": "GAP_IN"
+  }
+ ]
+}

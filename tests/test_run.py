@@ -324,3 +324,20 @@ def test_default_out_from_env_is_repo_relative(tmp_path, monkeypatch):
     run_mod.main(["--backend", "fake"])
     assert len((tmp_path / "env_runs.jsonl").read_text(encoding="utf-8").splitlines()) == 1
     assert run_mod._resolve_repo_path("data/x.jsonl") == run_mod.REPO_ROOT / "data/x.jsonl"
+
+
+def test_summary_call_line():
+    from engine.run import format_summary, summarize
+
+    assert "calls:" not in format_summary(summarize([]))
+    s = summarize([], call_stats={"calls": 1234, "avg_s": 2.25, "p90_s": 4.0, "retried_responses": 3})
+    assert ("calls:       1,234 API calls, 2.2s average, 4.0s p90; "
+            "3 rate-limit/overload/server errors retried") in format_summary(s)
+
+
+def test_summary_call_line_by_status():
+    from engine.run import format_summary, summarize
+
+    s = summarize([], call_stats={"calls": 10, "avg_s": 2.0, "p90_s": 3.0, "retried_responses": 5,
+                                  "retried_by_status": {529: 2, 429: 3}})
+    assert "5 rate-limit/overload/server errors retried (429: 3, 529: 2)" in format_summary(s)

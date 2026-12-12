@@ -8,6 +8,12 @@ Layout of every juror call (caching depends on it):
     user   = gut_prompt() / evidence_prompt() / argument_prompt(...) /
              speaker_prompt(...) / listener_prompt(...)   (not cached)
 
+Update calls (argument, speaker, listener) end with the juror's own previous position
+and a short per-call line chosen by their persuadability band; both go at the very end of
+the user prompt so everything before them is shared between jurors.
+
+Nothing case-specific is hard-coded: court, charge, verdict options and their elements all
+come from the Case, so the base blocks are byte-stable per case and work for any case file.
 The prompts never tell a juror how to vote. Jurors refer to each other only as
 "Juror N" (seat number). Leaning/confidence ranges are stated in the text, not in
 the JSON schema (structured outputs may not support min/max); the orchestrator
@@ -22,7 +28,8 @@ from typing import Literal
 
 from pydantic import BaseModel, Field
 
-from engine.case import Case
+from engine.case import Case, VerdictOption
+from engine.persona import band
 
 try:
     from engine.llm import Block
@@ -39,6 +46,7 @@ __all__ = [
     "JurorMeasurement",
     "JurorStatement",
     "Standing",
+    "Position",
     "SpokenTurn",
     "base_blocks",
     "persona_block",
@@ -48,6 +56,7 @@ __all__ = [
     "argument_prompt",
     "speaker_prompt",
     "listener_prompt",
+    "persuadability_note",
 ]
 
 # ---------------------------------------------------------------------------
@@ -60,10 +69,12 @@ _REASON = (
 )
 _REFS = "Ids of the case materials you relied on (the ids shown in square brackets). Empty list if none."
 _VERDICT = "The verdict you would vote for right now, given your reason: A, B or C."
+# Field descriptions are module constants (the schema is shared by every case), so they
+# stay generic; the case-specific anchors are in the rules block (_rules_text).
 _LEANING = (
-    "Choose the number that fits your reason and verdict: -100 = certain he is not guilty, "
-    "0 = genuinely torn, +100 = certain he is guilty of murder in the second degree. "
-    "Use any whole number, not just round numbers."
+    "Choose the number that fits your reason and verdict: -100 = certain the defendant is "
+    "not guilty, 0 = genuinely torn, +100 = certain the defendant is guilty of the most "
+    "serious verdict (A). Use any whole number, not just round numbers."
 )
 _CONFIDENCE = "How sure you are of your position: 0 = not at all, 100 = completely. Whole number."
 
@@ -126,6 +137,16 @@ class Standing:
 
 
 @dataclass(frozen=True)
+class Position:
+    """A juror's own position before a call (their previous measurement), shown back to them."""
+
+    verdict: str
+    leaning: int
+    confidence: int
+    reason: str
+
+
+@dataclass(frozen=True)
 class SpokenTurn:
     turn_id: str
     round: int
@@ -145,19 +166,69 @@ def _decision_rule_text(case: Case) -> str:
     return f"A verdict needs at least {n} of the {case.jury_size} jurors to agree."
 
 
+def _options(case: Case) -> list[VerdictOption]:
+    """Verdict options in code order; the first is the most serious."""
+    return sorted(case.verdict_options, key=lambda v: v.code)
+
+
+def _not_guilty_option(case: Case) -> VerdictOption:
+    """The acquittal option: the one labelled "Not Guilty", else the last in code order."""
+    opts = _options(case)
+    matches = [v for v in opts if v.label.strip().lower().startswith("not guilty")]
+    return matches[0] if len(matches) == 1 else opts[-1]
+
+
+def _most_serious_anchor(case: Case) -> str:
+    top = _options(case)[0]
+    label = top.label.strip()
+    if label.lower().startswith("guilty of "):
+        return f"certain the defendant is guilty of {label[len('guilty of '):]} ({top.code})"
+    return f"certain of {top.code} ({label})"
+
+
+def _verdict_guide(case: Case) -> str:
+    """Every option described the same way, from the case's codes, labels and elements."""
+    blocks = []
+    for v in _options(case):
+        elements = "\n".join(f"      - {el}" for el in v.elements)
+        blocks.append(f"  - {v.code} ({v.label}): choose this if you find that all of these are true:\n{elements}")
+    return "\n".join(blocks)
+
+
+def _agreement_text(case: Case) -> str:
+    ng = _not_guilty_option(case)
+    guilty = [v.code for v in _options(case) if v.code != ng.code]
+    guilty_codes = " or ".join(guilty)
+    return (
+        f"  Your verdict and leaning should agree. A positive leaning goes with a guilty verdict "
+        f"({guilty_codes}); the prosecution must prove every point of a guilty verdict beyond a "
+        "reasonable doubt. A negative leaning, or a leaning near 0 when you find the prosecution "
+        f"has not proven its case, goes with {ng.code} ({ng.label})."
+    )
+
+
+_DELIBERATION_RULE = (
+    "- In deliberation, discuss the evidence with the other jurors with a view to reaching "
+    "agreement, if you can do so without violating your individual judgment. Decide the case "
+    "for yourself, but only after impartially considering the evidence with the other jurors. "
+    "Do not hesitate to re-examine your own views and change your opinion if you are convinced "
+    "it is wrong. But do not give up your honest belief about the evidence solely because of the "
+    "opinion of the other jurors, or just to return a verdict."
+)
+
+
 def _rules_text(case: Case) -> str:
-    verdicts = "\n".join(f"  - {v.code}: {v.label}" for v in sorted(case.verdict_options, key=lambda v: v.code))
     return f"""\
 # Your role
 
-You are a juror in the {case.court}, sitting in Storm Lake, Iowa, in the case of {case.title}. The charge is {case.charge.lower()}. {_decision_rule_text(case)}
+You are a juror in the {case.court}, in the case of {case.title}. The charge is {case.charge.lower()}. {_decision_rule_text(case)}
 
 How to act as a juror:
 - Decide only on what is presented to you in this trial. Do not use outside knowledge of real events, news reports or other cases.
 - Follow the judge's instructions on the law exactly as they are given to you.
 - Stay in character as the person described to you below. React to the case as that person genuinely would, with their own life experience, values and way of speaking.
 - Be honest about your doubts. If something is unclear to you, say so.
-- In deliberation, listen with an open mind and be willing to change your view if you are persuaded. Never give up an honest conviction just to agree with the others or to end the discussion.
+{_DELIBERATION_RULE}
 - You do not know the other jurors' names. Refer to them only as "Juror" and their seat number, for example "Juror 4".
 
 # How you report your position
@@ -165,17 +236,17 @@ How to act as a juror:
 Each time you are asked, report these in this order. Think through your reason first; the verdict and numbers come from it.
 - reason: in your own words and as the person you are, what matters most to you right now and why, at most 25 words.
 - refs: the ids of the case materials you relied on. Items in the case materials carry an id in square brackets (a letter and a number); use only those ids, without the brackets. Use an empty list if you relied on none.
-- verdict: the verdict you would vote for right now, by its letter:
-{verdicts}
+- verdict: the verdict you would vote for right now, by its letter. The options, and what must be true for each:
+{_verdict_guide(case)}
 - leaning: a whole number from -100 to +100 that fits your reason and verdict. Use any whole number, not just round numbers. As a guide:
-  -100: certain he is not guilty
-  -60: fairly sure he is not guilty
+  -100: certain the defendant is not guilty
+  -60: fairly sure the defendant is not guilty
   -25: leaning toward not guilty, but unsure
   0: genuinely torn
   +25: leaning toward a guilty verdict, but unsure
-  +60: fairly sure he is guilty of something
-  +100: certain he is guilty of murder in the second degree
-  Your verdict and leaning should agree. A positive leaning usually goes with A or B. A juror who thinks he is guilty of recklessness but not of malice would choose B with a moderate positive leaning. C goes with a negative leaning, or with a leaning near 0 when you find the State has not proven its case.
+  +60: fairly sure the defendant is guilty of something
+  +100: {_most_serious_anchor(case)}
+{_agreement_text(case)}
 - confidence: a whole number from 0 to 100 for how sure you are of your position.
 - question and q_target: one thing you still want to know, and the id it is about; null if there is nothing.
 
@@ -301,8 +372,47 @@ def evidence_prompt() -> str:
     )
 
 
-def argument_prompt(case: Case, heard: Sequence[str]) -> str:
-    """Closing arguments heard so far, in order; the last one was just heard."""
+# Per-call update guidance by persuadability band (engine.persona.band: the same bands
+# as the persona text). Neutral about direction: it says how readily to move, not where.
+_PERSUADABILITY_NOTE = {
+    "low": (
+        "You are hard to move. Change your verdict only if you heard something concrete that "
+        "you had not already weighed; small shifts in your leaning are fine."
+    ),
+    "mid": "Change your position for a good reason, not because of pressure.",
+    "high": "You are open to persuasion. If a point convinces you, let it move you.",
+}
+
+
+def persuadability_note(persuadability: int) -> str:
+    return _PERSUADABILITY_NOTE[band(persuadability)]
+
+
+def _fmt_leaning(x: int) -> str:
+    return f"{x:+d}" if x else "0"
+
+
+def _previous_text(previous: Position, before: str, changed: str, persuadability: int) -> str:
+    """Closing text of an update call: the juror's own last position and how to update it.
+
+    Always at the very end of the user prompt (after anything shared between jurors).
+    """
+    reason = f'"{previous.reason}"' if previous.reason.strip() else "(none given)"
+    return (
+        f"Your position before {before} was: verdict {previous.verdict}, leaning "
+        f"{_fmt_leaning(previous.leaning)}, confidence {previous.confidence}. Your reason then: "
+        f"{reason}\n"
+        f"Has {changed} changed it? Report your updated position; it may stay the same. "
+        + persuadability_note(persuadability)
+    )
+
+
+def argument_prompt(case: Case, heard: Sequence[str], *, previous: Position, persuadability: int) -> str:
+    """Closing arguments heard so far, in order; the last one was just heard.
+
+    `previous` is the juror's position before this argument (their latest measurement:
+    the trial measurement for the first argument).
+    """
     if not heard:
         raise ValueError("argument_prompt needs at least one argument id")
     if len(set(heard)) != len(heard):
@@ -318,15 +428,14 @@ def argument_prompt(case: Case, heard: Sequence[str]) -> str:
         "These are the points you have heard so far, in the order you heard them:\n\n"
         + "\n\n".join(lines)
         + f'\n\nYou have just heard [{latest.id}] "{latest.title}" from the {latest.side}.\n\n'
-        "Taking into account everything you have heard so far, report your current position. "
-        "First give your reason, then your verdict and leaning. In refs, list the ids (arguments, evidence, disputed points or witnesses) that matter "
-        "most to your position now. If there is something you still want to know, put it in "
-        "question and its id in q_target. " + _REPORT_NO_DELIB
+        "Taking into account everything you have heard so far, report your position. "
+        "First give your reason, then your verdict and leaning. In refs, list the ids (arguments, "
+        "evidence, disputed points or witnesses) that matter most to your position now. If there "
+        "is something you still want to know, put it in question and its id in q_target. "
+        + _REPORT_NO_DELIB
+        + "\n\n"
+        + _previous_text(previous, "this argument", "this argument", persuadability)
     )
-
-
-def _fmt_leaning(x: int) -> str:
-    return f"{x:+d}" if x else "0"
 
 
 def _deliberation_context(
@@ -358,7 +467,15 @@ def _deliberation_context(
     )
 
 
-def speaker_prompt(round_: int, standings: Sequence[Standing], recent: Sequence[SpokenTurn], seat: int) -> str:
+def speaker_prompt(
+    round_: int,
+    standings: Sequence[Standing],
+    recent: Sequence[SpokenTurn],
+    seat: int,
+    *,
+    previous: Position,
+    persuadability: int,
+) -> str:
     return (
         _deliberation_context(round_, standings, recent, seat)
         + f"\n\nIt is your turn to speak, Juror {seat}. Say what you honestly think to the "
@@ -366,8 +483,8 @@ def speaker_prompt(round_: int, standings: Sequence[Standing], recent: Sequence[
         "to specific jurors by seat where it is relevant (\"Juror 4, I hear you, but...\"). "
         "Talk about the evidence itself, not its ids; put the ids you relied on in refs. "
         "Then report your position after speaking. First give your reason, then your verdict "
-        "and leaning, then your confidence. "
-        "It may be the same as before or it may have changed."
+        "and leaning, then your confidence.\n\n"
+        + _previous_text(previous, "this round", "the discussion so far", persuadability)
     )
 
 
@@ -377,14 +494,17 @@ def listener_prompt(
     recent: Sequence[SpokenTurn],
     seat: int,
     speaker_seats: Sequence[int],
+    *,
+    previous: Position,
+    persuadability: int,
 ) -> str:
     who = ", ".join(f"Juror {s}" for s in speaker_seats) or "nobody"
     return (
         _deliberation_context(round_, standings, recent, seat)
         + f"\n\nYou are Juror {seat}. This round you listened; the jurors who spoke were: {who}.\n\n"
         "Report your position now. First give your reason, then your verdict and leaning. "
-        "It may be the same as before or it may have changed. "
         "If what one of those speakers said actually changed your position this round, put "
         "their seat number in influenced_by_seat; otherwise set it to null. If there is "
-        "something you still want to know, put it in question and its id in q_target."
+        "something you still want to know, put it in question and its id in q_target.\n\n"
+        + _previous_text(previous, "this round", "what you heard this round", persuadability)
     )
