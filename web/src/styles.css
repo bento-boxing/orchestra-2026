@@ -112,26 +112,29 @@ button { font: inherit; color: inherit; }
 }
 .night .sample-tag { color: var(--frost); border-color: var(--frost); }
 
-/* ---------- hero ---------- */
-.hero { position: relative; overflow: hidden; }
-.snowfall { position: absolute; inset: 0; pointer-events: none; }
-.hero .chapter-inner { position: relative; }
-.compare {
-  margin-top: 2.5rem; display: grid; grid-template-columns: 1fr 1fr; gap: 0;
-  border-top: 1px solid var(--slate); max-width: 60rem;
+/* ---------- hero: one short line, then the difference drawn to scale ---------- */
+.hero { border-bottom: 1px solid var(--frost); }
+.hero-title { font-size: clamp(var(--t-xl), 6.6vw, var(--t-xxl)); line-height: 1; font-weight: 600; letter-spacing: -0.025em; max-width: 14ch; }
+.hero-lede { font-size: var(--t-l); line-height: 1.5; color: var(--slate); max-width: 36rem; margin-top: 1.5rem; }
+.scale { margin-top: 4rem; border-bottom: 1px solid var(--frost); }
+.scale-row {
+  display: grid; grid-template-columns: 12rem minmax(0, 25rem) 1fr; gap: 3rem;
+  align-items: start; padding: 1.5rem 0; border-top: 1px solid var(--frost);
 }
-.compare > div { padding: 1.5rem 2rem 0 0; }
-.compare > div + div { padding-left: 2rem; border-left: 1px solid var(--slate); }
-.compare h3 { font-size: var(--t-m); font-weight: 400; color: var(--frost); }
-.compare .ours h3 { color: var(--snow); font-weight: 600; }
-.compare .ph { margin-top: 1rem; }
-.compare dl { margin: 1rem 0 0; display: grid; grid-template-columns: auto 1fr; gap: 0.5rem 1.25rem; align-items: baseline; }
-.compare dt { font-size: var(--t-l); font-weight: 600; white-space: nowrap; }
-.compare dd { margin: 0; color: var(--frost); font-size: var(--t-s); }
-.compare .ours dt { color: var(--snow); }
-@media (max-width: 760px) {
-  .compare { grid-template-columns: 1fr; }
-  .compare > div + div { border-left: 0; padding-left: 0; border-top: 1px solid var(--slate); margin-top: 1.5rem; }
+.scale-row h2 { font-size: var(--t-m); line-height: 1.4; font-weight: 400; color: var(--slate); }
+.scale-row.ours h2 { font-weight: 600; color: var(--night); }
+.jury-field { display: block; margin-top: 0.6rem; fill: var(--night); height: auto; }
+.scale-row p { display: flex; flex-direction: column; gap: 0.25rem; line-height: 1.4; color: var(--slate); }
+.scale-row b { color: var(--night); }
+.hero .source-note { margin-top: 1rem; }
+.hero .sample-tag { margin-right: 0.35rem; }
+@media (max-width: 900px) {
+  .scale { margin-top: 2.5rem; }
+  .scale-row { grid-template-columns: 1fr; gap: 0.75rem; padding: 1rem 0; }
+  .scale-row p { display: block; font-size: var(--t-s); }
+  .scale-row p > * + *::before { content: ". "; }
+  .scale-row p > :last-child::after { content: "."; }
+  .hero-lede { font-size: var(--t-m); }
 }
 
 /* ---------- town ---------- */

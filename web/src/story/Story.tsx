@@ -9,7 +9,7 @@ import { Results } from "./Results";
 import { YourTurn } from "./YourTurn";
 
 const CHAPTERS = [
-  { id: "idea", label: "The idea", tone: "night" },
+  { id: "idea", label: "The idea", tone: "snow" },
   { id: "town", label: "Storm Lake", tone: "snow" },
   { id: "case", label: "The case", tone: "night" },
   { id: "jury", label: "The jury", tone: "snow" },
