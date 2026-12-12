@@ -276,7 +276,7 @@ def test_real_backend_defaults_and_call_stats(monkeypatch):
     import asyncio as _asyncio
     import engine.llm as llm
 
-    assert llm.DEFAULT_CONCURRENCY == 50
+    assert llm.DEFAULT_CONCURRENCY == 25
     monkeypatch.setenv("ANTHROPIC_API_KEY", "test-key-not-real")
     backend = llm.AnthropicBackend()
     assert backend.client.max_retries == llm.SDK_MAX_RETRIES == 10
