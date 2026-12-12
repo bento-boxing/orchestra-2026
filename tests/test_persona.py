@@ -10,7 +10,6 @@ import engine.persona as persona_mod
 from engine.persona import (
     BASE_SCORE,
     NOISE,
-    REPO_ROOT,
     Resident,
     assertiveness,
     assertiveness_adjustment,
@@ -289,7 +288,7 @@ def test_trait_bands():
 
 
 def test_load_residents_with_big_five_columns(tmp_path):
-    df = pd.read_csv(REPO_ROOT / DEFAULT_RESIDENTS, dtype=str, keep_default_na=False, nrows=3)
+    df = pd.read_csv(default_residents_path(), dtype=str, keep_default_na=False, nrows=3)
     for i, col in enumerate(BIG5):
         df[col] = [str(10 * i), str(10 * i + 1), str(10 * i + 2)]
         df[col.removesuffix("_pct")] = "4.5"  # the 1-7 score columns are ignored by the engine
