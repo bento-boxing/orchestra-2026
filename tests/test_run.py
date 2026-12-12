@@ -23,14 +23,15 @@ def make_run(run_id: str = "run-0001", seed: int = 1, verdict: str = "B", *, cos
              tokens_in: int = 100, tokens_out: int = 20, max_rounds: int = 6) -> RunRecord:
     """A consistent 3-juror run (passes check_run) whose jury ends on `verdict`.
 
-    `verdict` "hung" gives a split final vote that runs to max_rounds.
+    `verdict` "hung" gives a split final vote that runs to max_rounds (stalemate off,
+    since the verdicts after round 1 never change).
     """
     if verdict == "hung":
         last = ["A", "C", "B"]
-        rounds_used, stop = max_rounds, "max_rounds"
+        rounds_used, stop, stalemate = max_rounds, "max_rounds", 0
     else:
         last = [verdict] * 3
-        rounds_used, stop = 1, "unanimous"
+        rounds_used, stop, stalemate = 1, "unanimous", 2
     ids = ["BV-00001", "BV-00002", "BV-00003"]
     roles = ["speaker_guilty", "speaker_not_guilty", "listener"]
     jurors = []
@@ -49,8 +50,8 @@ def make_run(run_id: str = "run-0001", seed: int = 1, verdict: str = "B", *, cos
         "run_id": run_id, "seed": seed, "case_id": "night_knock", "mock": True,
         "jury_size": 3, "decision_rule": "unanimous",
         "argument_order": ["D3", "P2"], "arguments_removed": [], "wildcards": [],
-        "speaker_rule": {"threshold": 60, "per_side": 1, "swing": 0},
-        "max_rounds": max_rounds, "rounds_used": rounds_used, "stop_reason": stop, "final_verdict": verdict,
+        "speaker_rule": {"threshold": 60, "per_side": 1, "swing": 0, "rotate": True},
+        "max_rounds": max_rounds, "stalemate_rounds": stalemate, "rounds_used": rounds_used, "stop_reason": stop, "final_verdict": verdict,
         "model_juror": "fake", "prompt_version": "v1",
         "tokens_in": tokens_in, "tokens_out": tokens_out, "cost_usd": cost, "duration_s": 0.0,
         "jurors": jurors,

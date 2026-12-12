@@ -221,6 +221,88 @@ def test_schema_has_no_numeric_bounds(model):
         assert f'"{key}"' not in dumped
 
 
+def test_measurement_field_order_reason_first():
+    props = list(JurorMeasurement.model_json_schema()["properties"])
+    assert props == [
+        "reason",
+        "refs",
+        "verdict",
+        "leaning",
+        "confidence",
+        "question",
+        "q_target",
+        "influenced_by_seat",
+    ]
+
+
+def test_statement_field_order_reason_first():
+    props = list(JurorStatement.model_json_schema()["properties"])
+    assert props == ["text", "reason", "refs", "verdict", "leaning", "confidence"]
+
+
+def test_field_descriptions_guide_reasoning_and_spread():
+    for model in (JurorMeasurement, JurorStatement):
+        props = model.model_json_schema()["properties"]
+        assert "as the person you are" in props["reason"]["description"]
+        assert "what matters most to you right now and why" in props["reason"]["description"]
+        assert "25 words" in props["reason"]["description"]
+        assert "fits your reason and verdict" in props["leaning"]["description"]
+        assert "not just round numbers" in props["leaning"]["description"]
+
+
+# --- reporting rules --------------------------------------------------------
+
+
+def _report_section(case: Case) -> str:
+    text = base_blocks(case, include_trial=False)[0].text
+    start = text.index("# How you report your position")
+    return text[start : text.index("# The case summary")]
+
+
+def test_report_rules_list_fields_in_schema_order(case):
+    section = _report_section(case)
+    positions = [section.index(f"- {f}:") for f in ("reason", "refs", "verdict", "leaning", "confidence")]
+    assert positions == sorted(positions)
+    assert section.index("- confidence:") < section.index("- question and q_target:")
+
+
+def test_report_rules_have_anchors(case):
+    section = _report_section(case)
+    for anchor in (
+        "-100: certain he is not guilty",
+        "-60: fairly sure he is not guilty",
+        "-25: leaning toward not guilty, but unsure",
+        "0: genuinely torn",
+        "+25: leaning toward a guilty verdict, but unsure",
+        "+60: fairly sure he is guilty of something",
+        "+100: certain he is guilty of murder in the second degree",
+    ):
+        assert anchor in section, anchor
+    assert "not just round numbers" in section
+    assert "recklessness but not of malice would choose B with a moderate positive leaning" in section
+    assert "C goes with a negative leaning" in section
+    assert (
+        "Your position should reflect your own life, values and reading of the evidence. "
+        "Different jurors can reasonably reach very different numbers."
+    ) in section
+
+
+def test_report_rules_in_trial_prefix_too(case):
+    blocks = base_blocks(case, include_trial=True)
+    assert _report_section(case) in blocks[0].text
+
+
+def test_position_prompts_ask_reason_first(case):
+    for text in (
+        gut_prompt(),
+        evidence_prompt(),
+        argument_prompt(case, ["P1"]),
+        speaker_prompt(1, STANDINGS, RECENT, seat=4),
+        listener_prompt(1, STANDINGS, RECENT, seat=1, speaker_seats=[4]),
+    ):
+        assert "First give your reason, then your verdict" in text
+
+
 def test_models_parse():
     m = JurorMeasurement.model_validate_json(
         '{"leaning": 20, "confidence": 40, "verdict": "B", "reason": "r", "refs": ["E2"],'

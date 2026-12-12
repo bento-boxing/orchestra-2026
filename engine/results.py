@@ -1,4 +1,4 @@
-"""Typed, validated results records (RESULTS_SCHEMA.md v1.1).
+"""Typed, validated results records (RESULTS_SCHEMA.md v1.2).
 
 One line of `runs.jsonl` = one finished jury run = one `RunRecord`.
 
@@ -24,19 +24,20 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from engine.rules import (
-    ROLE_LISTENER,
     ROLE_SPEAKER_GUILTY,
     ROLE_SPEAKER_NOT_GUILTY,
     ROLE_SWING,
     STOP_MAX_ROUNDS,
+    STOP_STALEMATE,
     STOP_UNANIMOUS,
     VERDICT_CODES,
     final_verdict,
+    is_stalemate,
     is_unanimous,
     parse_rule,
 )
 
-SCHEMA_VERSION = "1.1"
+SCHEMA_VERSION = "1.2"
 
 PHASES = ("gut", "evidence", "argument", "deliberation")
 SPEAKER_ROLES = (ROLE_SPEAKER_GUILTY, ROLE_SPEAKER_NOT_GUILTY, ROLE_SWING)
@@ -50,7 +51,7 @@ CONTRADICTION_LEANING = 80
 
 Phase = Literal["gut", "evidence", "argument", "deliberation"]
 Role = Literal["speaker_guilty", "speaker_not_guilty", "swing", "listener"]
-StopReason = Literal["unanimous", "max_rounds"]
+StopReason = Literal["unanimous", "stalemate", "max_rounds"]
 FinalVerdict = Literal["A", "B", "C", "hung"]
 
 
@@ -79,6 +80,9 @@ class Measurement(_Record):
 
 
 class JurorRecord(_Record):
+    """One seat. `role` is what the juror did in deliberation round 1 (speakers rotate,
+    so later rounds are read from `turns`)."""
+
     resident_id: str
     seat: int
     foreperson: bool
@@ -101,6 +105,7 @@ class SpeakerRule(_Record):
     threshold: int
     per_side: int
     swing: int
+    rotate: bool
 
 
 class RunRecord(_Record):
@@ -116,6 +121,7 @@ class RunRecord(_Record):
     wildcards: list[str] = Field(default_factory=list)
     speaker_rule: SpeakerRule
     max_rounds: int
+    stalemate_rounds: int
     rounds_used: int
     stop_reason: StopReason
     final_verdict: FinalVerdict
@@ -190,10 +196,33 @@ def last_verdicts(run: RunRecord) -> list[str]:
     return [j.measurements[-1].verdict for j in run.jurors if _is_seated(j) and j.measurements]
 
 
+def verdict_history(run: RunRecord) -> list[dict[str, str | None]]:
+    """Each seated juror's verdict after every round, rounds 0..rounds_used.
+
+    Round 0 is the juror's last measurement before deliberation; round r is their last
+    deliberation measurement with round <= r (carried forward if they have none in r).
+    None if the juror has no measurement yet. This is what stalemate is judged on.
+    """
+    seated = [j for j in run.jurors if _is_seated(j)]
+    history: list[dict[str, str | None]] = []
+    for r in range(max(run.rounds_used, 0) + 1):
+        row: dict[str, str | None] = {}
+        for j in seated:
+            v: str | None = None
+            for m in j.measurements:
+                if m.phase != "deliberation" or (m.round is not None and m.round <= r):
+                    v = m.verdict
+            row[j.resident_id] = v
+        history.append(row)
+    return history
+
+
 def _measurement_problems(run: RunRecord) -> dict[tuple[int, int], list[str]]:
     """Problems keyed by (juror index, measurement index): these get valid=false."""
     found: dict[tuple[int, int], list[str]] = defaultdict(list)
-    speakers = {j.resident_id for j in run.jurors if j.role in SPEAKER_ROLES}
+    spoke_in_round: dict[int, set[str]] = defaultdict(set)
+    for t in run.turns:
+        spoke_in_round[t.round].add(t.speaker_id)
     turn_ids = {t.turn_id for t in run.turns}
     arg_pos = {arg: i + 1 for i, arg in enumerate(run.argument_order)}
     phase_rank = {p: i for i, p in enumerate(PHASES)}
@@ -234,8 +263,8 @@ def _measurement_problems(run: RunRecord) -> dict[tuple[int, int], list[str]]:
             if m.influenced_by is not None:
                 if m.influenced_by == juror.resident_id:
                     out.append("influenced_by is the juror themself")
-                elif m.influenced_by not in speakers:
-                    out.append(f"influenced_by {m.influenced_by!r} is not a speaker in this run")
+                elif m.influenced_by not in spoke_in_round.get(m.round, set()):
+                    out.append(f"influenced_by {m.influenced_by!r} has no turn in round {m.round}")
     return {k: v for k, v in found.items() if v}
 
 
@@ -289,6 +318,27 @@ def _run_problems(run: RunRecord) -> list[str]:
     if run.stop_reason == STOP_MAX_ROUNDS and run.rounds_used != run.max_rounds:
         problems.append(f"stop_reason max_rounds but rounds_used {run.rounds_used} != max_rounds {run.max_rounds}")
 
+    # Stalemate: no juror's verdict changed for the last `stalemate_rounds` rounds
+    # (round 0 = before deliberation). Priority: unanimous > stalemate > max_rounds.
+    k = run.stalemate_rounds
+    if k < 0:
+        problems.append(f"stalemate_rounds {k} is negative")
+    elif run.rounds_used >= 0:
+        history = verdict_history(run)
+        stalled = [r for r in range(1, run.rounds_used + 1) if is_stalemate(r, history, k)]
+        if run.stop_reason == STOP_STALEMATE and run.rounds_used not in stalled:
+            problems.append(
+                f"stop_reason stalemate but verdicts did not stay unchanged for the last {k} "
+                f"round(s) up to round {run.rounds_used} (stalemate_rounds {k})"
+            )
+        if stalled and stalled[0] < run.rounds_used:
+            problems.append(
+                f"stalemate after round {stalled[0]} (stalemate_rounds {k}) but deliberation "
+                f"went on to round {run.rounds_used}"
+            )
+        if run.stop_reason == STOP_MAX_ROUNDS and run.rounds_used in stalled:
+            problems.append(f"stop_reason max_rounds but stalemate also held after round {run.rounds_used}")
+
     votes = last_verdicts(run)
     if run.stop_reason == STOP_UNANIMOUS and not is_unanimous(votes):
         problems.append(f"stop_reason unanimous but last verdicts are split: {dict(Counter(votes))}")
@@ -309,12 +359,11 @@ def _run_problems(run: RunRecord) -> list[str]:
     dupes = sorted(t for t, n in Counter(t.turn_id for t in run.turns).items() if n > 1)
     if dupes:
         problems.append(f"duplicate turn_id: {', '.join(dupes)}")
-    roles = {j.resident_id: j.role for j in seated}
+    # Speakers rotate, so a juror's `role` (round 1) says nothing about later turns.
+    seated_ids = {j.resident_id for j in seated}
     for t in run.turns:
-        if t.speaker_id not in roles:
+        if t.speaker_id not in seated_ids:
             problems.append(f"turn {t.turn_id}: speaker_id {t.speaker_id!r} is not a seated juror")
-        elif roles[t.speaker_id] == ROLE_LISTENER:
-            problems.append(f"turn {t.turn_id}: speaker_id {t.speaker_id!r} is a listener")
         if not 1 <= t.round <= run.rounds_used:
             problems.append(f"turn {t.turn_id}: round {t.round} outside 1..rounds_used ({run.rounds_used})")
     return problems
@@ -414,6 +463,7 @@ __all__ = [
     "check_run",
     "mark_invalid",
     "last_verdicts",
+    "verdict_history",
     "append_run",
     "read_runs",
     "derived_deltas",

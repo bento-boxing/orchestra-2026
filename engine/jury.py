@@ -1,4 +1,4 @@
-"""Run one synthetic jury end to end and return its RunRecord (RESULTS_SCHEMA.md v1.1).
+"""Run one synthetic jury end to end and return its RunRecord (RESULTS_SCHEMA.md v1.2).
 
 Flow (see the schema's "Simulation flow"):
 
@@ -8,10 +8,13 @@ Flow (see the schema's "Simulation flow"):
 4. Arguments, in this run's shuffled order: one call per juror per argument, each call
    carrying only the arguments heard so far. All of these are independent, so they are
    issued together.
-5. Roles from the leanings after the last argument (`rules.assign_roles`).
-6. Deliberation rounds: speakers one after another (each hears the previous), then all
-   listeners together. Stops early once the jury is unanimous, else at `max_rounds`.
-7. Final verdict from each juror's last verdict and the decision rule.
+5. Deliberation rounds. Each round, speakers are picked afresh from everyone's latest
+   position (`rules.pick_speakers`: speakers rotate, every verdict group is heard),
+   speak one after another (each hears the previous), then everyone else listens,
+   together. A juror's `role` records what they did in round 1. Stops early once the
+   jury is unanimous or stalemated (no verdict change for `stalemate_rounds` rounds),
+   else at `max_rounds` (`rules.stop_reason_after_round`).
+6. Final verdict from each juror's last verdict and the decision rule.
 
 Everything random comes from `random.Random(options.seed)`, so the same seed with the
 fake backend reproduces the same record (apart from `duration_s`). LLM values are kept
@@ -61,7 +64,7 @@ from engine.results import (
 )
 from engine.settings import DeliberationSettings
 
-PROMPT_VERSION = "v1"
+PROMPT_VERSION = "v2"
 
 MEASUREMENT_MAX_TOKENS = 400
 STATEMENT_MAX_TOKENS = 600
@@ -70,7 +73,6 @@ NO_TURN_TRIGGER = "none"  # trigger for a deliberation measurement before any tu
 
 # Fallback position when a juror's very first call fails.
 _DEFAULT_LEANING, _DEFAULT_CONFIDENCE, _DEFAULT_VERDICT = 0, 0, "C"
-_SPEAKER_ROLES = (rules.ROLE_SPEAKER_GUILTY, rules.ROLE_SPEAKER_NOT_GUILTY, rules.ROLE_SWING)
 
 
 @dataclass(frozen=True)
@@ -118,6 +120,11 @@ class _Run:
         self.turns: list[TurnRecord] = []
         self.spoken: list[SpokenTurn] = []
         self.case_ids = case.all_ids()
+        # Rotation state: how often each juror was picked to speak, and who was picked
+        # last round. Counted by picks, not recorded turns, so a juror whose speaker
+        # call fails still rotates out instead of being picked again and again.
+        self.times_picked: dict[str, int] = {}
+        self.picked_last_round: frozenset[str] = frozenset()
 
     # ------------------------------------------------------------------ calls
 
@@ -348,6 +355,30 @@ class _Run:
     def latest_verdicts(self) -> list[str]:
         return [j.latest.verdict for j in self.jurors if j.latest is not None]
 
+    def position_table(self) -> dict[str, tuple[int, int, str]]:
+        """Juror id -> (leaning, confidence, verdict) from each juror's latest measurement."""
+        return {
+            j.rid: (j.latest.leaning, j.latest.confidence, j.latest.verdict)
+            for j in self.jurors
+            if j.latest is not None
+        }
+
+    def pick(self, rng: random.Random) -> tuple[rules.SpeakerPick, dict[str, tuple[int, int, str]]]:
+        """This round's speakers (rules.pick_speakers) and the standings they were picked from."""
+        standings = self.position_table()
+        pick = rules.pick_speakers(
+            standings,
+            self.times_picked,
+            self.picked_last_round,
+            {j.rid: j.record.assertiveness for j in self.jurors},
+            self.settings,
+            rng,
+        )
+        for rid in pick.speakers:
+            self.times_picked[rid] = self.times_picked.get(rid, 0) + 1
+        self.picked_last_round = frozenset(pick.speakers)
+        return pick, standings
+
 
 # ---------------------------------------------------------------------------- setup helpers
 
@@ -416,7 +447,7 @@ async def run_jury(
             foreperson=False,
             persuadability=persona.persuadability,
             assertiveness=persona.assertiveness,
-            role=rules.ROLE_LISTENER,  # replaced after the argument phase
+            role=rules.ROLE_LISTENER,  # replaced by the round-1 role when deliberation starts
         )
         run.jurors.append(_Juror(resident=resident, persona=persona, seat=seat, record=record))
 
@@ -428,32 +459,31 @@ async def run_jury(
     await run.trial()
     await run.arguments(order)
 
-    # 6. Roles from each juror's latest position.
-    positions = {j.rid: (j.latest.leaning, j.latest.confidence) for j in run.jurors}  # type: ignore[union-attr]
-    roles = rules.assign_roles(positions, settings, rng)
-    for j in run.jurors:
-        j.record.role = roles[j.rid]
-    speakers = sorted(
-        (j for j in run.jurors if j.record.role in _SPEAKER_ROLES),
-        key=lambda j: (-j.record.assertiveness, j.seat),
-    )
-    listeners = [j for j in run.jurors if j.record.role not in _SPEAKER_ROLES]
-
-    # 7. Deliberation.
+    # 6. Deliberation: speakers rotate each round; stop on unanimity, stalemate or max_rounds.
+    by_id = {j.rid: j for j in run.jurors}
+    history: list[tuple[str, ...]] = [tuple(run.latest_verdicts())]  # round 0: before deliberation
     rounds_used = 0
     stop_reason: str | None = None
     for round_ in range(1, settings.max_rounds + 1):
+        pick, standings = run.pick(rng)
+        if round_ == 1:
+            for j in run.jurors:
+                j.record.role = rules.round1_role(j.rid, pick, standings)
+        speakers = [by_id[rid] for rid in pick.speakers]
+        chosen = set(pick.speakers)
+        listeners = [j for j in run.jurors if j.rid not in chosen]
         await run.deliberation_round(round_, speakers, listeners)
         rounds_used = round_
-        stop_reason = rules.stop_reason_after_round(round_, run.latest_verdicts(), settings)
+        history.append(tuple(run.latest_verdicts()))
+        stop_reason = rules.stop_reason_after_round(round_, history, settings)
         if stop_reason is not None:
             break
     assert stop_reason is not None  # max_rounds >= 1 guarantees a reason on the last round
 
-    # 8. Final vote.
+    # 7. Final vote.
     verdict = rules.final_verdict(run.latest_verdicts(), settings.decision_rule, settings.jury_size)
 
-    # 9. Record.
+    # 8. Record.
     u = run.usage
     record = RunRecord(
         schema_version=SCHEMA_VERSION,
@@ -468,6 +498,7 @@ async def run_jury(
         wildcards=list(options.wildcards),
         speaker_rule=SpeakerRule(**settings.speaker_rule()),
         max_rounds=settings.max_rounds,
+        stalemate_rounds=settings.stalemate_rounds,
         rounds_used=rounds_used,
         stop_reason=stop_reason,
         final_verdict=verdict,

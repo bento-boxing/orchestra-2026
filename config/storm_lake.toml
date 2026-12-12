@@ -37,6 +37,7 @@ jury_size = 12
 [deliberation]
 max_rounds = 6              # deliberation stops here if the jury is still split
 stop_when_unanimous = true  # end early once every juror's latest verdict is the same
-speaker_threshold = 60      # RESULTS_SCHEMA speaker_rule.threshold
-speakers_per_side = 2       # RESULTS_SCHEMA speaker_rule.per_side
-swing_speakers = 1          # RESULTS_SCHEMA speaker_rule.swing
+stalemate_rounds = 2        # end early if no juror's verdict changes for this many rounds (0 = off)
+speakers_per_side = 2       # speakers per round from each side, rotated each round (RESULTS_SCHEMA speaker_rule)
+swing_speakers = 1          # least certain juror(s) who also speak each round
+speaker_threshold = 60      # kept for the schema's speaker_rule; not used by rotation

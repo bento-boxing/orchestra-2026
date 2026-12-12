@@ -1,17 +1,22 @@
 import random
+from collections import Counter
 
 import pytest
 
 from engine.rules import (
+    SpeakerPick,
     assign_roles,
     final_verdict,
+    is_stalemate,
     is_unanimous,
     parse_rule,
+    pick_speakers,
+    round1_role,
     stop_reason_after_round,
 )
 from engine.settings import DeliberationSettings, load_settings
 
-SETTINGS = DeliberationSettings()  # 12 jurors, unanimous, 6 rounds, threshold 60, 2/side, 1 swing
+SETTINGS = DeliberationSettings()  # 12 jurors, unanimous, 6 rounds, stalemate 2, threshold 60, 2/side, 1 swing
 
 
 # parse_rule
@@ -68,26 +73,213 @@ def test_is_unanimous():
 
 # stop_reason_after_round
 
+SPLIT = ["C"] * 11 + ["A"]
+
+
+def changing(rounds: int) -> list[list[str]]:
+    """History rounds 0..rounds where juror 0 flips every round, so it never stalls."""
+    return [["A" if r % 2 else "C"] + ["C"] * 10 + ["A"] for r in range(rounds + 1)]
+
+
 def test_stop_unanimous_early():
-    assert stop_reason_after_round(2, ["C"] * 12, SETTINGS) == "unanimous"
+    assert stop_reason_after_round(2, [SPLIT, SPLIT, ["C"] * 12], SETTINGS) == "unanimous"
+
+
+def test_stop_unanimous_at_round_1():
+    assert stop_reason_after_round(1, [SPLIT, ["C"] * 12], SETTINGS) == "unanimous"
 
 
 def test_stop_max_rounds():
-    assert stop_reason_after_round(6, ["C"] * 11 + ["A"], SETTINGS) == "max_rounds"
+    assert stop_reason_after_round(6, changing(6), SETTINGS) == "max_rounds"
 
 
-def test_stop_none_when_split_before_max():
-    assert stop_reason_after_round(3, ["C"] * 11 + ["A"], SETTINGS) is None
+def test_stop_none_when_split_and_changing_before_max():
+    assert stop_reason_after_round(3, changing(3), SETTINGS) is None
 
 
-def test_stop_unanimous_has_priority_at_max():
-    assert stop_reason_after_round(6, ["A"] * 12, SETTINGS) == "unanimous"
+def test_stop_unanimous_has_priority_over_stalemate_and_max():
+    history = [["A"] * 12] * 7
+    assert stop_reason_after_round(6, history, SETTINGS) == "unanimous"
+    assert stop_reason_after_round(2, history[:3], SETTINGS) == "unanimous"
 
 
 def test_stop_when_unanimous_false_ignores_unanimity():
-    s = DeliberationSettings(stop_when_unanimous=False)
-    assert stop_reason_after_round(2, ["A"] * 12, s) is None
-    assert stop_reason_after_round(6, ["A"] * 12, s) == "max_rounds"
+    s = DeliberationSettings(stop_when_unanimous=False, stalemate_rounds=0)
+    assert stop_reason_after_round(2, [SPLIT, ["A"] * 12, ["A"] * 12], s) is None
+    assert stop_reason_after_round(6, [SPLIT] + [["A"] * 12] * 6, s) == "max_rounds"
+
+
+def test_stalemate_after_two_unchanged_rounds():
+    assert stop_reason_after_round(2, [SPLIT] * 3, SETTINGS) == "stalemate"
+
+
+def test_stalemate_needs_round_at_least_stalemate_rounds():
+    # One round with no change is not enough for stalemate_rounds = 2.
+    assert stop_reason_after_round(1, [SPLIT, SPLIT], SETTINGS) is None
+
+
+def test_stalemate_resets_after_a_change():
+    other = ["B"] + SPLIT[1:]
+    history = [SPLIT, SPLIT, other, other]  # changed in round 2, unchanged in round 3
+    assert stop_reason_after_round(2, history, SETTINGS) is None
+    assert stop_reason_after_round(3, history, SETTINGS) is None
+    assert stop_reason_after_round(4, history + [other], SETTINGS) == "stalemate"
+
+
+def test_stalemate_has_priority_over_max_rounds():
+    s = DeliberationSettings(max_rounds=2)
+    assert stop_reason_after_round(2, [SPLIT] * 3, s) == "stalemate"
+
+
+def test_stalemate_rounds_zero_disables():
+    s = DeliberationSettings(stalemate_rounds=0)
+    assert stop_reason_after_round(3, [SPLIT] * 4, s) is None
+    assert stop_reason_after_round(6, [SPLIT] * 7, s) == "max_rounds"
+
+
+def test_stalemate_with_mapping_history():
+    a = {"j1": "A", "j2": "C"}
+    assert is_stalemate(2, [a, dict(a), dict(reversed(list(a.items())))], 2)
+    assert not is_stalemate(2, [a, a, {"j1": "C", "j2": "C"}], 2)
+
+
+def test_stop_reason_needs_full_history():
+    with pytest.raises(ValueError):
+        stop_reason_after_round(3, [SPLIT, SPLIT], SETTINGS)
+
+
+# pick_speakers
+
+def standings_7_5() -> dict[str, tuple[int, int, str]]:
+    """j01..j07 vote A, j08..j12 vote C; j06 is the least sure."""
+    out = {f"j{i:02d}": (70, 60 + i, "A") for i in range(1, 8)}
+    out.update({f"j{i:02d}": (-70, 60 + i, "C") for i in range(8, 13)})
+    out["j06"] = (35, 20, "A")
+    return out
+
+
+ASSERT_12 = {f"j{i:02d}": 50 for i in range(1, 13)}
+
+
+def pick(standings, turns=None, last=frozenset(), assertiveness=None, settings=SETTINGS, seed=1):
+    return pick_speakers(standings, turns or {}, set(last), assertiveness or ASSERT_12, settings, random.Random(seed))
+
+
+def test_pick_speakers_returns_pick():
+    p = pick(standings_7_5())
+    assert isinstance(p, SpeakerPick)
+    assert len(p.speakers) == 5  # 2 x per_side + 1 swing
+    assert len(set(p.speakers)) == 5
+    assert p.swing == {"j06"}  # lowest confidence of the rest
+    verdicts = Counter(standings_7_5()[j][2] for j in p.speakers if j not in p.swing)
+    assert verdicts == {"A": 2, "C": 2}
+
+
+def test_pick_speakers_rotates_over_rounds():
+    standings = standings_7_5()
+    turns: Counter[str] = Counter()
+    last: frozenset[str] = frozenset()
+    rng = random.Random(5)
+    rounds = []
+    for _ in range(3):
+        p = pick_speakers(standings, turns, set(last), ASSERT_12, SETTINGS, rng)
+        assert len(p.speakers) == len(set(p.speakers))  # nobody twice in a round
+        assert any(standings[j][2] == "C" for j in p.speakers)  # the minority is heard
+        group_picks = [j for j in p.speakers if j not in p.swing]
+        assert not set(group_picks) & set(last)  # group speakers rotate out
+        rounds.append(set(p.speakers))
+        turns.update(p.speakers)
+        last = frozenset(p.speakers)
+    assert rounds[0] != rounds[1] != rounds[2]
+    # Everybody in the 5-strong C group has spoken by round 3 (2 per round).
+    assert {f"j{i:02d}" for i in range(8, 13)} <= set(turns)
+
+
+def test_pick_speakers_minority_always_heard():
+    rng = random.Random(3)
+    for _ in range(200):
+        n = rng.randint(1, 12)
+        standings = {f"j{i:02d}": (rng.randint(-100, 100), rng.randint(0, 100), rng.choice("ABC")) for i in range(n)}
+        p = pick(standings, seed=rng.random())
+        assert len(p.speakers) == len(set(p.speakers)) == min(n, 5)
+        present = {v for _, _, v in standings.values()}
+        assert present <= {standings[j][2] for j in p.speakers if j not in p.swing}
+
+
+def test_pick_speakers_three_groups():
+    standings = {f"a{i}": (80, 70, "A") for i in range(7)}
+    standings |= {"b0": (20, 70, "B")}
+    standings |= {f"c{i}": (-80, 70, "C") for i in range(4)}
+    p = pick(standings, assertiveness={})
+    groups = Counter(standings[j][2] for j in p.speakers if j not in p.swing)
+    # Each group once (B, C, A), then the 4th slot goes to the smallest group with
+    # candidates left: B has none, so C.
+    assert groups == {"A": 1, "B": 1, "C": 2}
+
+
+def test_pick_speakers_candidate_order():
+    standings = {j: (80, 70, "A") for j in ("x", "y", "z", "w")}
+    standings["m"] = (-80, 70, "C")
+    s = DeliberationSettings(speakers_per_side=1, swing_speakers=0)
+    # Fewest turns wins first.
+    assert "w" in pick(standings, {"x": 1, "y": 1, "z": 1}, settings=s, assertiveness={}).speakers
+    # Then: did not speak last round.
+    p = pick(standings, {"x": 1, "y": 1, "z": 1, "w": 1}, last={"x", "y", "w"}, settings=s, assertiveness={})
+    assert "z" in p.speakers
+    # Then: higher assertiveness.
+    p = pick(standings, settings=s, assertiveness={"x": 10, "y": 90, "z": 50, "w": 50})
+    assert "y" in p.speakers
+
+
+def test_pick_speakers_swing_order():
+    standings = {"a": (80, 90, "A"), "c": (-80, 90, "C"),
+                 "s1": (40, 30, "A"), "s2": (-10, 30, "C"), "s3": (5, 30, "A"), "s4": (0, 30, "C")}
+    s = DeliberationSettings(speakers_per_side=1, swing_speakers=1)
+    turns = {"s1": 1, "s2": 1, "s3": 1, "s4": 1}
+    # Lowest confidence ties; leaning closest to 0 wins.
+    assert pick(standings, turns, settings=s).swing == {"s4"}
+    # Same confidence and |leaning|: the one who did not speak last round.
+    standings["s3"] = (0, 30, "A")
+    assert pick(standings, turns, last={"s4"}, settings=s).swing == {"s3"}
+    # Lowest confidence beats closeness to 0.
+    standings["s1"] = (40, 10, "A")
+    assert pick(standings, turns, settings=s).swing == {"s1"}
+
+
+def test_pick_speakers_speaking_order():
+    standings = standings_7_5()
+    p = pick(standings, assertiveness={f"j{i:02d}": i * 5 for i in range(1, 13)})
+    assertive = [int(j[1:]) * 5 for j in p.speakers]
+    assert assertive == sorted(assertive, reverse=True)
+    # Equal assertiveness: fewest turns, then id.
+    same = {j: 50 for j in standings}
+    p = pick(standings, assertiveness=same)
+    assert list(p.speakers) == sorted(p.speakers)
+
+
+def test_pick_speakers_deterministic_and_order_independent():
+    standings = {f"j{i:02d}": (0, 50, "AC"[i % 2]) for i in range(12)}  # pure rng ties
+    a = pick(standings, seed=7)
+    b = pick(dict(reversed(list(standings.items()))), seed=7)
+    assert a == b
+    assert any(pick(standings, seed=s) != a for s in range(8, 20))
+
+
+def test_pick_speakers_small_and_one_sided():
+    assert pick({"a": (80, 50, "A"), "b": (70, 50, "A")}).speakers in (("a", "b"), ("b", "a"))
+    assert pick({}).speakers == ()
+    one_sided = {f"j{i:02d}": (-60, 50 + i, "C") for i in range(12)}
+    p = pick(one_sided)
+    assert len(p.speakers) == 5 and len(p.swing) == 1
+    none = pick(one_sided, settings=DeliberationSettings(speakers_per_side=0, swing_speakers=0))
+    assert none.speakers == ()
+
+
+def test_round1_role():
+    standings = {"g": (70, 50, "A"), "b": (20, 50, "B"), "n": (-70, 50, "C"), "s": (0, 10, "C"), "l": (5, 60, "A")}
+    p = SpeakerPick(speakers=("g", "b", "n", "s"), swing=frozenset({"s"}))
+    assert [round1_role(j, p, standings) for j in "gbnsl"] == [
+        "speaker_guilty", "speaker_guilty", "speaker_not_guilty", "swing", "listener"]
 
 
 # assign_roles
@@ -170,7 +362,8 @@ def test_load_settings_real_config(monkeypatch):
     assert s.max_rounds == 6
     assert s.stop_when_unanimous is True
     assert s.decision_rule == "unanimous"
-    assert s.speaker_rule() == {"threshold": 60, "per_side": 2, "swing": 1}
+    assert s.stalemate_rounds == 2
+    assert s.speaker_rule() == {"threshold": 60, "per_side": 2, "swing": 1, "rotate": True}
 
 
 def test_load_settings_env_override(monkeypatch, tmp_path):
@@ -178,17 +371,26 @@ def test_load_settings_env_override(monkeypatch, tmp_path):
     cfg.write_text(
         "[jury]\njury_size = 6\n\n[deliberation]\nmax_rounds = 3\nstop_when_unanimous = false\n"
         "decision_rule = \"majority_5\"\nspeaker_threshold = 50\nspeakers_per_side = 1\nswing_speakers = 0\n"
+        "stalemate_rounds = 0\n"
     )
     monkeypatch.setenv("JURY_CONFIG", str(cfg))
     s = load_settings()
     assert (s.jury_size, s.max_rounds, s.stop_when_unanimous, s.decision_rule) == (6, 3, False, "majority_5")
-    assert s.speaker_rule() == {"threshold": 50, "per_side": 1, "swing": 0}
+    assert s.stalemate_rounds == 0
+    assert s.speaker_rule() == {"threshold": 50, "per_side": 1, "swing": 0, "rotate": True}
+
+
+def test_load_settings_stalemate_default(tmp_path):
+    cfg = tmp_path / "venue.toml"
+    cfg.write_text("[deliberation]\nmax_rounds = 4\n")
+    assert load_settings(cfg).stalemate_rounds == 2
 
 
 @pytest.mark.parametrize(
     "kwargs",
     [{"max_rounds": 0}, {"speaker_threshold": 101}, {"speaker_threshold": -1},
-     {"speakers_per_side": -1}, {"swing_speakers": -1}, {"decision_rule": "majority_13"}],
+     {"speakers_per_side": -1}, {"swing_speakers": -1}, {"decision_rule": "majority_13"},
+     {"stalemate_rounds": -1}],
 )
 def test_settings_validation(kwargs):
     with pytest.raises(ValueError):

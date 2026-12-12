@@ -54,24 +54,32 @@ __all__ = [
 # Structured outputs
 # ---------------------------------------------------------------------------
 
+_REASON = (
+    "In your own words and as the person you are: what matters most to you right now "
+    "and why. At most 25 words."
+)
+_REFS = "Ids of the case materials you relied on (the ids shown in square brackets). Empty list if none."
+_VERDICT = "The verdict you would vote for right now, given your reason: A, B or C."
 _LEANING = (
-    "Where you stand: -100 = certain he is not guilty, 0 = undecided, "
-    "+100 = certain he is guilty of murder in the second degree. Whole number."
+    "Choose the number that fits your reason and verdict: -100 = certain he is not guilty, "
+    "0 = genuinely torn, +100 = certain he is guilty of murder in the second degree. "
+    "Use any whole number, not just round numbers."
 )
 _CONFIDENCE = "How sure you are of your position: 0 = not at all, 100 = completely. Whole number."
-_VERDICT = "The verdict you would vote for right now: A, B or C."
-_REASON = "Your main reason, in your own words, at most 25 words."
-_REFS = "Ids of the case materials you relied on (the ids shown in square brackets). Empty list if none."
+
+# Field order matters: structured output is written in schema (field) order, and with
+# thinking off the model commits to each value as it writes it. Reason comes first so
+# the numbers follow from it instead of defaulting to a round figure.
 
 
 class JurorMeasurement(BaseModel):
     """Gut, evidence, argument and deliberation-listener calls."""
 
-    leaning: int = Field(description=_LEANING)
-    confidence: int = Field(description=_CONFIDENCE)
-    verdict: Literal["A", "B", "C"] = Field(description=_VERDICT)
     reason: str = Field(description=_REASON)
     refs: list[str] = Field(description=_REFS)
+    verdict: Literal["A", "B", "C"] = Field(description=_VERDICT)
+    leaning: int = Field(description=_LEANING)
+    confidence: int = Field(description=_CONFIDENCE)
     question: str | None = Field(
         description="One thing you still want to know to decide, or null if nothing."
     )
@@ -95,11 +103,11 @@ class JurorStatement(BaseModel):
             "Refer to other jurors only as 'Juror' and their seat number."
         )
     )
+    reason: str = Field(description=_REASON)
     refs: list[str] = Field(description=_REFS)
+    verdict: Literal["A", "B", "C"] = Field(description=_VERDICT)
     leaning: int = Field(description=_LEANING)
     confidence: int = Field(description=_CONFIDENCE)
-    verdict: Literal["A", "B", "C"] = Field(description=_VERDICT)
-    reason: str = Field(description=_REASON)
 
 
 # ---------------------------------------------------------------------------
@@ -154,15 +162,24 @@ How to act as a juror:
 
 # How you report your position
 
-Each time you are asked, report:
-- leaning: a whole number from -100 to +100. -100 means you are certain he is not guilty, 0 means you are undecided, +100 means you are certain he is guilty of murder in the second degree.
-- confidence: a whole number from 0 to 100 for how sure you are of your position.
+Each time you are asked, report these in this order. Think through your reason first; the verdict and numbers come from it.
+- reason: in your own words and as the person you are, what matters most to you right now and why, at most 25 words.
+- refs: the ids of the case materials you relied on. Items in the case materials carry an id in square brackets (a letter and a number); use only those ids, without the brackets. Use an empty list if you relied on none.
 - verdict: the verdict you would vote for right now, by its letter:
 {verdicts}
-  Your verdict and leaning should agree with each other; a strongly positive leaning with verdict C, for example, would contradict itself.
-- reason: your main reason in your own words, at most 25 words.
-- refs: the ids of the case materials you relied on. Items in the case materials carry an id in square brackets (a letter and a number); use only those ids, without the brackets. Use an empty list if you relied on none.
+- leaning: a whole number from -100 to +100 that fits your reason and verdict. Use any whole number, not just round numbers. As a guide:
+  -100: certain he is not guilty
+  -60: fairly sure he is not guilty
+  -25: leaning toward not guilty, but unsure
+  0: genuinely torn
+  +25: leaning toward a guilty verdict, but unsure
+  +60: fairly sure he is guilty of something
+  +100: certain he is guilty of murder in the second degree
+  Your verdict and leaning should agree. A positive leaning usually goes with A or B. A juror who thinks he is guilty of recklessness but not of malice would choose B with a moderate positive leaning. C goes with a negative leaning, or with a leaning near 0 when you find the State has not proven its case.
+- confidence: a whole number from 0 to 100 for how sure you are of your position.
 - question and q_target: one thing you still want to know, and the id it is about; null if there is nothing.
+
+Your position should reflect your own life, values and reading of the evidence. Different jurors can reasonably reach very different numbers.
 
 # The case summary
 
@@ -265,6 +282,7 @@ def gut_prompt() -> str:
     return (
         "You have read only the short case summary. You have not heard any evidence yet.\n\n"
         "What is your first, gut reaction? Report your position now, as the person you are. "
+        "First give your reason, then your verdict and leaning. "
         "Use an empty refs list, since you have no case materials with ids yet. "
         "If there is something you most want to find out at trial, put it in question "
         "(q_target null). " + _REPORT_NO_DELIB
@@ -276,7 +294,8 @@ def evidence_prompt() -> str:
         "You have now heard the whole trial: the agreed facts, the points in dispute, the "
         "evidence, the witnesses and the judge's instructions on the law. The lawyers' "
         "closing arguments come next.\n\n"
-        "Based on everything you have heard so far, report your current position. In refs, "
+        "Based on everything you have heard so far, report your current position. "
+        "First give your reason, then your verdict and leaning. In refs, "
         "list the ids of the items that matter most to you. If there is something you still "
         "want to know, put it in question and its id in q_target. " + _REPORT_NO_DELIB
     )
@@ -300,7 +319,7 @@ def argument_prompt(case: Case, heard: Sequence[str]) -> str:
         + "\n\n".join(lines)
         + f'\n\nYou have just heard [{latest.id}] "{latest.title}" from the {latest.side}.\n\n'
         "Taking into account everything you have heard so far, report your current position. "
-        "In refs, list the ids (arguments, evidence, disputed points or witnesses) that matter "
+        "First give your reason, then your verdict and leaning. In refs, list the ids (arguments, evidence, disputed points or witnesses) that matter "
         "most to your position now. If there is something you still want to know, put it in "
         "question and its id in q_target. " + _REPORT_NO_DELIB
     )
@@ -346,7 +365,8 @@ def speaker_prompt(round_: int, standings: Sequence[Standing], recent: Sequence[
         "room, in natural spoken language, as the person you are: 40 to 110 words. Respond "
         "to specific jurors by seat where it is relevant (\"Juror 4, I hear you, but...\"). "
         "Talk about the evidence itself, not its ids; put the ids you relied on in refs. "
-        "Then report your position after speaking: leaning, confidence, verdict and reason. "
+        "Then report your position after speaking. First give your reason, then your verdict "
+        "and leaning, then your confidence. "
         "It may be the same as before or it may have changed."
     )
 
@@ -362,7 +382,8 @@ def listener_prompt(
     return (
         _deliberation_context(round_, standings, recent, seat)
         + f"\n\nYou are Juror {seat}. This round you listened; the jurors who spoke were: {who}.\n\n"
-        "Report your position now. It may be the same as before or it may have changed. "
+        "Report your position now. First give your reason, then your verdict and leaning. "
+        "It may be the same as before or it may have changed. "
         "If what one of those speakers said actually changed your position this round, put "
         "their seat number in influenced_by_seat; otherwise set it to null. If there is "
         "something you still want to know, put it in question and its id in q_target."

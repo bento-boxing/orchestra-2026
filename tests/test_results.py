@@ -15,6 +15,7 @@ from engine.results import (
     derived_deltas,
     mark_invalid,
     read_runs,
+    verdict_history,
 )
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -43,9 +44,9 @@ def valid_run() -> RunRecord:
         "run_id": "run-007", "seed": 7, "case_id": "night_knock", "mock": True,
         "jury_size": 3, "decision_rule": "unanimous",
         "argument_order": ["D3", "P2"], "arguments_removed": [], "wildcards": [],
-        "speaker_rule": {"threshold": 60, "per_side": 1, "swing": 0},
-        "max_rounds": 6, "rounds_used": 1, "stop_reason": "unanimous", "final_verdict": "B",
-        "model_juror": "mock", "prompt_version": "v1",
+        "speaker_rule": {"threshold": 60, "per_side": 1, "swing": 0, "rotate": True},
+        "max_rounds": 6, "stalemate_rounds": 2, "rounds_used": 1, "stop_reason": "unanimous",
+        "final_verdict": "B", "model_juror": "mock", "prompt_version": "v2",
         "tokens_in": 0, "tokens_out": 0, "cost_usd": 0.0, "duration_s": 0.0,
         "jurors": [
             {"resident_id": "BV-00417", "seat": 1, "foreperson": True, "persuadability": 35,
@@ -102,14 +103,14 @@ def test_doc_example_round_trips_exactly():
 def test_schema_version_default():
     data = valid_run().model_dump()
     del data["schema_version"]
-    assert RunRecord.model_validate(data).schema_version == SCHEMA_VERSION == "1.1"
+    assert RunRecord.model_validate(data).schema_version == SCHEMA_VERSION == "1.2"
 
 
 def test_to_json_line_omits_unset_optionals_keeps_required():
     line = valid_run().to_json_line()
     assert "\n" not in line and "null" not in line
     data = json.loads(line)
-    assert data["schema_version"] == "1.1"
+    assert data["schema_version"] == "1.2"
     gut, evidence, d3, p2, delib = data["jurors"][0]["measurements"]
     assert not OPTIONAL_MEASUREMENT_KEYS & set(gut)
     assert set(gut) == {"phase", "trigger", "leaning", "confidence", "verdict", "reason", "refs"}
@@ -119,7 +120,8 @@ def test_to_json_line_omits_unset_optionals_keeps_required():
     assert delib["round"] == 1 and "influenced_by" not in delib
     assert data["jurors"][2]["measurements"][-1]["influenced_by"] == "BV-08812"
     assert "excluded_reason" not in data["jurors"][0]
-    for key in ("arguments_removed", "wildcards", "speaker_rule", "max_rounds", "rounds_used",
+    assert data["speaker_rule"]["rotate"] is True
+    for key in ("arguments_removed", "wildcards", "speaker_rule", "max_rounds", "stalemate_rounds", "rounds_used",
                 "stop_reason", "final_verdict", "tokens_in", "cost_usd", "mock", "turns"):
         assert key in data
 
@@ -153,11 +155,28 @@ def test_read_runs_rejects_bad_record_and_old_version(tmp_path):
     path.write_text(json.dumps(data) + "\n", encoding="utf-8")
     with pytest.raises(ValueError, match=r"(?s)runs\.jsonl:1: .*run_id"):
         read_runs(path)
+    for old in ("1.0", "1.1"):
+        data = json.loads(valid_run().to_json_line())
+        data["schema_version"] = old
+        path.write_text(json.dumps(data) + "\n", encoding="utf-8")
+        with pytest.raises(ValueError, match=rf"runs\.jsonl:1: schema_version '{old}'"):
+            read_runs(path)
+
+
+def test_new_fields_required():
+    for key in ("stalemate_rounds",):
+        data = json.loads(valid_run().to_json_line())
+        del data[key]
+        with pytest.raises(ValueError):
+            RunRecord.model_validate(data)
     data = json.loads(valid_run().to_json_line())
-    data["schema_version"] = "1.0"
-    path.write_text(json.dumps(data) + "\n", encoding="utf-8")
-    with pytest.raises(ValueError, match=r"runs\.jsonl:1: schema_version '1.0'"):
-        read_runs(path)
+    del data["speaker_rule"]["rotate"]
+    with pytest.raises(ValueError):
+        RunRecord.model_validate(data)
+    data = json.loads(valid_run().to_json_line())
+    data["stop_reason"] = "bored"
+    with pytest.raises(ValueError):
+        RunRecord.model_validate(data)
 
 
 def test_models_accept_out_of_range_llm_values():
@@ -229,7 +248,7 @@ def test_catches_influenced_by_self():
 def test_catches_influenced_by_non_speaker():
     run = valid_run()
     juror(run, "BV-00417").measurements[-1].influenced_by = "BV-11111"  # a listener
-    assert_problem(run, "influenced_by 'BV-11111' is not a speaker")
+    assert_problem(run, "influenced_by 'BV-11111' has no turn in round 1")
 
 
 def test_catches_wrong_final_verdict():
@@ -268,6 +287,135 @@ def test_majority_rule_final_verdict():
     run.stop_reason = "max_rounds"
     run.max_rounds = 1
     assert check_run(run) == []  # two B votes meet majority_2
+
+
+def test_round1_listener_may_speak_later():
+    # v1.1 flagged a turn by a "listener"; roles are round-1 only now.
+    run = valid_run()
+    juror(run, "BV-08812").role = "listener"
+    assert check_run(run) == []
+
+
+# Rotation and stalemate (v1.2)
+
+IDS = ["BV-00417", "BV-08812", "BV-11111"]
+
+
+def multi_round_run(rounds: list[list[str]], speakers: list[list[int]], *, stop_reason: str,
+                    max_rounds: int = 6, stalemate_rounds: int = 2, final: str = "hung") -> RunRecord:
+    """A 3-juror run with one deliberation measurement per juror per round.
+
+    rounds[r] = the three verdicts after round r+1 (round 0 is B, B, C);
+    speakers[r] = indexes of the jurors who have a turn in round r+1, in order.
+    Each juror's role is their round-1 role.
+    """
+    turns, trigger_for = [], {}
+    for r, idxs in enumerate(speakers, start=1):
+        for i in idxs:
+            tid = f"t-{len(turns) + 1:02d}"
+            turns.append({"turn_id": tid, "round": r, "speaker_id": IDS[i], "text": "…", "refs": []})
+            trigger_for[(r, i)] = tid
+    jurors = []
+    for i, rid in enumerate(IDS):
+        pre = "C" if i == 2 else "B"
+        role = "listener"
+        if i in speakers[0]:
+            role = "speaker_not_guilty" if pre == "C" else "speaker_guilty"
+        ms = [m("gut", "packet", 0, "B"), m("evidence", "trial", 0, "B"),
+              m("argument", "D3", 0, "B", pos=1), m("argument", "P2", 0, pre, pos=2)]
+        for r, verdicts in enumerate(rounds, start=1):
+            last_tid = [t["turn_id"] for t in turns if t["round"] == r][-1]
+            ms.append(m("deliberation", trigger_for.get((r, i), last_tid), 0, verdicts[i], round=r))
+        jurors.append({"resident_id": rid, "seat": i + 1, "foreperson": False, "persuadability": 50,
+                       "assertiveness": 50, "role": role, "measurements": ms})
+    return RunRecord.model_validate({
+        "run_id": "run-100", "seed": 1, "case_id": "night_knock", "mock": True,
+        "jury_size": 3, "decision_rule": "unanimous", "argument_order": ["D3", "P2"],
+        "speaker_rule": {"threshold": 60, "per_side": 1, "swing": 0, "rotate": True},
+        "max_rounds": max_rounds, "stalemate_rounds": stalemate_rounds, "rounds_used": len(rounds),
+        "stop_reason": stop_reason, "final_verdict": final,
+        "model_juror": "mock", "prompt_version": "v2", "jurors": jurors, "turns": turns,
+    })
+
+
+ROTATING = [[0, 2], [1, 2], [0, 1]]  # a different pair speaks each round
+
+
+def test_valid_stalemate_run():
+    run = multi_round_run([["B", "B", "C"], ["B", "B", "C"]], ROTATING[:2], stop_reason="stalemate")
+    assert check_run(run) == []
+    assert verdict_history(run) == [{"BV-00417": "B", "BV-08812": "B", "BV-11111": "C"}] * 3
+
+
+def test_valid_rotating_max_rounds_run():
+    # Verdicts keep changing, so no stalemate; a round-1 listener speaks later.
+    rounds = [["A", "B", "C"], ["B", "B", "C"], ["A", "B", "C"]]
+    run = multi_round_run(rounds, ROTATING, stop_reason="max_rounds", max_rounds=3)
+    assert check_run(run) == []
+    assert juror(run, "BV-08812").role == "listener"
+    assert any(t.speaker_id == "BV-08812" for t in run.turns)
+
+
+def test_valid_stalemate_after_change():
+    rounds = [["A", "B", "C"], ["A", "B", "C"], ["A", "B", "C"]]  # change in round 1, then stuck
+    run = multi_round_run(rounds, ROTATING, stop_reason="stalemate")
+    assert check_run(run) == []
+
+
+def test_influenced_by_speaker_of_same_round_ok():
+    run = multi_round_run([["A", "B", "C"], ["B", "B", "C"]], ROTATING[:2], stop_reason="max_rounds", max_rounds=2)
+    juror(run, "BV-08812").measurements[4].influenced_by = "BV-00417"  # spoke in round 1
+    juror(run, "BV-00417").measurements[5].influenced_by = "BV-08812"  # spoke in round 2
+    assert check_run(run) == []
+
+
+def test_catches_influenced_by_speaker_of_other_round():
+    run = multi_round_run([["A", "B", "C"], ["B", "B", "C"]], ROTATING[:2], stop_reason="max_rounds", max_rounds=2)
+    # BV-08812 speaks in round 2 only; pointing at them from round 1 is wrong.
+    juror(run, "BV-00417").measurements[4].influenced_by = "BV-08812"
+    assert_problem(run, "influenced_by 'BV-08812' has no turn in round 1")
+    mark_invalid(run)
+    assert juror(run, "BV-00417").measurements[4].valid is False
+
+
+def test_catches_bogus_stalemate():
+    rounds = [["A", "B", "C"], ["B", "B", "C"]]  # a verdict changed in each round
+    run = multi_round_run(rounds, ROTATING[:2], stop_reason="stalemate")
+    assert_problem(run, "stop_reason stalemate but verdicts did not stay unchanged")
+
+
+def test_catches_stalemate_too_early():
+    run = multi_round_run([["B", "B", "C"]], ROTATING[:1], stop_reason="stalemate")
+    assert_problem(run, "stop_reason stalemate but verdicts did not stay unchanged")
+
+
+def test_catches_stalemate_when_disabled():
+    run = multi_round_run([["B", "B", "C"], ["B", "B", "C"]], ROTATING[:2], stop_reason="stalemate",
+                          stalemate_rounds=0)
+    assert_problem(run, "stop_reason stalemate")
+
+
+def test_catches_run_past_stalemate():
+    rounds = [["B", "B", "C"], ["B", "B", "C"], ["A", "B", "C"]]
+    run = multi_round_run(rounds, ROTATING, stop_reason="max_rounds", max_rounds=3)
+    assert_problem(run, "stalemate after round 2 (stalemate_rounds 2) but deliberation went on to round 3")
+
+
+def test_catches_max_rounds_when_stalemate_has_priority():
+    run = multi_round_run([["B", "B", "C"], ["B", "B", "C"]], ROTATING[:2], stop_reason="max_rounds", max_rounds=2)
+    assert_problem(run, "stop_reason max_rounds but stalemate also held after round 2")
+
+
+def test_stalemate_rounds_zero_allows_max_rounds():
+    run = multi_round_run([["B", "B", "C"], ["B", "B", "C"]], ROTATING[:2], stop_reason="max_rounds",
+                          max_rounds=2, stalemate_rounds=0)
+    assert check_run(run) == []
+
+
+def test_catches_max_rounds_before_limit():
+    rounds = [["A", "B", "C"], ["B", "B", "C"]]
+    run = multi_round_run(rounds, ROTATING[:2], stop_reason="max_rounds", max_rounds=6)
+    assert_problem(run, "stop_reason max_rounds but rounds_used 2 != max_rounds 6")
 
 
 # mark_invalid
