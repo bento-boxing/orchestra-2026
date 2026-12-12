@@ -187,10 +187,11 @@ def findings(runs: list[dict], verdicts: dict, ranking: dict, trial: dict) -> li
         {"title": f"The trial moves jurors {round(t['mean'])} points toward guilty",
          "body": f"Hearing the evidence moved jurors {round(t['ci_low'])} to {round(t['ci_high'])} points on average, "
                  f"more than any single argument."},
-        {"title": f"“{top['title']}” moves jurors most",
+        {"title": f"“{top['title']}” is the prosecution's strongest argument",
          "body": f"{'+' if top['mean'] > 0 else ''}{round(top['mean'])} points on average "
                  f"({round(top['ci_low'])} to {round(top['ci_high'])}). The defense's strongest, "
-                 f"“{low['title']}”, moves them {abs(round(low['mean']))} points the other way."},
+                 f"“{low['title']}”, moves them {abs(round(low['mean']))} points the other way"
+                 + (", the most of any argument." if abs(low['mean']) > abs(top['mean']) else ".")},
     ]
     return out
 
@@ -244,6 +245,8 @@ def main() -> None:
         "deliberation_turns": sum(len(r["turns"]) for r in runs),
         "cost_usd_total": round(sum(r["cost_usd"] for r in runs), 2),
         "minutes_per_jury": round(float(np.mean(secs)) / 60, 1),
+        # One batch with every jury running in parallel, so the longest jury is the batch's wall time.
+        "wall_clock_minutes": round(max(secs) / 60),
         "graph": {"nodes": graph["nodes"]["total"], "relationships": graph["edges"]["total"]},
         "outcomes": outcomes(verdicts),
         "trial_effect": trial["overall"],

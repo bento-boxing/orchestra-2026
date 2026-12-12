@@ -52,7 +52,11 @@ export function Hero({ data }: { data: AppData }) {
             <JuryField count={Math.min(juries, 1000)} label={`${fmt.format(juries)} squares: one per jury`} />
             <p>
               <b>{fmt.format(juries)} juries</b>
-              <span>About {Math.round(m.minutes_per_jury)} minutes a jury</span>
+              <span>
+                {m.wall_clock_minutes
+                  ? `${fmt.format(m.wall_clock_minutes)} minutes for all ${fmt.format(juries)}, run in parallel`
+                  : `About ${Math.round(m.minutes_per_jury)} minutes a jury`}
+              </span>
               <span>{usd.format(m.cost_usd_total)} for all {fmt.format(juries)}</span>
             </p>
           </div>
