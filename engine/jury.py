@@ -6,8 +6,9 @@ Flow (see the schema's "Simulation flow"):
 2. Gut reaction to the neutral packet: one call per juror.
 3. Trial (facts, evidence, witnesses, legal rules, admitted wildcards): one call per juror.
 4. Arguments, in this run's shuffled order: one call per juror per argument, each call
-   carrying only the arguments heard so far. All of these are independent, so they are
-   issued together.
+   carrying the arguments heard so far and the juror's own position before this argument
+   (their previous measurement), so each juror's calls run in order; jurors run in
+   parallel with each other.
 5. Deliberation rounds. Each round, speakers are picked afresh from everyone's latest
    position (`rules.pick_speakers`: speakers rotate, every verdict group is heard),
    speak one after another (each hears the previous), then everyone else listens,
@@ -42,6 +43,7 @@ from engine.persona import Persona, Resident, build_persona, excluded_reason
 from engine.prompts import (
     JurorMeasurement,
     JurorStatement,
+    Position,
     SpokenTurn,
     Standing,
     argument_prompt,
@@ -64,7 +66,7 @@ from engine.results import (
 )
 from engine.settings import DeliberationSettings
 
-PROMPT_VERSION = "v2"
+PROMPT_VERSION = "v3"
 
 MEASUREMENT_MAX_TOKENS = 400
 STATEMENT_MAX_TOKENS = 600
@@ -99,6 +101,14 @@ class _Juror:
     def latest(self) -> Measurement | None:
         ms = self.record.measurements
         return ms[-1] if ms else None
+
+
+def _position(juror: _Juror) -> Position:
+    """The juror's position before their next call: their latest measurement."""
+    m = juror.latest
+    if m is None:
+        return Position(_DEFAULT_VERDICT, _DEFAULT_LEANING, _DEFAULT_CONFIDENCE, "")
+    return Position(verdict=m.verdict, leaning=m.leaning, confidence=m.confidence, reason=m.reason)
 
 
 class _Run:
@@ -262,25 +272,28 @@ class _Run:
     async def arguments(self, order: Sequence[str]) -> None:
         if not order:
             return
-        prompts = [argument_prompt(self.case, order[:k]) for k in range(1, len(order) + 1)]
-        systems = {j.rid: self._system(j, include_trial=True) for j in self.jurors}
-        calls = [
-            self._call(
-                j,
-                systems[j.rid],
-                prompts[k],
+        await asyncio.gather(*(self._juror_arguments(j, order) for j in self.jurors))
+
+    async def _juror_arguments(self, juror: _Juror, order: Sequence[str]) -> None:
+        """One juror's argument calls, in order: each starts from the previous result
+        (a failed call carries the previous position forward, and the next call uses it)."""
+        system = self._system(juror, include_trial=True)
+        for k, arg_id in enumerate(order):
+            user = argument_prompt(
+                self.case,
+                order[: k + 1],
+                previous=_position(juror),
+                persuadability=juror.persona.persuadability,
+            )
+            res = await self._call(
+                juror,
+                system,
+                user,
                 JurorMeasurement,
                 max_tokens=MEASUREMENT_MAX_TOKENS,
-                seed_key=self._seed_key(j, "argument", arg_id, 0),
+                seed_key=self._seed_key(juror, "argument", arg_id, 0),
             )
-            for j in self.jurors
-            for k, arg_id in enumerate(order)
-        ]
-        results = await asyncio.gather(*calls)
-        it = iter(results)
-        for j in self.jurors:
-            for k, arg_id in enumerate(order):
-                self._record(j, next(it), phase="argument", trigger=arg_id, pos=k + 1)
+            self._record(juror, res, phase="argument", trigger=arg_id, pos=k + 1)
 
     def standings(self) -> list[Standing]:
         out = []
@@ -298,7 +311,14 @@ class _Run:
         spoke: list[_Juror] = []
 
         for sp in speakers:
-            user = speaker_prompt(round_, self.standings(), self.spoken[-RECENT_TURNS:], sp.seat)
+            user = speaker_prompt(
+                round_,
+                self.standings(),
+                self.spoken[-RECENT_TURNS:],
+                sp.seat,
+                previous=_position(sp),
+                persuadability=sp.persona.persuadability,
+            )
             turn_id = f"t-{len(self.turns) + 1:02d}"
             res = await self._call(
                 sp,
@@ -337,7 +357,15 @@ class _Run:
                 self._call(
                     j,
                     systems[j.rid],
-                    listener_prompt(round_, standings, recent, j.seat, speaker_seats),
+                    listener_prompt(
+                        round_,
+                        standings,
+                        recent,
+                        j.seat,
+                        speaker_seats,
+                        previous=_position(j),
+                        persuadability=j.persona.persuadability,
+                    ),
                     JurorMeasurement,
                     max_tokens=MEASUREMENT_MAX_TOKENS,
                     seed_key=self._seed_key(j, "deliberation", trigger, round_),

@@ -61,23 +61,29 @@ class ConsistentFake(FakeBackend):
 
 
 class CountingFake(ConsistentFake):
-    """Counts calls by output model and tracks the most calls in flight at once."""
+    """Counts calls by output model and tracks the most calls (and argument calls) in flight at once."""
 
     def __init__(self) -> None:
         super().__init__()
         self.calls: Counter[str] = Counter()
         self.in_flight = 0
         self.max_in_flight = 0
+        self.max_in_flight_args = 0
+        self.in_flight_args = 0
 
     async def structured(self, system, user, output_model, *, max_tokens=800, seed_key=""):
         self.calls[output_model.__name__] += 1
         self.in_flight += 1
         self.max_in_flight = max(self.max_in_flight, self.in_flight)
+        is_arg = ":argument:" in seed_key
+        self.in_flight_args += is_arg
+        self.max_in_flight_args = max(self.max_in_flight_args, self.in_flight_args)
         await asyncio.sleep(0)  # yield so concurrent calls overlap
         try:
             return await super().structured(system, user, output_model, max_tokens=max_tokens, seed_key=seed_key)
         finally:
             self.in_flight -= 1
+            self.in_flight_args -= is_arg
 
 
 class ScriptedBackend:
@@ -124,7 +130,7 @@ def test_full_run_structure(case, residents, settings):
     assert check_run(r) == []
     assert r.schema_version == "1.2"
     assert r.mock is True
-    assert r.prompt_version == PROMPT_VERSION == "v2"
+    assert r.prompt_version == PROMPT_VERSION == "v3"
     assert r.case_id == case.case_id
     assert r.speaker_rule.model_dump() == settings.speaker_rule()
     assert r.speaker_rule.rotate is True
@@ -316,8 +322,8 @@ def test_call_count_and_concurrency(case, residents, settings):
     total = sum(backend.calls.values())
     assert total == 12 + 12 + 12 * 15 + 12 * r.rounds_used
     assert backend.calls["JurorStatement"] == len(r.turns)
-    # The 180 argument calls are issued together.
-    assert backend.max_in_flight >= 12 * 15
+    # Each juror's argument calls run in order, but the 12 jurors run in parallel.
+    assert backend.max_in_flight_args == 12
 
 
 def test_small_majority_jury(case, residents):
@@ -326,3 +332,109 @@ def test_small_majority_jury(case, residents):
     assert len(r.jurors) == 6
     assert r.rounds_used <= 2
     assert check_run(r) == []
+
+
+# --------------------------------------------------------------------------- v3: own position
+
+
+PREV_RE = re.compile(
+    r"Your position before (this argument|this round) was: verdict ([ABC]), leaning ([+-]?\d+), "
+    r"confidence (\d+)\. Your reason then: (.*)\n"
+)
+
+
+class EchoBackend:
+    """Each answer encodes a per-juror call counter, so a call's prompt shows exactly which
+    previous answer it was given. Optionally fails chosen argument calls."""
+
+    name = "fake"
+    model = "echo"
+
+    def __init__(self, fail_args: frozenset[str] = frozenset(), sleep_seat: int | None = None) -> None:
+        self.n: Counter[int] = Counter()
+        self.seen: dict[int, list[tuple[str, str, int, int, str]]] = {}  # seat -> (key, verdict, leaning, conf, reason)
+        self.fail_args = fail_args
+        self.sleep_seat = sleep_seat
+
+    async def structured(self, system, user, output_model, *, max_tokens=800, seed_key=""):
+        seat = int(SEAT_RE.search(system[-1].text).group(1))
+        if seat == self.sleep_seat:
+            await asyncio.sleep(0)  # let other jurors interleave
+        m = PREV_RE.search(user)
+        if m:
+            self.seen.setdefault(seat, []).append(
+                (seed_key, m.group(2), int(m.group(3)), int(m.group(4)), m.group(5))
+            )
+        self.n[seat] += 1
+        k = self.n[seat]
+        if ":argument:" in seed_key and seed_key.split(":")[3] in self.fail_args:
+            return LLMResult(output=None, usage=Usage(calls=1, errors=1), error="boom")
+        leaning = (seat * 7 + k * 3) % 90 + 1  # positive -> verdict A or B
+        verdict = "A" if leaning > 30 else "B"
+        common = dict(leaning=leaning, confidence=k, verdict=verdict, reason=f"seat {seat} call {k}", refs=[])
+        if output_model is JurorStatement:
+            out = JurorStatement(text=f"Juror {seat} speaking.", **common)
+        else:
+            out = JurorMeasurement(question=None, q_target=None, influenced_by_seat=None, **common)
+        return LLMResult(output=out, usage=Usage(calls=1, input_tokens=10, output_tokens=5))
+
+
+def _expected(m):
+    return (m.verdict, m.leaning, m.confidence, f'"{m.reason}"' if m.reason else "(none given)")
+
+
+def test_argument_calls_see_previous_position_in_order(case, residents, settings):
+    backend = EchoBackend(sleep_seat=3)
+    r = run(case, residents, backend, settings)
+    for j in r.jurors:
+        ms = j.measurements
+        seen = backend.seen[j.seat]
+        args = [s for s in seen if ":argument:" in s[0]]
+        assert [s[0].split(":")[3] for s in args] == r.argument_order  # in order, one each
+        # argument k sees measurement k-1 (the trial measurement for the first argument)
+        for k, s in enumerate(args):
+            prev = ms[1 + k]
+            assert s[1:] == _expected(prev), (j.seat, k)
+        assert ms[1].phase == "evidence" and args[0][1:] == _expected(ms[1])
+        # deliberation calls see the latest measurement before that call
+        delib = [s for s in seen if ":deliberation:" in s[0]]
+        assert len(delib) == r.rounds_used
+        for rd, s in enumerate(delib, start=1):
+            before = [m for m in ms if not (m.phase == "deliberation" and m.round >= rd)][-1]
+            assert s[1:] == _expected(before), (j.seat, rd)
+
+
+def test_failed_argument_call_carries_position_forward(case, residents, settings):
+    order = run(case, residents, ConsistentFake(), settings).argument_order  # same seed, same order
+    failed = order[4]
+    backend = EchoBackend(fail_args=frozenset({failed}))
+    r = run(case, residents, backend, settings)
+    assert r.argument_order == order
+    for j in r.jurors:
+        ms = j.measurements
+        bad = ms[2 + 4]
+        assert bad.trigger == failed and bad.valid is False and bad.error.startswith("boom")
+        good_before = ms[2 + 3]
+        assert (bad.verdict, bad.leaning, bad.confidence, bad.reason) == (
+            good_before.verdict, good_before.leaning, good_before.confidence, good_before.reason
+        )
+        nxt = [s for s in backend.seen[j.seat] if f":argument:{order[5]}:" in s[0]][0]
+        assert nxt[1:] == _expected(good_before)
+
+
+def test_persuadability_line_matches_juror(case, residents, settings):
+    from engine.prompts import persuadability_note
+
+    prompts: list[tuple[int, str]] = []
+
+    class NoteBackend(ConsistentFake):
+        async def structured(self, system, user, output_model, *, max_tokens=800, seed_key=""):
+            if ":argument:" in seed_key or ":deliberation:" in seed_key:
+                prompts.append((int(SEAT_RE.search(system[-1].text).group(1)), user))
+            return await super().structured(system, user, output_model, max_tokens=max_tokens, seed_key=seed_key)
+
+    r = run(case, residents, NoteBackend(), settings)
+    by_seat = {j.seat: j.persuadability for j in r.jurors}
+    assert len(prompts) == 12 * 15 + 12 * r.rounds_used
+    for seat, user in prompts:
+        assert user.endswith(persuadability_note(by_seat[seat])), seat
