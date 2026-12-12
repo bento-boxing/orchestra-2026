@@ -20,12 +20,18 @@ CONFIG_ENV_VAR = "JURY_CONFIG"
 
 @dataclass(frozen=True)
 class DeliberationSettings:
-    """Jury size, decision rule, stopping rule and speaker rule for one run."""
+    """Jury size, decision rule, stopping rules and speaker rule for one run.
+
+    `stalemate_rounds`: stop once no juror's verdict has changed for this many rounds
+    in a row (0 = off). `speaker_threshold` is kept for the schema's `speaker_rule` but
+    no longer picks speakers: speakers rotate (`rules.pick_speakers`).
+    """
 
     jury_size: int = 12
     decision_rule: str = "unanimous"
     max_rounds: int = 6
     stop_when_unanimous: bool = True
+    stalemate_rounds: int = 3
     speaker_threshold: int = 60
     speakers_per_side: int = 2
     swing_speakers: int = 1
@@ -36,6 +42,8 @@ class DeliberationSettings:
         parse_rule(self.decision_rule, self.jury_size)
         if self.max_rounds < 1:
             raise ValueError(f"max_rounds must be >= 1, got {self.max_rounds}")
+        if self.stalemate_rounds < 0:
+            raise ValueError(f"stalemate_rounds must be >= 0 (0 = off), got {self.stalemate_rounds}")
         if not 0 <= self.speaker_threshold <= 100:
             raise ValueError(f"speaker_threshold must be 0..100, got {self.speaker_threshold}")
         if self.speakers_per_side < 0:
@@ -43,12 +51,13 @@ class DeliberationSettings:
         if self.swing_speakers < 0:
             raise ValueError(f"swing_speakers must be >= 0, got {self.swing_speakers}")
 
-    def speaker_rule(self) -> dict[str, int]:
-        """The run-level `speaker_rule` object from RESULTS_SCHEMA.md."""
+    def speaker_rule(self) -> dict[str, int | bool]:
+        """The run-level `speaker_rule` object from RESULTS_SCHEMA.md (speakers rotate)."""
         return {
             "threshold": self.speaker_threshold,
             "per_side": self.speakers_per_side,
             "swing": self.swing_speakers,
+            "rotate": True,
         }
 
 
@@ -77,6 +86,7 @@ def load_settings(path: str | os.PathLike[str] | None = None) -> DeliberationSet
         ),
         max_rounds=int(delib.get("max_rounds", defaults.max_rounds)),
         stop_when_unanimous=bool(delib.get("stop_when_unanimous", defaults.stop_when_unanimous)),
+        stalemate_rounds=int(delib.get("stalemate_rounds", defaults.stalemate_rounds)),
         speaker_threshold=int(delib.get("speaker_threshold", defaults.speaker_threshold)),
         speakers_per_side=int(delib.get("speakers_per_side", defaults.speakers_per_side)),
         swing_speakers=int(delib.get("swing_speakers", defaults.swing_speakers)),

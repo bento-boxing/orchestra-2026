@@ -8,6 +8,8 @@ dependencies = [
     "numpy>=2.0",
     "requests>=2.32",
     "pydantic>=2.14.4",
+    "anthropic>=2.20.0",
+    "python-dotenv>=1.2.4",
 ]
 
 [dependency-groups]
