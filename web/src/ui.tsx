@@ -83,60 +83,6 @@ export function Delta({ d }: { d: number }) {
   return <span className={`delta ${d > 0 ? "g" : "ng"}`}>{d > 0 ? `+${d}` : `−${Math.abs(d)}`}</span>;
 }
 
-/** The night's snow. The page's only ambient motion; off when reduced motion is requested. */
-export function Snowfall() {
-  const ref = useRef<HTMLCanvasElement>(null);
-  useEffect(() => {
-    const canvas = ref.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let w = 0;
-    let h = 0;
-    const resize = () => {
-      const dpr = window.devicePixelRatio || 1;
-      w = canvas.clientWidth;
-      h = canvas.clientHeight;
-      canvas.width = w * dpr;
-      canvas.height = h * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    };
-    resize();
-    window.addEventListener("resize", resize);
-    const flakes = Array.from({ length: 160 }, () => ({
-      x: Math.random() * w,
-      y: Math.random() * h,
-      r: 0.6 + Math.random() * 2,
-      vy: 0.4 + Math.random() * 1.1,
-      vx: 1.2 + Math.random() * 1.8, // the wind out of the northwest
-    }));
-    let raf = 0;
-    const draw = () => {
-      ctx.clearRect(0, 0, w, h);
-      ctx.fillStyle = "rgba(255, 255, 255, 0.7)";
-      for (const f of flakes) {
-        if (!reduce) {
-          f.x += f.vx;
-          f.y += f.vy;
-          if (f.y > h) f.y = -4;
-          if (f.x > w) f.x = -4;
-        }
-        ctx.beginPath();
-        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-        ctx.fill();
-      }
-      if (!reduce) raf = requestAnimationFrame(draw);
-    };
-    draw();
-    return () => {
-      cancelAnimationFrame(raf);
-      window.removeEventListener("resize", resize);
-    };
-  }, []);
-  return <canvas ref={ref} className="snowfall" aria-hidden="true" style={{ width: "100%", height: "100%" }} />;
-}
-
 /**
  * True once the element has been at least `threshold` in view; stays true. Reduced-motion readers get true at once,
  * so anything keyed on it shows its finished state without animating.
