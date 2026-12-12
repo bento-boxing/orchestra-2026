@@ -25,6 +25,8 @@ function Seat({ j }: { j: Juror }) {
       <h3>{j.name}</h3>
       <p className="who">
         {j.age}, {j.occupation.toLowerCase() === "retired" ? "retired" : j.occupation}
+        <br />
+        {j.community === "rural" ? "Lives in the country" : "Lives in Storm Lake"}
       </p>
       <ul className="traits">
         {traits(j).map((t) => (
@@ -85,10 +87,9 @@ export function Jury({ data }: { data: AppData }) {
         </div>
 
         <div className="jurybox">
-          <p className="row-label">Live in the country</p>
-          {js.filter((j) => j.community === "rural").map((j) => <Seat key={j.seat} j={j} />)}
-          <p className="row-label">Live in Storm Lake</p>
-          {js.filter((j) => j.community === "town").map((j) => <Seat key={j.seat} j={j} />)}
+          {[...js.filter((j) => j.community === "rural"), ...js.filter((j) => j.community === "town")].map((j) => (
+            <Seat key={j.seat} j={j} />
+          ))}
         </div>
         <p className="source-note">Names and photos are illustrations. Ages, jobs, views and leanings are each juror's own; views come from the General Social Survey model, calibrated to the county.</p>
       </div>
