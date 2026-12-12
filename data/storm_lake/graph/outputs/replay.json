@@ -1,0 +1,53 @@
+{
+ "source": "pandas_fallback",
+ "runs": {
+  "mock": false,
+  "juries": 20,
+  "sha256": "b5e2fd4e6b8f98a432251f3df5b0eaa4bcfb1018e3d44c555eedf88cd71f744b"
+ },
+ "moment": {
+  "run_id": "demo-0001",
+  "round": 1,
+  "delta": 35,
+  "turn_id": "t-03",
+  "speaker": {
+   "resident_id": "BV-01101",
+   "seat": 3,
+   "age": 20,
+   "sex": "female",
+   "community": "small_city_town",
+   "party": "independent",
+   "ideology": "moderate",
+   "educ": "some_college",
+   "occupation": "PRS-Childcare Workers",
+   "gun_in_home": "yes",
+   "trust_in_people": "cant_be_too_careful"
+  },
+  "listener": {
+   "resident_id": "BV-11337",
+   "seat": 9,
+   "age": 40,
+   "sex": "female",
+   "community": "small_city_town",
+   "party": "republican",
+   "ideology": "liberal",
+   "educ": "some_college",
+   "occupation": "SAL-Cashiers",
+   "gun_in_home": "yes",
+   "trust_in_people": "depends"
+  },
+  "text": "Juror 8, I hear you about being alone at night, and Juror 10, I believe you about the rural land. But I keep coming back to the boy on the porch. He was unarmed, his car was in the ditch, his phone was dead, and he texted his girlfriend that he was trying to find a house. Dale says the knob rattled hard, but the deadbolt held and the door shows no forced entry. The State's lab found no pry marks at all. Juror 1 and Juror 4, the shot went through the door at chest height without anyone looking out the window. I think Dale was scared, but I can't see a reason to fire through wood at a person asking for help.",
+  "before": {
+   "leaning": -15,
+   "confidence": 55,
+   "verdict": "C",
+   "reason": "A 68-year-old widower alone a mile from help at 2 a.m. in a blizzard, with real break-ins nearby; but he fired through a locked door without looking, and Mateo was unarmed and begging."
+  },
+  "after": {
+   "leaning": 20,
+   "confidence": 55,
+   "verdict": "B",
+   "reason": "Dale was alone, far from help, in a blizzard with a rattling knob, but firing through a locked door without looking troubles me; I'm still torn toward recklessness."
+  }
+ }
+}
