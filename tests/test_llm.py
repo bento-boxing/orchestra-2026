@@ -21,11 +21,8 @@ from engine.llm import (
     Usage,
     build_request,
     cost_usd,
-    is_rate_limit_or_overload,
     make_backend,
-    rate_limit_delay,
 )
-from engine.ratelimit import RateLimiter, RateLimitSettings
 
 
 class Vote(BaseModel):
@@ -128,28 +125,19 @@ def _response(stop_reason, text=VALID_JSON, **usage):
 
 
 class StubMessages:
-    """`result` is returned (or raised) on every call; a list is played back in order and
-    its last item repeats."""
-
     def __init__(self, result):
-        self.results = list(result) if isinstance(result, list) else [result]
+        self.result = result
         self.calls = []
 
     async def create(self, **kwargs):
         self.calls.append(kwargs)
-        result = self.results[min(len(self.calls), len(self.results)) - 1]
-        if isinstance(result, BaseException):
-            raise result
-        return result
+        if isinstance(self.result, BaseException):
+            raise self.result
+        return self.result
 
 
-def _backend(result, clock=None, settings=None):
-    """Backend with a stub client and a limiter on a virtual clock (retries don't really wait)."""
-    from conftest import FakeClock
-
-    clock = clock or FakeClock()
-    limiter = RateLimiter(settings or RateLimitSettings(), clock=clock, sleep=clock.sleep)
-    backend = AnthropicBackend(client=object(), limiter=limiter)
+def _backend(result):
+    backend = AnthropicBackend(client=object())
     stub = StubMessages(result)
     backend.client = SimpleNamespace(messages=stub)
     return backend, stub
@@ -192,128 +180,25 @@ def test_anthropic_invalid_json():
     assert res.output is None and res.error.startswith("invalid output")
 
 
-def _http_response(status, headers=None):
+def _http_response(status):
     req = httpx2.Request("POST", "https://api.anthropic.com/v1/messages")
-    return httpx2.Response(status, request=req, headers=headers or {})
-
-
-def _rate_limited(retry_after=None, body=None):
-    headers = {"retry-after": str(retry_after)} if retry_after is not None else {}
-    return anthropic.RateLimitError("slow down", response=_http_response(429, headers), body=body)
-
-
-def _overloaded(status=529):
-    body = {"type": "error", "error": {"type": "overloaded_error", "message": "Overloaded"}}
-    cls = anthropic.OverloadedError if status == 529 else anthropic.InternalServerError
-    return cls("overloaded", response=_http_response(status), body=body)
-
-
-def test_anthropic_reconciles_counted_input_with_limiter():
-    backend, _ = _backend(_response("end_turn", input_tokens=300, cache_creation_input_tokens=700,
-                                    cache_read_input_tokens=5000, output_tokens=40))
-    assert _run(backend).error is None
-    s = backend.limiter.stats()
-    # cache reads don't count against the input limit; cache writes do
-    assert (s.peak_requests, s.peak_input_tokens, s.peak_output_tokens) == (1, 1000, 40)
-    assert backend.limiter.in_window() == (1, 1000, 40)
+    return httpx2.Response(status, request=req)
 
 
 @pytest.mark.parametrize(
-    "exc, prefix, attempts",
+    "exc, prefix",
     [
-        # Not rate limits: same outcome as before (the SDK used to retry transient ones 5 times).
-        (anthropic.InternalServerError("boom", response=_http_response(500), body=None), "api_status_500", 6),
-        (anthropic.APIConnectionError(request=httpx2.Request("POST", "https://x.invalid")), "connection", 6),
-        (anthropic.BadRequestError("bad", response=_http_response(400), body=None), "api_status_400", 1),
-        (anthropic.InternalServerError(
-            "boom", response=_http_response(500, {"x-should-retry": "false"}), body=None), "api_status_500", 1),
+        (anthropic.RateLimitError("slow down", response=_http_response(429), body=None), "rate_limit"),
+        (anthropic.InternalServerError("boom", response=_http_response(500), body=None), "api_status_500"),
+        (anthropic.APIConnectionError(request=httpx2.Request("POST", "https://x.invalid")), "connection"),
     ],
 )
-def test_non_rate_limit_errors_unchanged(exc, prefix, attempts):
-    backend, stub = _backend(exc)
+def test_anthropic_sdk_errors_do_not_raise(exc, prefix):
+    backend, _ = _backend(exc)
     res = _run(backend)
     assert res.output is None
     assert res.error.startswith(prefix)
     assert res.usage.errors == 1 and res.usage.calls == 1
-    assert len(stub.calls) == attempts
-    assert backend.limiter.stats().rate_limit_retries == 0
-
-
-def test_transient_error_then_success_is_valid():
-    backend, stub = _backend([anthropic.APIConnectionError(request=httpx2.Request("POST", "https://x.invalid")),
-                              _response("end_turn")])
-    res = _run(backend)
-    assert res.error is None and isinstance(res.output, Vote) and len(stub.calls) == 2
-
-
-def test_429_with_retry_after_is_retried_and_succeeds():
-    from conftest import FakeClock
-
-    clock = FakeClock()
-    backend, stub = _backend([_rate_limited(retry_after=7), _response("end_turn")], clock=clock)
-    res = _run(backend)
-    assert res.error is None and isinstance(res.output, Vote)
-    assert res.usage.errors == 0 and res.usage.calls == 1
-    assert len(stub.calls) == 2
-    assert 7 <= clock() <= 7 * 1.1 + 0.25 + 1e-3  # honoured retry-after, small jitter on top
-    stats = backend.limiter.stats()
-    assert stats.rate_limit_retries == 1 and stats.rate_limit_giveups == 0
-    assert stats.peak_requests == 2  # the rejected attempt still counts as a request
-
-
-@pytest.mark.parametrize("exc", [_overloaded(529), _overloaded(500)])
-def test_overloaded_is_retried_and_succeeds(exc):
-    backend, stub = _backend([exc, exc, _response("end_turn")])
-    res = _run(backend)
-    assert res.error is None and len(stub.calls) == 3
-    assert backend.limiter.stats().rate_limit_retries == 2
-
-
-def test_persistent_429_gives_up_after_budget():
-    from conftest import FakeClock
-
-    clock = FakeClock()
-    backend, stub = _backend(_rate_limited(), clock=clock)  # no retry-after: exponential backoff
-    res = _run(backend)
-    assert res.output is None and res.error.startswith("rate_limit")
-    assert "gave up after" in res.error
-    assert res.usage.errors == 1 and res.usage.calls == 1
-    assert llm.RATE_LIMIT_RETRY_BUDGET_S - 61 <= clock() <= llm.RATE_LIMIT_RETRY_BUDGET_S + 1
-    assert max(clock.sleeps) <= llm.RATE_LIMIT_BACKOFF_CAP_S
-    stats = backend.limiter.stats()
-    assert stats.rate_limit_retries == len(stub.calls) - 1 and stats.rate_limit_giveups == 1
-
-
-def test_spend_limit_429_is_not_retried():
-    body = {"type": "error", "error": {"type": "rate_limit_error", "message": "spend limit",
-                                       "details": {"error_code": "enforced_spend_limit_reached"}}}
-    exc = anthropic.EnforcedSpendLimitReachedError("spend", response=_http_response(429), body=body)
-    assert not is_rate_limit_or_overload(exc)
-    backend, stub = _backend(exc)
-    res = _run(backend)
-    assert res.error.startswith("rate_limit") and len(stub.calls) == 1
-
-
-def test_rate_limit_delay_backoff_and_retry_after():
-    rng = __import__("random").Random(1)
-    plain = _rate_limited()
-    delays = [rate_limit_delay(plain, n, rng) for n in range(10)]
-    assert 0.5 <= delays[0] <= 1.0 and 1.0 <= delays[1] <= 2.0
-    assert all(30 <= d <= 60 for d in delays[6:])
-    assert 30 <= rate_limit_delay(_rate_limited(retry_after=30), 0, rng) <= 33.25
-    ms = anthropic.RateLimitError("x", response=_http_response(429, {"retry-after-ms": "1500"}), body=None)
-    assert 1.5 <= rate_limit_delay(ms, 3, rng) <= 1.9
-
-
-def test_rate_limit_pauses_the_shared_limiter():
-    """A 429 holds back every call sharing the limiter for the retry-after, not just the one
-    that got it (the limiter's own test checks that a pause makes acquire wait)."""
-    from conftest import FakeClock
-
-    clock = FakeClock()
-    backend, _ = _backend([_rate_limited(retry_after=20), _response("end_turn")], clock=clock)
-    assert _run(backend).error is None
-    assert backend.limiter._paused_until >= 20
 
 
 # --------------------------------------------------------------------------- FakeBackend
@@ -376,51 +261,9 @@ def test_make_backend_anthropic_reads_env(monkeypatch):
     monkeypatch.setenv("JUROR_MODEL", "claude-haiku-5-5")
     monkeypatch.setenv("JUROR_EFFORT", "medium")
     monkeypatch.setenv("MAX_CONCURRENCY", "4")
-    monkeypatch.setenv("RATE_LIMIT_RPM", "1000")
-    monkeypatch.setenv("RATE_LIMIT_INPUT_TPM", "500000")
-    monkeypatch.setenv("RATE_LIMIT_OUTPUT_TPM", "")
-    monkeypatch.setenv("RATE_LIMIT_FRACTION", "0.5")
     backend = make_backend()
     assert isinstance(backend, AnthropicBackend)
     assert (backend.name, backend.model, backend.effort) == ("anthropic", "claude-haiku-5-5", "medium")
-    assert backend.max_concurrency == 4
-    assert backend.limiter.settings == RateLimitSettings(rpm=1000, input_tpm=500_000, output_tpm=None, fraction=0.5)
-    assert backend.limiter.enforce
-
-
-def test_make_backend_defaults(monkeypatch):
-    monkeypatch.setattr("dotenv.load_dotenv", lambda *a, **k: False)  # ignore the developer's .env
-    for name in ("MAX_CONCURRENCY", "RATE_LIMIT_RPM", "RATE_LIMIT_INPUT_TPM", "RATE_LIMIT_OUTPUT_TPM",
-                 "RATE_LIMIT_FRACTION", "JUROR_EFFORT", "JUROR_MODEL"):
-        monkeypatch.delenv(name, raising=False)
-    monkeypatch.setenv("LLM_BACKEND", "anthropic")
-    backend = make_backend()
-    assert backend.max_concurrency == llm.DEFAULT_CONCURRENCY == 100
-    assert backend.limiter.settings == RateLimitSettings(4000, 2_000_000, 400_000, 0.7)
-    assert backend.limiter.enforce
-
-
-def test_make_backend_fraction_zero_turns_limiter_off(monkeypatch):
-    monkeypatch.setenv("LLM_BACKEND", "anthropic")
-    monkeypatch.setenv("RATE_LIMIT_FRACTION", "0")
-    assert not make_backend().limiter.enforce
-
-
-def test_make_backend_bad_rate_limit_env(monkeypatch):
-    monkeypatch.setenv("LLM_BACKEND", "anthropic")
-    monkeypatch.setenv("RATE_LIMIT_FRACTION", "2")
-    with pytest.raises(ValueError, match="RATE_LIMIT_FRACTION"):
-        make_backend()
-
-
-def test_fake_backend_feeds_limiter_without_waiting(monkeypatch):
-    monkeypatch.setenv("LLM_BACKEND", "fake")
-    backend = make_backend()
-    assert isinstance(backend, FakeBackend) and not backend.limiter.enforce
-    for i in range(5):
-        asyncio.run(backend.structured(SYSTEM, "vote", Vote, seed_key=f"k{i}"))
-    s = backend.limiter.stats()
-    assert s.peak_requests == 5 and s.peak_input_tokens > 0 and s.peak_output_tokens > 0
 
 
 def test_make_backend_bad_value(monkeypatch):

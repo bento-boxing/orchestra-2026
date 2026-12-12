@@ -53,15 +53,3 @@ uv run python -m engine.run --n 20 --seed 1 --prefix x6 --wildcard X6   # admit 
 ```
 
 Each finished jury is appended as one line to `data/storm_lake/results/runs.jsonl` (`--out` to change). Run ids are `<prefix>-<seed>`; reusing one is refused. The same seed draws the same jury, so compare variants on the same seeds.
-
-### Rate limits
-
-All juries in a batch share one rate limiter, which keeps the batch at `RATE_LIMIT_FRACTION` (default 70%) of your per-minute limits in any 60-second window, so 429 errors shouldn't happen. Set the limits for your account in `.env` (defaults are Claude Haiku 5.5's: `RATE_LIMIT_RPM=4000`, `RATE_LIMIT_INPUT_TPM=2000000`, `RATE_LIMIT_OUTPUT_TPM=400000`). Input tokens count the way the API counts them: input + cache writes, not cache reads. `RATE_LIMIT_FRACTION=0` turns the limiter off; a limit left empty is not enforced. `MAX_CONCURRENCY` (default 100) only caps calls in flight.
-
-- Before each call the limiter reserves 1 request plus estimated input and output tokens, and waits if that would go over. Early in a batch the estimate assumes no cache hits (request size / 3) and `max_tokens` of output. After 50 calls it uses the 90th percentile of what calls actually used. When a call finishes, the estimate is replaced by the real usage. A failed call keeps its estimate.
-- A 429 (rate limited) or 529 (overloaded) answer is waited out (honouring `retry-after`, otherwise backoff up to 60 s) and retried for up to 15 minutes before the measurement is marked invalid. Other errors behave as before (transient ones retried 5 times).
-- The batch summary has a `rate:` line: peak use in any 60 s window per limit (and % of the full limit), whether the limiter held calls back, and how many 429/529 retries there were. Example:
-
-```
-rate:        peak 60s 2,712 req (68% of 4,000), 1,351,220 input tok (68% of 2,000,000), 201,334 output tok (50% of 400,000); limiter 70% (held 40 calls, 12s total); 0 rate-limit/overload retries
-```
