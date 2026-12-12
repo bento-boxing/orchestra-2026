@@ -64,3 +64,6 @@ data/storm_lake/graph/nodes_*.csv
 data/storm_lake/graph/edges_*.csv
 data/storm_lake/graph/mock/
 data/storm_lake/results/mock/
+
+# --- Live jury feed for the Studio (scripts/live_jury.sh) ---
+web/public/live/

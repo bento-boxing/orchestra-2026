@@ -2,52 +2,52 @@
  "source": "pandas_fallback",
  "runs": {
   "mock": false,
-  "juries": 20,
-  "sha256": "b5e2fd4e6b8f98a432251f3df5b0eaa4bcfb1018e3d44c555eedf88cd71f744b"
+  "juries": 100,
+  "sha256": "67459d844b26372693e16b8e017aed71096fcb05e11bc39d99aec32e3a40039c"
  },
  "moment": {
-  "run_id": "demo-0001",
+  "run_id": "base-0013",
   "round": 1,
-  "delta": 35,
-  "turn_id": "t-03",
+  "delta": -43,
+  "turn_id": "t-04",
   "speaker": {
-   "resident_id": "BV-01101",
-   "seat": 3,
-   "age": 20,
-   "sex": "female",
-   "community": "small_city_town",
-   "party": "independent",
+   "resident_id": "BV-04021",
+   "seat": 7,
+   "age": 67,
+   "sex": "male",
+   "community": "rural",
+   "party": "republican",
    "ideology": "moderate",
-   "educ": "some_college",
-   "occupation": "PRS-Childcare Workers",
+   "educ": "high_school",
+   "occupation": "PRD-Other Assemblers And Fabricators",
    "gun_in_home": "yes",
    "trust_in_people": "cant_be_too_careful"
   },
   "listener": {
-   "resident_id": "BV-11337",
-   "seat": 9,
-   "age": 40,
-   "sex": "female",
+   "resident_id": "BV-11157",
+   "seat": 11,
+   "age": 81,
+   "sex": "male",
    "community": "small_city_town",
-   "party": "republican",
-   "ideology": "liberal",
-   "educ": "some_college",
-   "occupation": "SAL-Cashiers",
-   "gun_in_home": "yes",
-   "trust_in_people": "depends"
+   "party": "independent",
+   "ideology": "moderate",
+   "educ": "9th_12th_no_diploma",
+   "occupation": null,
+   "gun_in_home": "no",
+   "trust_in_people": "cant_be_too_careful"
   },
-  "text": "Juror 8, I hear you about being alone at night, and Juror 10, I believe you about the rural land. But I keep coming back to the boy on the porch. He was unarmed, his car was in the ditch, his phone was dead, and he texted his girlfriend that he was trying to find a house. Dale says the knob rattled hard, but the deadbolt held and the door shows no forced entry. The State's lab found no pry marks at all. Juror 1 and Juror 4, the shot went through the door at chest height without anyone looking out the window. I think Dale was scared, but I can't see a reason to fire through wood at a person asking for help.",
+  "text": "Juror 4 and Juror 3, I hear you on Dale never looking. I'm 67 and I'd have turned on the porch light before I fired anything. That bothers me. But I still come back to the knob rattling and the December break-ins, which the sheriff's reports back up. Juror 8, you're right the deadbolt held, but a man alone at 68, twenty minutes from help, hears that knob at 2 a.m. and doesn't know what's on the other side. Juror 9, I think we're both stuck on the same question. For me the remark at the cafe nags, yet nobody got hurt until he fired. I'm still uneasy, but I'm less sure than I was that he was simply guilty.",
   "before": {
-   "leaning": -15,
-   "confidence": 55,
-   "verdict": "C",
-   "reason": "A 68-year-old widower alone a mile from help at 2 a.m. in a blizzard, with real break-ins nearby; but he fired through a locked door without looking, and Mateo was unarmed and begging."
-  },
-  "after": {
-   "leaning": 20,
+   "leaning": 35,
    "confidence": 55,
    "verdict": "B",
-   "reason": "Dale was alone, far from help, in a blizzard with a rattling knob, but firing through a locked door without looking troubles me; I'm still torn toward recklessness."
+   "reason": "A locked deadbolt and no forced entry make me doubt the threat was imminent, though Dale's isolation at 68 still weighs on me."
+  },
+  "after": {
+   "leaning": -8,
+   "confidence": 45,
+   "verdict": "C",
+   "reason": "Juror 7's point that a man alone at 68, twenty minutes from help, hears a rattling knob at 2 a.m. and can't know who is there moves me toward doubting the shooting was unjustified; the unlooked-at porch still troubles me."
   }
  }
 }

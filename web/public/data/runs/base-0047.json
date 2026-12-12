@@ -1,0 +1,2595 @@
+{
+ "run_id": "base-0047",
+ "source": "engine",
+ "case_id": "night_knock",
+ "model": "claude-haiku-5-5",
+ "argument_order": [
+  "P6",
+  "P3",
+  "D3",
+  "D2",
+  "D1",
+  "P4",
+  "D7",
+  "P5",
+  "D5",
+  "P2",
+  "D8",
+  "D4",
+  "P7",
+  "D6",
+  "P1"
+ ],
+ "outcome": {
+  "verdict": "B",
+  "split": "12 manslaughter"
+ },
+ "events": [
+  {
+   "i": 0,
+   "kind": "phase",
+   "label": "Gut reaction",
+   "text": "Each juror reads the neutral case packet.",
+   "leanings": [
+    -10,
+    -35,
+    -10,
+    20,
+    -10,
+    35,
+    -15,
+    -10,
+    -10,
+    20,
+    -10,
+    -20
+   ]
+  },
+  {
+   "i": 1,
+   "kind": "phase",
+   "label": "The trial",
+   "text": "Every juror hears the agreed facts, the evidence and the witnesses.",
+   "leanings": [
+    55,
+    -10,
+    45,
+    35,
+    55,
+    55,
+    20,
+    -20,
+    35,
+    20,
+    45,
+    35
+   ],
+   "shifts": [
+    {
+     "seat": 1,
+     "delta": 65
+    },
+    {
+     "seat": 2,
+     "delta": 25
+    },
+    {
+     "seat": 3,
+     "delta": 55
+    },
+    {
+     "seat": 4,
+     "delta": 15
+    },
+    {
+     "seat": 5,
+     "delta": 65
+    },
+    {
+     "seat": 6,
+     "delta": 20
+    },
+    {
+     "seat": 7,
+     "delta": 35
+    },
+    {
+     "seat": 8,
+     "delta": -10
+    },
+    {
+     "seat": 9,
+     "delta": 45
+    },
+    {
+     "seat": 11,
+     "delta": 55
+    },
+    {
+     "seat": 12,
+     "delta": 55
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "kind": "argument",
+   "argument": "P6",
+   "side": "prosecution",
+   "title": "\"Please... help...\"",
+   "cites": [
+    "E1",
+    "F3"
+   ],
+   "leanings": [
+    45,
+    -15,
+    40,
+    45,
+    45,
+    40,
+    5,
+    -25,
+    45,
+    10,
+    55,
+    20
+   ],
+   "shifts": [
+    {
+     "seat": 1,
+     "delta": -10
+    },
+    {
+     "seat": 2,
+     "delta": -5
+    },
+    {
+     "seat": 3,
+     "delta": -5
+    },
+    {
+     "seat": 4,
+     "delta": 10
+    },
+    {
+     "seat": 5,
+     "delta": -10
+    },
+    {
+     "seat": 6,
+     "delta": -15
+    },
+    {
+     "seat": 7,
+     "delta": -15
+    },
+    {
+     "seat": 8,
+     "delta": -5
+    },
+    {
+     "seat": 9,
+     "delta": 10
+    },
+    {
+     "seat": 10,
+     "delta": -10
+    },
+    {
+     "seat": 11,
+     "delta": 10
+    },
+    {
+     "seat": 12,
+     "delta": -15
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "kind": "argument",
+   "argument": "P3",
+   "side": "prosecution",
+   "title": "He never looked",
+   "cites": [
+    "E1",
+    "F4"
+   ],
+   "leanings": [
+    35,
+    -18,
+    40,
+    50,
+    55,
+    35,
+    12,
+    -20,
+    50,
+    25,
+    60,
+    35
+   ],
+   "shifts": [
+    {
+     "seat": 1,
+     "delta": -10
+    },
+    {
+     "seat": 2,
+     "delta": -3
+    },
+    {
+     "seat": 4,
+     "delta": 5
+    },
+    {
+     "seat": 5,
+     "delta": 10
+    },
+    {
+     "seat": 6,
+     "delta": -5
+    },
+    {
+     "seat": 7,
+     "delta": 7
+    },
+    {
+     "seat": 8,
+     "delta": 5
+    },
+    {
+     "seat": 9,
+     "delta": 5
+    },
+    {
+     "seat": 10,
+     "delta": 15
+    },
+    {
+     "seat": 11,
+     "delta": 5
+    },
+    {
+     "seat": 12,
+     "delta": 15
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "kind": "argument",
+   "argument": "D3",
+   "side": "defense",
+   "title": "He warned him",
+   "cites": [
+    "E1"
+   ],
+   "leanings": [
+    25,
+    -15,
+    30,
+    45,
+    40,
+    25,
+    10,
+    -25,
+    35,
+    10,
+    50,
+    15
+   ],
+   "shifts": [
+    {
+     "seat": 1,
+     "delta": -10
+    },
+    {
+     "seat": 2,
+     "delta": 3
+    },
+    {
+     "seat": 3,
+     "delta": -10
+    },
+    {
+     "seat": 4,
+     "delta": -5
+    },
+    {
+     "seat": 5,
+     "delta": -15
+    },
+    {
+     "seat": 6,
+     "delta": -10
+    },
+    {
+     "seat": 7,
+     "delta": -2
+    },
+    {
+     "seat": 8,
+     "delta": -5
+    },
+    {
+     "seat": 9,
+     "delta": -15
+    },
+    {
+     "seat": 10,
+     "delta": -15
+    },
+    {
+     "seat": 11,
+     "delta": -10
+    },
+    {
+     "seat": 12,
+     "delta": -20
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "kind": "argument",
+   "argument": "D2",
+   "side": "defense",
+   "title": "The doorknob",
+   "cites": [
+    "F1"
+   ],
+   "leanings": [
+    20,
+    -22,
+    22,
+    30,
+    -10,
+    5,
+    5,
+    -15,
+    15,
+    5,
+    -20,
+    5
+   ],
+   "shifts": [
+    {
+     "seat": 1,
+     "delta": -5
+    },
+    {
+     "seat": 2,
+     "delta": -7
+    },
+    {
+     "seat": 3,
+     "delta": -8
+    },
+    {
+     "seat": 4,
+     "delta": -15
+    },
+    {
+     "seat": 5,
+     "delta": -50
+    },
+    {
+     "seat": 6,
+     "delta": -20
+    },
+    {
+     "seat": 7,
+     "delta": -5
+    },
+    {
+     "seat": 8,
+     "delta": 10
+    },
+    {
+     "seat": 9,
+     "delta": -20
+    },
+    {
+     "seat": 10,
+     "delta": -5
+    },
+    {
+     "seat": 11,
+     "delta": -70
+    },
+    {
+     "seat": 12,
+     "delta": -10
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "kind": "argument",
+   "argument": "D1",
+   "side": "defense",
+   "title": "Alone in the dark",
+   "cites": [
+    "W8",
+    "W9",
+    "F5"
+   ],
+   "leanings": [
+    10,
+    -18,
+    18,
+    5,
+    -15,
+    8,
+    8,
+    -10,
+    5,
+    10,
+    -35,
+    0
+   ],
+   "shifts": [
+    {
+     "seat": 1,
+     "delta": -10
+    },
+    {
+     "seat": 2,
+     "delta": 4
+    },
+    {
+     "seat": 3,
+     "delta": -4
+    },
+    {
+     "seat": 4,
+     "delta": -25
+    },
+    {
+     "seat": 5,
+     "delta": -5
+    },
+    {
+     "seat": 6,
+     "delta": 3
+    },
+    {
+     "seat": 7,
+     "delta": 3
+    },
+    {
+     "seat": 8,
+     "delta": 5
+    },
+    {
+     "seat": 9,
+     "delta": -10
+    },
+    {
+     "seat": 10,
+     "delta": 5
+    },
+    {
+     "seat": 11,
+     "delta": -15
+    },
+    {
+     "seat": 12,
+     "delta": -5
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "kind": "argument",
+   "argument": "P4",
+   "side": "prosecution",
+   "title": "He said he would do it",
+   "cites": [
+    "E9",
+    "W5",
+    "F6"
+   ],
+   "leanings": [
+    20,
+    -14,
+    22,
+    20,
+    -5,
+    12,
+    12,
+    -5,
+    8,
+    5,
+    -20,
+    10
+   ],
+   "shifts": [
+    {
+     "seat": 1,
+     "delta": 10
+    },
+    {
+     "seat": 2,
+     "delta": 4
+    },
+    {
+     "seat": 3,
+     "delta": 4
+    },
+    {
+     "seat": 4,
+     "delta": 15
+    },
+    {
+     "seat": 5,
+     "delta": 10
+    },
+    {
+     "seat": 6,
+     "delta": 4
+    },
+    {
+     "seat": 7,
+     "delta": 4
+    },
+    {
+     "seat": 8,
+     "delta": 5
+    },
+    {
+     "seat": 9,
+     "delta": 3
+    },
+    {
+     "seat": 10,
+     "delta": -5
+    },
+    {
+     "seat": 11,
+     "delta": 15
+    },
+    {
+     "seat": 12,
+     "delta": 10
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "kind": "argument",
+   "argument": "D7",
+   "side": "defense",
+   "title": "Coffee talk isn't intent",
+   "cites": [
+    "E9",
+    "E1",
+    "W11"
+   ],
+   "leanings": [
+    -10,
+    -12,
+    18,
+    20,
+    -15,
+    18,
+    10,
+    -10,
+    -5,
+    -10,
+    40,
+    5
+   ],
+   "shifts": [
+    {
+     "seat": 1,
+     "delta": -30
+    },
+    {
+     "seat": 2,
+     "delta": 2
+    },
+    {
+     "seat": 3,
+     "delta": -4
+    },
+    {
+     "seat": 5,
+     "delta": -10
+    },
+    {
+     "seat": 6,
+     "delta": 6
+    },
+    {
+     "seat": 7,
+     "delta": -2
+    },
+    {
+     "seat": 8,
+     "delta": -5
+    },
+    {
+     "seat": 9,
+     "delta": -13
+    },
+    {
+     "seat": 10,
+     "delta": -15
+    },
+    {
+     "seat": 11,
+     "delta": 60
+    },
+    {
+     "seat": 12,
+     "delta": -5
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "kind": "argument",
+   "argument": "P5",
+   "side": "prosecution",
+   "title": "Help was coming",
+   "cites": [
+    "E1",
+    "F5"
+   ],
+   "leanings": [
+    -2,
+    -14,
+    22,
+    22,
+    -5,
+    10,
+    8,
+    -20,
+    20,
+    -5,
+    35,
+    25
+   ],
+   "shifts": [
+    {
+     "seat": 1,
+     "delta": 8
+    },
+    {
+     "seat": 2,
+     "delta": -2
+    },
+    {
+     "seat": 3,
+     "delta": 4
+    },
+    {
+     "seat": 4,
+     "delta": 2
+    },
+    {
+     "seat": 5,
+     "delta": 10
+    },
+    {
+     "seat": 6,
+     "delta": -8
+    },
+    {
+     "seat": 7,
+     "delta": -2
+    },
+    {
+     "seat": 8,
+     "delta": -10
+    },
+    {
+     "seat": 9,
+     "delta": 25
+    },
+    {
+     "seat": 10,
+     "delta": 5
+    },
+    {
+     "seat": 11,
+     "delta": -5
+    },
+    {
+     "seat": 12,
+     "delta": 20
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "kind": "argument",
+   "argument": "D5",
+   "side": "defense",
+   "title": "Circling the house",
+   "cites": [
+    "E3",
+    "F2"
+   ],
+   "leanings": [
+    -5,
+    -16,
+    24,
+    30,
+    -10,
+    8,
+    4,
+    -10,
+    10,
+    -15,
+    25,
+    20
+   ],
+   "shifts": [
+    {
+     "seat": 1,
+     "delta": -3
+    },
+    {
+     "seat": 2,
+     "delta": -2
+    },
+    {
+     "seat": 3,
+     "delta": 2
+    },
+    {
+     "seat": 4,
+     "delta": 8
+    },
+    {
+     "seat": 5,
+     "delta": -5
+    },
+    {
+     "seat": 6,
+     "delta": -2
+    },
+    {
+     "seat": 7,
+     "delta": -4
+    },
+    {
+     "seat": 8,
+     "delta": 10
+    },
+    {
+     "seat": 9,
+     "delta": -10
+    },
+    {
+     "seat": 10,
+     "delta": -10
+    },
+    {
+     "seat": 11,
+     "delta": -10
+    },
+    {
+     "seat": 12,
+     "delta": -5
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "kind": "argument",
+   "argument": "P2",
+   "side": "prosecution",
+   "title": "A stranded kid asking for help",
+   "cites": [
+    "E5",
+    "E6",
+    "E10",
+    "E11"
+   ],
+   "leanings": [
+    -5,
+    -12,
+    27,
+    35,
+    -15,
+    -5,
+    8,
+    -15,
+    35,
+    30,
+    35,
+    10
+   ],
+   "shifts": [
+    {
+     "seat": 2,
+     "delta": 4
+    },
+    {
+     "seat": 3,
+     "delta": 3
+    },
+    {
+     "seat": 4,
+     "delta": 5
+    },
+    {
+     "seat": 5,
+     "delta": -5
+    },
+    {
+     "seat": 6,
+     "delta": -13
+    },
+    {
+     "seat": 7,
+     "delta": 4
+    },
+    {
+     "seat": 8,
+     "delta": -5
+    },
+    {
+     "seat": 9,
+     "delta": 25
+    },
+    {
+     "seat": 10,
+     "delta": 45
+    },
+    {
+     "seat": 11,
+     "delta": 10
+    },
+    {
+     "seat": 12,
+     "delta": -10
+    }
+   ]
+  },
+  {
+   "i": 12,
+   "kind": "argument",
+   "argument": "D8",
+   "side": "defense",
+   "title": "No duty to retreat at home",
+   "cites": [],
+   "leanings": [
+    -15,
+    -15,
+    24,
+    40,
+    -10,
+    0,
+    12,
+    -10,
+    50,
+    15,
+    25,
+    -5
+   ],
+   "shifts": [
+    {
+     "seat": 1,
+     "delta": -10
+    },
+    {
+     "seat": 2,
+     "delta": -3
+    },
+    {
+     "seat": 3,
+     "delta": -3
+    },
+    {
+     "seat": 4,
+     "delta": 5
+    },
+    {
+     "seat": 5,
+     "delta": 5
+    },
+    {
+     "seat": 6,
+     "delta": 5
+    },
+    {
+     "seat": 7,
+     "delta": 4
+    },
+    {
+     "seat": 8,
+     "delta": 5
+    },
+    {
+     "seat": 9,
+     "delta": 15
+    },
+    {
+     "seat": 10,
+     "delta": -15
+    },
+    {
+     "seat": 11,
+     "delta": -10
+    },
+    {
+     "seat": 12,
+     "delta": -15
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "kind": "argument",
+   "argument": "D4",
+   "side": "defense",
+   "title": "The break-ins were real",
+   "cites": [
+    "E8",
+    "W8"
+   ],
+   "leanings": [
+    -20,
+    -18,
+    22,
+    35,
+    -5,
+    10,
+    15,
+    -15,
+    45,
+    10,
+    20,
+    -10
+   ],
+   "shifts": [
+    {
+     "seat": 1,
+     "delta": -5
+    },
+    {
+     "seat": 2,
+     "delta": -3
+    },
+    {
+     "seat": 3,
+     "delta": -2
+    },
+    {
+     "seat": 4,
+     "delta": -5
+    },
+    {
+     "seat": 5,
+     "delta": 5
+    },
+    {
+     "seat": 6,
+     "delta": 10
+    },
+    {
+     "seat": 7,
+     "delta": 3
+    },
+    {
+     "seat": 8,
+     "delta": -5
+    },
+    {
+     "seat": 9,
+     "delta": -5
+    },
+    {
+     "seat": 10,
+     "delta": -5
+    },
+    {
+     "seat": 11,
+     "delta": -5
+    },
+    {
+     "seat": 12,
+     "delta": -5
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "kind": "argument",
+   "argument": "P7",
+   "side": "prosecution",
+   "title": "He grew up here",
+   "cites": [
+    "W4",
+    "W6"
+   ],
+   "leanings": [
+    -15,
+    -15,
+    24,
+    30,
+    -2,
+    15,
+    20,
+    -10,
+    35,
+    25,
+    18,
+    0
+   ],
+   "shifts": [
+    {
+     "seat": 1,
+     "delta": 5
+    },
+    {
+     "seat": 2,
+     "delta": 3
+    },
+    {
+     "seat": 3,
+     "delta": 2
+    },
+    {
+     "seat": 4,
+     "delta": -5
+    },
+    {
+     "seat": 5,
+     "delta": 3
+    },
+    {
+     "seat": 6,
+     "delta": 5
+    },
+    {
+     "seat": 7,
+     "delta": 5
+    },
+    {
+     "seat": 8,
+     "delta": 5
+    },
+    {
+     "seat": 9,
+     "delta": -10
+    },
+    {
+     "seat": 10,
+     "delta": 15
+    },
+    {
+     "seat": 11,
+     "delta": -2
+    },
+    {
+     "seat": 12,
+     "delta": 10
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "kind": "argument",
+   "argument": "D6",
+   "side": "defense",
+   "title": "Nobody can say what was said",
+   "cites": [
+    "E1",
+    "W10",
+    "F3"
+   ],
+   "leanings": [
+    -10,
+    10,
+    22,
+    35,
+    -5,
+    5,
+    20,
+    -5,
+    20,
+    15,
+    10,
+    -10
+   ],
+   "shifts": [
+    {
+     "seat": 1,
+     "delta": 5
+    },
+    {
+     "seat": 2,
+     "delta": 25
+    },
+    {
+     "seat": 3,
+     "delta": -2
+    },
+    {
+     "seat": 4,
+     "delta": 5
+    },
+    {
+     "seat": 5,
+     "delta": -3
+    },
+    {
+     "seat": 6,
+     "delta": -10
+    },
+    {
+     "seat": 8,
+     "delta": 5
+    },
+    {
+     "seat": 9,
+     "delta": -15
+    },
+    {
+     "seat": 10,
+     "delta": -10
+    },
+    {
+     "seat": 11,
+     "delta": -8
+    },
+    {
+     "seat": 12,
+     "delta": -10
+    }
+   ]
+  },
+  {
+   "i": 16,
+   "kind": "argument",
+   "argument": "P1",
+   "side": "prosecution",
+   "title": "The locked door",
+   "cites": [
+    "E2",
+    "F1"
+   ],
+   "leanings": [
+    -5,
+    15,
+    24,
+    30,
+    -10,
+    -5,
+    22,
+    -10,
+    25,
+    20,
+    20,
+    20
+   ],
+   "shifts": [
+    {
+     "seat": 1,
+     "delta": 5
+    },
+    {
+     "seat": 2,
+     "delta": 5
+    },
+    {
+     "seat": 3,
+     "delta": 2
+    },
+    {
+     "seat": 4,
+     "delta": -5
+    },
+    {
+     "seat": 5,
+     "delta": -5
+    },
+    {
+     "seat": 6,
+     "delta": -10
+    },
+    {
+     "seat": 7,
+     "delta": 2
+    },
+    {
+     "seat": 8,
+     "delta": -5
+    },
+    {
+     "seat": 9,
+     "delta": 5
+    },
+    {
+     "seat": 10,
+     "delta": 5
+    },
+    {
+     "seat": 11,
+     "delta": 10
+    },
+    {
+     "seat": 12,
+     "delta": 30
+    }
+   ]
+  },
+  {
+   "i": 17,
+   "kind": "phase",
+   "label": "Deliberation",
+   "text": "The jurors talk it through, round by round.",
+   "leanings": [
+    -5,
+    15,
+    24,
+    30,
+    -10,
+    -5,
+    22,
+    -10,
+    25,
+    20,
+    20,
+    20
+   ]
+  },
+  {
+   "i": 18,
+   "kind": "turn",
+   "round": 1,
+   "turn_id": "t-01",
+   "seat": 2,
+   "speaker": "Wayne Hansen",
+   "text": "Nobody's spoken yet, so let me start. I'm a retired man, I've lived out here alone a long time, and I understand Dale's fear. A man alone at night, twenty minutes from help, hears the knob rattle. But the deadbolt held and the door wasn't damaged. That tells me Mateo wasn't breaking in. Juror 4, I agree Dale fired blind through wood without looking, and that's what keeps me at reckless rather than intent to kill. Juror 6, I'm with you that the door matters, but he still couldn't see who was out there and fired anyway. That's my problem.",
+   "cites": [
+    "F1",
+    "F4",
+    "E2",
+    "E3",
+    "E11"
+   ],
+   "leanings": [
+    -5,
+    15,
+    24,
+    30,
+    -10,
+    -5,
+    22,
+    -10,
+    25,
+    20,
+    20,
+    20
+   ],
+   "shifts": []
+  },
+  {
+   "i": 19,
+   "kind": "turn",
+   "round": 1,
+   "turn_id": "t-02",
+   "seat": 8,
+   "speaker": "Nate Huebner",
+   "text": "Juror 2, I appreciate that, and I'm close to where you are on the door. A deadbolt that held with no pry marks tells me Mateo wasn't forcing his way in. But Juror 4 and Juror 12, what's bothering me is that Dale heard the knob rattle hard, and he was alone, sixty-eight, with help twenty minutes away. I've been out on a dark road in weather like that. Fear out there is real. I'm not ready to call him a murderer, but I'm not sure the State has shown he wasn't justified either. I want to hear more about what he actually saw before the shot.",
+   "cites": [
+    "F1",
+    "F4",
+    "E2",
+    "E11"
+   ],
+   "leanings": [
+    -5,
+    15,
+    24,
+    30,
+    -10,
+    -5,
+    22,
+    -15,
+    25,
+    20,
+    20,
+    8
+   ],
+   "shifts": [
+    {
+     "seat": 8,
+     "delta": -5
+    },
+    {
+     "seat": 12,
+     "delta": -12
+    }
+   ]
+  },
+  {
+   "i": 20,
+   "kind": "turn",
+   "round": 1,
+   "turn_id": "t-03",
+   "seat": 3,
+   "speaker": "Gary Doyle",
+   "text": "Juror 2 and Juror 8, I follow you on the door. The deadbolt held and there are no pry marks, so Mateo wasn't forcing his way in. But I keep coming back to what Dale actually saw. He never looked. He fired through solid wood at a shape he couldn't identify, at chest height, with the porch dark. Even if the knob rattled, a man can call the sheriff, shout, and wait by a light. Juror 8, I understand the fear out there, I've lived rural too. Fear explains why he was scared. It doesn't explain why he pulled the trigger without knowing what was on the other side. I still think the State has shown he wasn't justified in shooting.",
+   "cites": [
+    "E2",
+    "E3",
+    "F4",
+    "F5"
+   ],
+   "leanings": [
+    -15,
+    15,
+    22,
+    30,
+    15,
+    -5,
+    22,
+    -15,
+    22,
+    22,
+    20,
+    8
+   ],
+   "shifts": [
+    {
+     "seat": 1,
+     "delta": -10
+    },
+    {
+     "seat": 3,
+     "delta": -2
+    },
+    {
+     "seat": 5,
+     "delta": 25
+    },
+    {
+     "seat": 9,
+     "delta": -3
+    },
+    {
+     "seat": 10,
+     "delta": 2
+    }
+   ]
+  },
+  {
+   "i": 21,
+   "kind": "turn",
+   "round": 1,
+   "turn_id": "t-04",
+   "seat": 11,
+   "speaker": "Brenda Jensen",
+   "text": "Juror 2 and Juror 3, I hear you both, and I agree the deadbolt held and the door wasn't damaged. Mateo wasn't forcing that door. But Juror 3, you keep saying Dale never looked, and I've lived alone out past town too. In a dark house, a knob rattling hard in a blizzard, with the sheriff twenty minutes away, a person's fear is not foolish. What I still can't get past is that he fired at chest height through wood and never knew what was out there. I'm not as sure now that it's murder in the second degree, but I'm not ready to say he was justified either.",
+   "cites": [
+    "F1",
+    "F4",
+    "F5",
+    "E2",
+    "E11"
+   ],
+   "leanings": [
+    -15,
+    15,
+    22,
+    30,
+    15,
+    -5,
+    22,
+    -15,
+    22,
+    22,
+    35,
+    8
+   ],
+   "shifts": [
+    {
+     "seat": 11,
+     "delta": 15
+    }
+   ]
+  },
+  {
+   "i": 22,
+   "kind": "turn",
+   "round": 1,
+   "turn_id": "t-05",
+   "seat": 6,
+   "speaker": "Janet Lindquist",
+   "text": "Juror 2 and Juror 3, I've been where you are on the door, and I agree the deadbolt held with no pry marks, so Mateo wasn't forcing his way in. But Juror 8 and Juror 11 keep bringing up that knob rattling hard in a blizzard, alone, twenty minutes from help. I'm a woman who gets scared walking near home at night, so I can picture Dale's fear. Still, he never looked, and he fired through solid wood at a shape he couldn't identify. The fear explains the shot, but it doesn't make the shooting safe. I'm less sure than I was that this is the reckless-killing verdict I was leaning toward.",
+   "cites": [
+    "F1",
+    "F4",
+    "E2",
+    "E1",
+    "E11"
+   ],
+   "leanings": [
+    -15,
+    15,
+    22,
+    30,
+    15,
+    0,
+    22,
+    -15,
+    22,
+    22,
+    35,
+    8
+   ],
+   "shifts": [
+    {
+     "seat": 6,
+     "delta": 5
+    }
+   ]
+  },
+  {
+   "i": 23,
+   "kind": "turn",
+   "round": 2,
+   "turn_id": "t-06",
+   "seat": 8,
+   "speaker": "Nate Huebner",
+   "text": "Juror 2 and Juror 3, I've listened closely, and the deadbolt still matters to me. Juror 3, you're right that Dale never looked, and that's a real problem. Juror 11 and Juror 6, the rattling knob and being alone twenty minutes from help are real fear, and I won't dismiss it. But when a man fires through solid wood at chest height without knowing what's outside, I can't call that a clean self-defense shooting either. I'm moving toward the State's side on this, though I'm not fully there yet.",
+   "cites": [
+    "F1",
+    "F4",
+    "E2",
+    "E1"
+   ],
+   "leanings": [
+    -15,
+    15,
+    22,
+    30,
+    15,
+    0,
+    22,
+    20,
+    22,
+    22,
+    35,
+    8
+   ],
+   "shifts": [
+    {
+     "seat": 8,
+     "delta": 35
+    }
+   ]
+  },
+  {
+   "i": 24,
+   "kind": "turn",
+   "round": 2,
+   "turn_id": "t-07",
+   "seat": 3,
+   "speaker": "Gary Doyle",
+   "text": "Juror 8, I appreciate you moving toward the State's side, and I think you're right to hold firm on what Dale didn't do. Juror 11 and Juror 6, I understand the fear out there. I've lived rural too, and a rattling knob in a blizzard is frightening. But the deadbolt held, the door was never forced, and Dale never looked before he fired through solid wood at chest height. He could have called, shouted, and waited by a lit window. Fear explains why he was scared; it doesn't show he knew he had to shoot. I still think the State has shown he wasn't justified.",
+   "cites": [
+    "E2",
+    "E3",
+    "F4",
+    "F5"
+   ],
+   "leanings": [
+    -15,
+    15,
+    22,
+    30,
+    15,
+    0,
+    22,
+    20,
+    22,
+    22,
+    35,
+    8
+   ],
+   "shifts": []
+  },
+  {
+   "i": 25,
+   "kind": "turn",
+   "round": 2,
+   "turn_id": "t-08",
+   "seat": 4,
+   "speaker": "Sharon Vogel",
+   "text": "Juror 3 and Juror 8, I agree the deadbolt held and nobody forced that door, and I understand the fear Juror 11 and Juror 6 describe. But I keep returning to the same point: Dale never looked. He had time to call 911, shout a warning, and wait by a lit window, yet he fired through solid wood at chest height at a shape he couldn't identify. The fear explains the shot; it doesn't make the shooting justified. Juror 12, I hear you on the remote house, but a man alone can still look before he fires. That's where I still land.",
+   "cites": [
+    "E2",
+    "E3",
+    "E1",
+    "F4",
+    "F5"
+   ],
+   "leanings": [
+    -15,
+    15,
+    22,
+    30,
+    22,
+    20,
+    22,
+    20,
+    28,
+    25,
+    40,
+    8
+   ],
+   "shifts": [
+    {
+     "seat": 5,
+     "delta": 7
+    },
+    {
+     "seat": 6,
+     "delta": 20
+    },
+    {
+     "seat": 9,
+     "delta": 6
+    },
+    {
+     "seat": 10,
+     "delta": 3
+    },
+    {
+     "seat": 11,
+     "delta": 5
+    }
+   ]
+  },
+  {
+   "i": 26,
+   "kind": "turn",
+   "round": 2,
+   "turn_id": "t-09",
+   "seat": 1,
+   "speaker": "Deb Nelson",
+   "text": "Juror 3 and Juror 4, you both keep returning to the same point, that Dale never looked, and I have to admit it weighs on me more each time. I'm a nurse, and I'm used to people making split-second calls, but a man who could have called, shouted, and waited by his lit kitchen window still chose to fire through solid wood at chest height. Juror 11 and Juror 6, I still picture that knob rattling in the blizzard, and his fear is real. But the deadbolt held and nobody forced that door. I'm not ready to say murder, but I can't say the State hasn't shown he wasn't justified.",
+   "cites": [
+    "F1",
+    "F4",
+    "F5",
+    "E2",
+    "E3",
+    "E1"
+   ],
+   "leanings": [
+    25,
+    15,
+    22,
+    30,
+    22,
+    20,
+    22,
+    20,
+    28,
+    25,
+    40,
+    8
+   ],
+   "shifts": [
+    {
+     "seat": 1,
+     "delta": 40
+    }
+   ]
+  },
+  {
+   "i": 27,
+   "kind": "turn",
+   "round": 2,
+   "turn_id": "t-10",
+   "seat": 12,
+   "speaker": "Tyler Larsen",
+   "text": "Juror 3, Juror 4, I hear you on Dale never looking, and that's the part I keep stuck on too. But I'm a guy who lives alone out past the edge of things, and the knob rattling hard in a blizzard, twenty minutes from help, is not something I can wave away. Juror 1, you said the deadbolt held, and it did, but Dale didn't know that when he was standing there alone. I still think the State has a case that he shouldn't have fired blind. I'm just less sure than the rest of you that it's a clean enough case to call it recklessness.",
+   "cites": [
+    "F1",
+    "F4",
+    "F5",
+    "E1",
+    "E2",
+    "E10",
+    "E11"
+   ],
+   "leanings": [
+    25,
+    18,
+    22,
+    30,
+    22,
+    20,
+    22,
+    20,
+    28,
+    25,
+    40,
+    10
+   ],
+   "shifts": [
+    {
+     "seat": 2,
+     "delta": 3
+    },
+    {
+     "seat": 12,
+     "delta": 2
+    }
+   ]
+  },
+  {
+   "i": 28,
+   "kind": "turn",
+   "round": 3,
+   "turn_id": "t-11",
+   "seat": 3,
+   "speaker": "Gary Doyle",
+   "text": "Juror 11, Juror 6, I hear the fear, and I've lived out past town myself, so I won't wave it off. But Juror 12, Juror 8, nothing new has come up since we last talked. The deadbolt held, nobody pried that door, and Dale never looked before he fired through solid wood at chest height. Juror 1 and Juror 4 keep returning to that point, and so do I. Fear explains why he shot. It doesn't show he had to. I'm still where I was, though I see why others are less sure about recklessness versus murder.",
+   "cites": [
+    "E2",
+    "E3",
+    "E11",
+    "F4"
+   ],
+   "leanings": [
+    25,
+    18,
+    20,
+    30,
+    22,
+    22,
+    22,
+    20,
+    28,
+    25,
+    40,
+    10
+   ],
+   "shifts": [
+    {
+     "seat": 3,
+     "delta": -2
+    },
+    {
+     "seat": 6,
+     "delta": 2
+    }
+   ]
+  },
+  {
+   "i": 29,
+   "kind": "turn",
+   "round": 3,
+   "turn_id": "t-12",
+   "seat": 10,
+   "speaker": "Amina Abdi",
+   "text": "Juror 3, Juror 4, I still hear you that Dale never looked, and that point hasn't gone away for me. Juror 11, Juror 6, the rattling knob and being alone out there are real, and I can picture that fear as a woman who gets nervous walking near home at night. But nothing new came up this round that changes my view. Juror 12, I hear the remote-house argument, yet Dale still chose to fire through solid wood at chest height. I'm sticking with B, though I'm still not fully sure about recklessness versus something worse.",
+   "cites": [
+    "E2",
+    "E3",
+    "F4",
+    "W7"
+   ],
+   "leanings": [
+    25,
+    18,
+    20,
+    30,
+    22,
+    22,
+    22,
+    20,
+    28,
+    25,
+    40,
+    10
+   ],
+   "shifts": []
+  },
+  {
+   "i": 30,
+   "kind": "turn",
+   "round": 3,
+   "turn_id": "t-13",
+   "seat": 7,
+   "speaker": "Kayla Kruse",
+   "text": "Juror 3 and Juror 10, I hear you that Dale never looked, and that still bothers me. I've been on the edge of town at night and I know that quiet fear. But Juror 11 and Juror 12 keep bringing up the rattling knob, and nothing new came up this round to move me. The deadbolt held, nobody pried the door, and he fired through solid wood at chest height without knowing what was out there. Fear explains the shot, but I'm still not sure it makes it justified. I'm staying where I was, though I'm not fully sure about recklessness versus something worse.",
+   "cites": [
+    "F1",
+    "F4",
+    "E2",
+    "E11"
+   ],
+   "leanings": [
+    25,
+    18,
+    20,
+    30,
+    22,
+    22,
+    22,
+    20,
+    28,
+    25,
+    40,
+    10
+   ],
+   "shifts": []
+  },
+  {
+   "i": 31,
+   "kind": "turn",
+   "round": 3,
+   "turn_id": "t-14",
+   "seat": 9,
+   "speaker": "Morgan Brandt",
+   "text": "Juror 3, Juror 4, I keep hearing the same point and I still find it hard to get past. Dale never looked before he fired through solid wood at chest height. But Juror 11 and Juror 12, I can picture that knob rattling in a blizzard, twenty minutes from help, and I've felt that kind of nervous quiet walking near home at night. I don't think Dale was a murderer. Still, I'm not sure the State has shown he wasn't justified, because the fear is real and he had no way to see who was there. I'm less sure than I was, but I'm still leaning toward recklessness.",
+   "cites": [
+    "E1",
+    "E2",
+    "E3",
+    "F4",
+    "F5"
+   ],
+   "leanings": [
+    25,
+    18,
+    20,
+    30,
+    22,
+    22,
+    22,
+    18,
+    18,
+    25,
+    40,
+    12
+   ],
+   "shifts": [
+    {
+     "seat": 8,
+     "delta": -2
+    },
+    {
+     "seat": 9,
+     "delta": -10
+    },
+    {
+     "seat": 12,
+     "delta": 2
+    }
+   ]
+  },
+  {
+   "i": 32,
+   "kind": "turn",
+   "round": 3,
+   "turn_id": "t-15",
+   "seat": 5,
+   "speaker": "Ramón Vargas",
+   "text": "Juror 3, Juror 4, I still hear you that Dale never looked, and I won't pretend that doesn't stick with me. Juror 11, Juror 12, I hear the rattling knob and being twenty minutes from help. As a mechanic I know how a storm changes everything, and I understand that fear. But the deadbolt held, nobody pried that door, and he fired through solid wood at chest height at a shape he couldn't see. I'm still leaning toward B, though I'm less sure than I was about recklessness versus murder.",
+   "cites": [
+    "E2",
+    "E3",
+    "E11",
+    "F4",
+    "F5"
+   ],
+   "leanings": [
+    28,
+    18,
+    20,
+    30,
+    20,
+    22,
+    22,
+    18,
+    18,
+    25,
+    40,
+    12
+   ],
+   "shifts": [
+    {
+     "seat": 1,
+     "delta": 3
+    },
+    {
+     "seat": 5,
+     "delta": -2
+    }
+   ]
+  },
+  {
+   "i": 33,
+   "kind": "turn",
+   "round": 4,
+   "turn_id": "t-16",
+   "seat": 2,
+   "speaker": "Wayne Hansen",
+   "text": "Juror 4, Juror 3, I hear you that Dale never looked, and that point still bothers me. I'm 71, I live alone out past town, and I wouldn't want to walk near my own place at night. The knob rattling hard in a blizzard, twenty minutes from help, is real. But the deadbolt held and nobody pried that door, and he fired through solid wood at chest height at a shape he couldn't see. I'm not ready to call it murder, since I don't see malice clearly proven. Juror 9, your doubt about whether the State proved non-justification is fair, but I think recklessness fits what happened better. I'm holding at B.",
+   "cites": [
+    "E2",
+    "E3",
+    "F4",
+    "F5",
+    "E11"
+   ],
+   "leanings": [
+    28,
+    20,
+    20,
+    30,
+    20,
+    22,
+    22,
+    18,
+    18,
+    25,
+    40,
+    12
+   ],
+   "shifts": [
+    {
+     "seat": 2,
+     "delta": 2
+    }
+   ]
+  },
+  {
+   "i": 34,
+   "kind": "turn",
+   "round": 4,
+   "turn_id": "t-17",
+   "seat": 3,
+   "speaker": "Gary Doyle",
+   "text": "Juror 2, I hear you, and I've lived out past town too, so I won't dismiss the fear. Juror 4, Juror 9, you keep saying recklessness, but I'm still stuck on one thing: Dale never looked. He had time to turn on a light or check the window before firing through solid wood at chest height. Fear explains why he shot, but it doesn't show he had to, and a deadbolt holding doesn't change what he did at the moment he pulled the trigger. Nothing new was offered this round that I hadn't already weighed, so I'm staying where I was.",
+   "cites": [
+    "E1",
+    "E2",
+    "E3",
+    "F4",
+    "E11"
+   ],
+   "leanings": [
+    28,
+    20,
+    20,
+    30,
+    20,
+    22,
+    22,
+    18,
+    18,
+    25,
+    40,
+    12
+   ],
+   "shifts": []
+  },
+  {
+   "i": 35,
+   "kind": "turn",
+   "round": 4,
+   "turn_id": "t-18",
+   "seat": 11,
+   "speaker": "Brenda Jensen",
+   "text": "Juror 2, I respect that you've lived out past town too, and I know that quiet fear. Juror 3, you're right that Dale never looked. He had time to turn on a light or check the window, and a deadbolt holding doesn't change what he did when he pulled the trigger. Juror 9, I hear your doubt about whether the State proved non-justification, and I take it seriously. The rattling knob is real. But I keep coming back to firing blind through solid wood at chest height. That's reckless to me, and I don't see malice clearly proven. I'm holding at B.",
+   "cites": [
+    "E2",
+    "E3",
+    "F4",
+    "F5"
+   ],
+   "leanings": [
+    28,
+    20,
+    20,
+    30,
+    20,
+    22,
+    22,
+    18,
+    18,
+    25,
+    40,
+    12
+   ],
+   "shifts": []
+  },
+  {
+   "i": 36,
+   "kind": "turn",
+   "round": 4,
+   "turn_id": "t-19",
+   "seat": 4,
+   "speaker": "Sharon Vogel",
+   "text": "Juror 3, I hear you on Dale never looking, and I still weigh that heavily. Juror 2, I agree the fear is real. Living alone out past town, I know that quiet. But I keep coming back to the same thing: he fired blind through solid wood at chest height at a shape he never saw, with a deadbolt that held and no pry marks. That is reckless to me. Juror 9, I take your doubt about non-justification seriously. Still, I don't see a clear, fixed intent to kill, so murder doesn't fit for me. I'm holding at B.",
+   "cites": [
+    "E2",
+    "E3",
+    "F4",
+    "E1"
+   ],
+   "leanings": [
+    28,
+    20,
+    20,
+    30,
+    20,
+    22,
+    22,
+    18,
+    18,
+    25,
+    40,
+    12
+   ],
+   "shifts": []
+  },
+  {
+   "i": 37,
+   "kind": "turn",
+   "round": 4,
+   "turn_id": "t-20",
+   "seat": 12,
+   "speaker": "Tyler Larsen",
+   "text": "Juror 3 and Juror 4, the never-looked point still weighs on me, and Juror 2, your fear of living out past town is real. But I keep coming back to Juror 9's doubt. The State has to prove Dale wasn't justified beyond a reasonable doubt, and a rattling knob at night in a blizzard, twenty minutes from help, makes his fear hard to dismiss. Juror 11, I think recklessness is what fits best, but I'm less sure than I was that the State has closed the gap on justification. I'm leaning toward B still, just less firmly.",
+   "cites": [
+    "F1",
+    "F4",
+    "F5",
+    "E10",
+    "E11"
+   ],
+   "leanings": [
+    24,
+    20,
+    20,
+    30,
+    18,
+    22,
+    22,
+    16,
+    12,
+    25,
+    40,
+    8
+   ],
+   "shifts": [
+    {
+     "seat": 1,
+     "delta": -4
+    },
+    {
+     "seat": 5,
+     "delta": -2
+    },
+    {
+     "seat": 8,
+     "delta": -2
+    },
+    {
+     "seat": 9,
+     "delta": -6
+    },
+    {
+     "seat": 12,
+     "delta": -4
+    }
+   ]
+  },
+  {
+   "i": 38,
+   "kind": "turn",
+   "round": 5,
+   "turn_id": "t-21",
+   "seat": 3,
+   "speaker": "Gary Doyle",
+   "text": "Juror 4 and Juror 11, I hear the fear point, and Juror 2, living out past town I understand that quiet. But my problem hasn't moved. Dale had time to turn on a light or look through that side window, and instead he fired through solid wood at chest height at a shape he never saw. Juror 9 and Juror 12, the rattling knob matters, but it doesn't make the shot necessary for me. I still think the State has shown he wasn't justified, though I'm less certain than I was about malice versus recklessness.",
+   "cites": [
+    "F1",
+    "F4",
+    "E2",
+    "E11"
+   ],
+   "leanings": [
+    24,
+    20,
+    18,
+    30,
+    18,
+    22,
+    22,
+    18,
+    12,
+    25,
+    34,
+    6
+   ],
+   "shifts": [
+    {
+     "seat": 3,
+     "delta": -2
+    },
+    {
+     "seat": 8,
+     "delta": 2
+    },
+    {
+     "seat": 11,
+     "delta": -6
+    },
+    {
+     "seat": 12,
+     "delta": -2
+    }
+   ]
+  },
+  {
+   "i": 39,
+   "kind": "turn",
+   "round": 5,
+   "turn_id": "t-22",
+   "seat": 10,
+   "speaker": "Amina Abdi",
+   "text": "Juror 3, you keep coming back to the same thing, and I respect that. Dale never looked, and that stays with me. Juror 2 and Juror 5, I live in town and I know what a dark porch and a storm do to your nerves, so I take the fear seriously. But the deadbolt held, nobody pried the door, and he fired blind through solid wood at chest height. Juror 12, your point about the State's burden is fair. Still, I'm not persuaded the shot was necessary, and I don't see malice clearly proven, so I still see recklessness.",
+   "cites": [
+    "E2",
+    "F4",
+    "F1"
+   ],
+   "leanings": [
+    24,
+    20,
+    18,
+    30,
+    18,
+    22,
+    22,
+    18,
+    12,
+    25,
+    34,
+    6
+   ],
+   "shifts": []
+  },
+  {
+   "i": 40,
+   "kind": "turn",
+   "round": 5,
+   "turn_id": "t-23",
+   "seat": 1,
+   "speaker": "Deb Nelson",
+   "text": "Juror 3, Juror 10, I keep landing where you do. Dale never looked. The side window was right there, and the porch light was out, but nobody turned on a light or checked before firing. Juror 12, Juror 9, your point about the rattling knob and being twenty minutes from help is real, and as a nurse I've seen what fear does to people alone at night. But the deadbolt held, nobody pried that door, and the shot went through wood at chest height at a shape he never saw. I can accept he was frightened. I still can't accept that firing blind was necessary, so I'm holding at B.",
+   "cites": [
+    "F4",
+    "E2",
+    "E3",
+    "E11",
+    "F1"
+   ],
+   "leanings": [
+    22,
+    20,
+    18,
+    30,
+    18,
+    22,
+    22,
+    18,
+    12,
+    25,
+    34,
+    6
+   ],
+   "shifts": [
+    {
+     "seat": 1,
+     "delta": -2
+    }
+   ]
+  },
+  {
+   "i": 41,
+   "kind": "turn",
+   "round": 5,
+   "turn_id": "t-24",
+   "seat": 6,
+   "speaker": "Janet Lindquist",
+   "text": "Juror 3, Juror 10, Juror 1, I keep coming back to the same place. Dale never looked, and that matters to me. The side window was right there, the porch light was out, and he still fired through solid wood at chest height. Juror 12, Juror 9, I hear you on the rattling knob and being twenty minutes from help. I live alone in town and a dark porch in a storm would scare me too. But the deadbolt held and nobody pried that door. I still think recklessness fits better than murder, since I don't see a fixed intent to kill proven. I'm holding at B, a little less sure than before.",
+   "cites": [
+    "E2",
+    "E3",
+    "E11",
+    "F4",
+    "F5"
+   ],
+   "leanings": [
+    22,
+    20,
+    18,
+    30,
+    18,
+    20,
+    22,
+    18,
+    12,
+    25,
+    34,
+    6
+   ],
+   "shifts": [
+    {
+     "seat": 6,
+     "delta": -2
+    }
+   ]
+  },
+  {
+   "i": 42,
+   "kind": "turn",
+   "round": 5,
+   "turn_id": "t-25",
+   "seat": 9,
+   "speaker": "Morgan Brandt",
+   "text": "Juror 3, Juror 10, Juror 1, I keep hearing the same thing, that Dale never looked, and I can't wave that away. But Juror 12 is right that the State has to prove he wasn't justified beyond reasonable doubt. I'm a young woman who gets scared walking near home at night, so I understand a rattling knob and a dark porch. Still, firing blind through a door at chest height is reckless to me, and I don't see a clear fixed intent to kill. I'm holding at B, a bit less sure than before.",
+   "cites": [
+    "F1",
+    "F4",
+    "F5",
+    "E2",
+    "E4"
+   ],
+   "leanings": [
+    22,
+    20,
+    18,
+    26,
+    18,
+    20,
+    22,
+    18,
+    10,
+    25,
+    34,
+    6
+   ],
+   "shifts": [
+    {
+     "seat": 4,
+     "delta": -4
+    },
+    {
+     "seat": 9,
+     "delta": -2
+    }
+   ]
+  },
+  {
+   "i": 43,
+   "kind": "turn",
+   "round": 6,
+   "turn_id": "t-26",
+   "seat": 2,
+   "speaker": "Wayne Hansen",
+   "text": "Juror 3, Juror 10, I hear you, and Juror 12, your point about the knob is real. Living out past town, I know that dark and that quiet, and I don't wave away his fear. But the deadbolt held, nobody pried that door, and he fired blind through solid wood at chest height without ever turning on a light or looking out that side window. Juror 9, you're right the State carries the burden, and I've weighed that. I still see recklessness, not a fixed intent to kill. Nothing new has moved me, so I'm holding at B.",
+   "cites": [
+    "E2",
+    "E3",
+    "E11",
+    "F4"
+   ],
+   "leanings": [
+    22,
+    20,
+    18,
+    26,
+    18,
+    20,
+    22,
+    18,
+    10,
+    25,
+    34,
+    6
+   ],
+   "shifts": []
+  },
+  {
+   "i": 44,
+   "kind": "turn",
+   "round": 6,
+   "turn_id": "t-27",
+   "seat": 3,
+   "speaker": "Gary Doyle",
+   "text": "Juror 4, Juror 2, I hear you, and I respect how carefully you've weighed this. Juror 12, your point about the rattling knob is real. But for me the problem is still that Dale never looked. The side window was right there, the porch light was out, and he chose to fire through solid wood at chest height. I've lived out on a farm for decades and I know how dark and lonely a winter night can be. Fear explains the shot, but it doesn't make the shot necessary. I'm still troubled by how little he did to find out who was there before firing, and I'm not ready to call that recklessness alone.",
+   "cites": [
+    "F1",
+    "F4",
+    "E2",
+    "E11"
+   ],
+   "leanings": [
+    22,
+    20,
+    16,
+    26,
+    18,
+    20,
+    22,
+    18,
+    10,
+    28,
+    30,
+    6
+   ],
+   "shifts": [
+    {
+     "seat": 3,
+     "delta": -2
+    },
+    {
+     "seat": 10,
+     "delta": 3
+    },
+    {
+     "seat": 11,
+     "delta": -4
+    }
+   ]
+  },
+  {
+   "i": 45,
+   "kind": "turn",
+   "round": 6,
+   "turn_id": "t-28",
+   "seat": 7,
+   "speaker": "Kayla Kruse",
+   "text": "Juror 3, Juror 2, I hear you both, and Juror 3, I respect how carefully you've weighed this. Living on a farm out past town, I know how dark and lonely a winter night can get, so I don't dismiss Dale's fear. Juror 12, the rattling knob matters to me too. But for me the core problem hasn't moved: he never turned on a light or looked out that side window, the porch light was out, and he fired through solid wood at chest height. Juror 9, I've taken the State's burden seriously. Nothing new has convinced me he meant to kill, so I'm holding at B.",
+   "cites": [
+    "F4",
+    "E2",
+    "E1",
+    "E11"
+   ],
+   "leanings": [
+    22,
+    20,
+    16,
+    26,
+    18,
+    20,
+    22,
+    18,
+    10,
+    28,
+    30,
+    6
+   ],
+   "shifts": []
+  },
+  {
+   "i": 46,
+   "kind": "turn",
+   "round": 6,
+   "turn_id": "t-29",
+   "seat": 12,
+   "speaker": "Tyler Larsen",
+   "text": "Juror 3, Juror 1, I hear you both, and the fact that Dale never looked does count against him. I've been stuck on that too. But I keep coming back to the knob rattling hard and nobody having any reason to be out there at two in the morning in that storm. Juror 9, you're right the State carries the burden. For me, that means I have to ask whether they've shown beyond reasonable doubt that his fear wasn't reasonable. Juror 3, you've made me less certain, and I'm not going to pretend I'm not moving a little toward recklessness.",
+   "cites": [
+    "F1",
+    "F4",
+    "E2",
+    "E3"
+   ],
+   "leanings": [
+    20,
+    20,
+    16,
+    24,
+    18,
+    20,
+    22,
+    18,
+    12,
+    28,
+    30,
+    14
+   ],
+   "shifts": [
+    {
+     "seat": 1,
+     "delta": -2
+    },
+    {
+     "seat": 4,
+     "delta": -2
+    },
+    {
+     "seat": 9,
+     "delta": 2
+    },
+    {
+     "seat": 12,
+     "delta": 8
+    }
+   ]
+  },
+  {
+   "i": 47,
+   "kind": "turn",
+   "round": 6,
+   "turn_id": "t-30",
+   "seat": 5,
+   "speaker": "Ramón Vargas",
+   "text": "Juror 3, Juror 7, I hear you, and I've been stuck on the same thing: Dale never looked. The side window was right there and the porch light was out, yet he fired through solid wood at chest height. Juror 12, the rattling knob matters, and I live alone in town, so I know how a dark porch in a storm feels. But I still can't see that shot as necessary. Juror 9, I agree the State has to carry the burden, and I haven't heard anything that shows a fixed intent to kill. I'm holding at B.",
+   "cites": [
+    "F1",
+    "F4",
+    "E2",
+    "E3",
+    "E11"
+   ],
+   "leanings": [
+    20,
+    20,
+    16,
+    24,
+    18,
+    22,
+    22,
+    18,
+    12,
+    28,
+    30,
+    14
+   ],
+   "shifts": [
+    {
+     "seat": 6,
+     "delta": 2
+    }
+   ]
+  },
+  {
+   "i": 48,
+   "kind": "turn",
+   "round": 7,
+   "turn_id": "t-31",
+   "seat": 8,
+   "speaker": "Nate Huebner",
+   "text": "Juror 3, Juror 7, I keep hearing that Dale never looked, and that's the part that bothers me most too. Juror 12, the rattling knob and the isolation are real, and I can picture how frightening that porch was. But I'm a farmer, and out here you'd at least crack the curtain or flip a light before you fire through a door. Juror 9, you're right the State carries the burden, and I think it's met it on recklessness. I'm not convinced he set out to kill anyone, so I'm still at B, maybe a bit less sure about malice than before.",
+   "cites": [
+    "F4",
+    "E2",
+    "E3",
+    "E1"
+   ],
+   "leanings": [
+    20,
+    20,
+    16,
+    24,
+    18,
+    22,
+    22,
+    18,
+    12,
+    28,
+    30,
+    14
+   ],
+   "shifts": []
+  },
+  {
+   "i": 49,
+   "kind": "turn",
+   "round": 7,
+   "turn_id": "t-32",
+   "seat": 3,
+   "speaker": "Gary Doyle",
+   "text": "Juror 4, Juror 2, I hear you, and Juror 12, the knob rattling does matter to me. But I keep returning to the same thing: Dale never looked. The side window was right there, the porch light was out, and he fired through solid wood at chest height without ever turning on a light. I've lived out on a farm for decades, and fear explains that shot, but it doesn't make it necessary. Juror 9, I've weighed the State's burden. I still think they've shown the shot wasn't justified, but malice is the harder piece for me. I'm moving a little toward recklessness, though I'm not fully there yet.",
+   "cites": [
+    "F1",
+    "F4",
+    "E2",
+    "E11",
+    "W7"
+   ],
+   "leanings": [
+    20,
+    20,
+    12,
+    24,
+    18,
+    22,
+    22,
+    18,
+    12,
+    24,
+    30,
+    14
+   ],
+   "shifts": [
+    {
+     "seat": 3,
+     "delta": -4
+    },
+    {
+     "seat": 10,
+     "delta": -4
+    }
+   ]
+  },
+  {
+   "i": 50,
+   "kind": "turn",
+   "round": 7,
+   "turn_id": "t-33",
+   "seat": 11,
+   "speaker": "Brenda Jensen",
+   "text": "Juror 3, Juror 7, I keep coming back to the same thing you do: Dale never looked. That bothers me too. But I've been around enough late-night fear, and a rattling knob in a storm, with nobody who should be out there at two in the morning, is not nothing. Juror 9, I agree the State has to prove it beyond reasonable doubt. I still don't see a fixed intent to kill, and I'm not convinced his fear was unreasonable. I'm holding at B, a little less sure than before.",
+   "cites": [
+    "F1",
+    "F4",
+    "E2",
+    "E10"
+   ],
+   "leanings": [
+    20,
+    20,
+    12,
+    24,
+    18,
+    22,
+    22,
+    18,
+    12,
+    24,
+    26,
+    14
+   ],
+   "shifts": [
+    {
+     "seat": 11,
+     "delta": -4
+    }
+   ]
+  },
+  {
+   "i": 51,
+   "kind": "turn",
+   "round": 7,
+   "turn_id": "t-34",
+   "seat": 4,
+   "speaker": "Sharon Vogel",
+   "text": "Juror 3, Juror 7, I hear you on Dale never looking, and I agree it's the hardest part for me. Juror 12, the rattling knob moved me too. But I keep coming back to this: he fired blind through solid wood at chest height, and nobody has shown me a fixed intent to kill. Juror 9, I'm holding the State to its burden on malice, and I don't think it's met. Reckless, yes. Murder, I'm not there. Juror 2, I respect your view, but I'm still at B.",
+   "cites": [
+    "F1",
+    "F2",
+    "F4",
+    "E2",
+    "E3"
+   ],
+   "leanings": [
+    20,
+    20,
+    12,
+    22,
+    18,
+    22,
+    22,
+    18,
+    12,
+    24,
+    26,
+    18
+   ],
+   "shifts": [
+    {
+     "seat": 4,
+     "delta": -2
+    },
+    {
+     "seat": 12,
+     "delta": 4
+    }
+   ]
+  },
+  {
+   "i": 52,
+   "kind": "turn",
+   "round": 7,
+   "turn_id": "t-35",
+   "seat": 9,
+   "speaker": "Morgan Brandt",
+   "text": "Juror 3, Juror 4, I hear you both. The part about Dale never looking really bothers me too. I'm a young woman who would be scared walking near home at night, so I get the fear. But he fired through a solid door without even turning on a light, and I'm not convinced that was necessary. Juror 4, I agree malice is the hard piece. I'm still seeing recklessness more than a fixed intent to kill. The State has to prove the shot wasn't justified, and I don't think they've fully done that.",
+   "cites": [
+    "E2",
+    "E3",
+    "F4",
+    "F5"
+   ],
+   "leanings": [
+    18,
+    22,
+    12,
+    22,
+    20,
+    22,
+    22,
+    18,
+    15,
+    24,
+    26,
+    18
+   ],
+   "shifts": [
+    {
+     "seat": 1,
+     "delta": -2
+    },
+    {
+     "seat": 2,
+     "delta": 2
+    },
+    {
+     "seat": 5,
+     "delta": 2
+    },
+    {
+     "seat": 9,
+     "delta": 3
+    }
+   ]
+  },
+  {
+   "i": 53,
+   "kind": "phase",
+   "label": "The vote",
+   "votes": {
+    "1": "B",
+    "2": "B",
+    "3": "B",
+    "4": "B",
+    "5": "B",
+    "6": "B",
+    "7": "B",
+    "8": "B",
+    "9": "B",
+    "10": "B",
+    "11": "B",
+    "12": "B"
+   },
+   "leanings": [
+    18,
+    22,
+    12,
+    22,
+    20,
+    22,
+    22,
+    18,
+    15,
+    24,
+    26,
+    18
+   ]
+  }
+ ]
+}

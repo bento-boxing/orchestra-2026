@@ -5,6 +5,7 @@ import { Town } from "./Town";
 import { CaseChapter } from "./CaseChapter";
 import { Jury } from "./Jury";
 import { Results } from "./Results";
+import { Playbook } from "./Playbook";
 import { Tech } from "./Tech";
 
 const CHAPTERS = [
@@ -13,6 +14,7 @@ const CHAPTERS = [
   { id: "case", label: "The case", tone: "night" },
   { id: "jury", label: "The jury", tone: "snow" },
   { id: "results", label: "Results", tone: "night" },
+  { id: "playbook", label: "Playbook", tone: "night" },
   { id: "tech", label: "How it's built", tone: "night" },
 ] as const;
 
@@ -70,6 +72,7 @@ export function Story({ data }: { data: AppData }) {
         <CaseChapter />
         <Jury data={data} />
         <Results data={data} />
+        <Playbook />
         <Tech data={data} />
       </main>
     </>
