@@ -183,11 +183,10 @@ button { font: inherit; color: inherit; }
 .jury-stats div b { display: block; font-size: var(--t-xl); font-weight: 600; line-height: 1; }
 .jury-stats div span { font-size: var(--t-s); color: var(--slate); }
 .jurybox { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0; margin-top: 2rem; border-top: 2px solid var(--night); }
-.jurybox .row-label { grid-column: 1 / -1; font-size: var(--t-s); font-weight: 600; color: var(--slate); padding: 0.6rem 0 0.2rem; }
 @media (max-width: 1000px) { .jurybox { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .jurybox { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.seat { padding: 0.9rem 1rem 1.1rem 0; border-bottom: 1px solid var(--rule); display: flex; flex-direction: column; }
-.seat .lean { margin-top: auto; padding-top: 0.75rem; }
+.seat { padding: 0.9rem 1rem 1.1rem 0; border-bottom: 1px solid var(--rule); display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: 0; align-content: start; }
+.seat .lean { align-self: end; padding-top: 0.75rem; }
 .seat h3 { font-size: var(--t-m); font-weight: 600; line-height: 1.2; }
 .seat .who { font-size: var(--t-s); color: var(--slate); margin-top: 0.15rem; }
 .traits { list-style: none; margin: 0.6rem 0 0; padding: 0.6rem 0 0; border-top: 1px solid var(--rule); font-size: var(--t-s); line-height: 1.35; color: var(--night); }
