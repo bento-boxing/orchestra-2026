@@ -44,7 +44,7 @@ export function Hero({ data }: { data: AppData }) {
             <p>
               <b>1–3 juries</b>
               <span>Weeks to recruit and run</span>
-              <span>$5k–$300k per study</span>
+              <span>$150k–$300k per study</span>
             </p>
           </div>
           <div className="scale-row ours">
