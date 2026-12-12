@@ -88,9 +88,13 @@ def pieces(im: Image.Image) -> list[Image.Image]:
 
 
 def on_page(im: Image.Image) -> Image.Image:
+    # The chapter's own background: the commonest colour down its left edge, read before resizing
+    # (resampling shifts edge pixels, which showed up as a darker border).
+    edge = [im.getpixel((4, y)) for y in range(0, im.height, 7)]
+    bg = max(set(edge), key=edge.count)
     s = min(PAGE_W / im.width, PAGE_H / im.height)
     im = im.resize((round(im.width * s), round(im.height * s)), Image.LANCZOS)
-    page = Image.new("RGB", (PAGE_W, PAGE_H), im.getpixel((2, 2)))  # the chapter's own background
+    page = Image.new("RGB", (PAGE_W, PAGE_H), bg)
     page.paste(im, ((PAGE_W - im.width) // 2, (PAGE_H - im.height) // 2))
     return page
 
