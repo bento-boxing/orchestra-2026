@@ -14,7 +14,7 @@ Hackathon project: simulate mock juries from AI personas built on the real makeu
 
 ## Data (already built, in `data/storm_lake/`)
 
-- `processed/residents.csv`: 12,514 synthetic jury-eligible residents of Buena Vista County, with demographics + 13 attitudes
+- `processed/residents.csv`: 12,514 synthetic jury-eligible residents of Buena Vista County, with demographics + 13 attitudes (+ Big Five personality if you add the ANES files, see below)
 - `processed/validation.md`: checks against Census totals and the 2024 vote
 - `processed/snapshot.md`: town vs. county vs. state headline numbers
 - `raw/`: source downloads + `manifest.json` (URLs, timestamps, sha256)
@@ -30,6 +30,30 @@ uv run python -m pipeline.validate   config/storm_lake.toml
 ```
 
 No API keys needed. Seeded, so the same output every time.
+
+### Optional: Big Five personality from ANES
+
+Jurors get Big Five (OCEAN) personality scores fitted on the American National Election
+Studies, if you have the ANES files. ANES needs a free account and its terms forbid
+sharing the data, so the files are **not in git** (`data/anes/raw/` is git-ignored).
+Without them everything runs as before (rule-based `persuadability` / `assertiveness`).
+
+1. Register (free) at <https://electionstudies.org/data-center/> and accept the terms.
+2. Download the **2016 Time Series** (and, for more respondents, the **2012 Time Series**)
+   in Stata `.dta` format (CSV or the pipe-delimited ASCII file also work).
+3. Unzip into `data/anes/raw/`, any sub-folders, e.g.
+   `data/anes/raw/anes_timeseries_2016/anes_timeseries_2016.dta`. Duplicate
+   `_Stata12` / `_Stata13` copies and the codebook PDFs are ignored. To keep the files
+   elsewhere, set `ANES_RAW_DIR` (see `.env.example`).
+4. Record the files and rebuild the pool:
+
+```bash
+uv run python -m pipeline.fetch      config/storm_lake.toml --only anes   # hashes into manifest.json
+uv run python -m pipeline.population config/storm_lake.toml               # adds big5_* columns
+```
+
+How it works: [DATA_SOURCES.md](DATA_SOURCES.md) (ANES row and step 7); columns:
+[DATA_DICTIONARY.md](DATA_DICTIONARY.md#big-five-personality-optional-source-anes-2012--2016-tipi-modelled).
 
 ## Run it for another county
 

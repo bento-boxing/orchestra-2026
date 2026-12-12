@@ -4,7 +4,9 @@ Each resident gets:
 - `excluded_reason`: "limited_english" if they speak English "Not well" or "Not at all".
   They stay in the pool data but are skipped at the jury draw.
 - two 0-100 personality scores, `persuadability` and `assertiveness`, deterministic per
-  resident (same resident, same values, every run);
+  resident (same resident, same values, every run). If residents.csv has the optional
+  Big Five columns (pipeline/anes.py, fitted on ANES), both are derived from them and the
+  persona text describes the five traits; otherwise they come from the rules below;
 - `persona_text`: a second-person, plain-facts description used as the juror's system
   prompt. It describes the person only, never the case (see CASE_FILE.md §11).
 
@@ -17,10 +19,12 @@ key-industry workplace come from the same venue config.
 from __future__ import annotations
 
 import hashlib
+import math
 import os
 import re
 from dataclasses import dataclass, fields
 from pathlib import Path
+from statistics import NormalDist
 
 import pandas as pd
 
@@ -76,6 +80,25 @@ DEGREE_EDUC = frozenset({"bachelor", "graduate"})
 # Personality bands used in the persona text: low < BAND_LOW_MAX < mid <= BAND_MID_MAX < high
 BAND_LOW_MAX = 40
 BAND_MID_MAX = 59
+
+# ---------------------------------------------------------------------------
+# Big Five (OCEAN), used instead of the rules above when residents.csv has the
+# big5_*_pct columns (0-100 percentile among US adults; see pipeline/anes.py).
+#
+# - assertiveness = the Extraversion percentile (assertiveness is a facet of Extraversion).
+# - persuadability: the TIPI has no such scale. ASSUMPTION (simple, not a validated
+#   measure): agreeable people go along with others more, and low-Openness people defer
+#   more to social pressure, so persuadability = 100 * Phi((zA - zO) / sqrt(2)), where
+#   zA, zO are the normal scores of the Agreeableness and Openness percentiles. With
+#   independent traits this is again a 0-100 percentile, equal weight on both.
+# The hard rule above still holds: the ANES model gives race/ethnicity and sex no
+# influence on a resident's scores (they are fitted as controls, then neutralised).
+# ---------------------------------------------------------------------------
+
+BIG_FIVE_TRAITS = ("openness", "conscientiousness", "extraversion", "agreeableness", "neuroticism")
+# Trait bands in the persona text, on the percentile: low <= 30 < mid < 70 <= high
+TRAIT_BAND_LOW_MAX = 30
+TRAIT_BAND_HIGH_MIN = 70
 
 LIMITED_ENGLISH = frozenset({"Not well", "Not at all"})
 EXCLUDED_LIMITED_ENGLISH = "limited_english"
@@ -140,6 +163,12 @@ class Resident:
     confidence_supreme_court: str
     religious_attendance: str
     religion: str
+    # Optional Big Five percentiles (0-100); None when residents.csv has no Big Five columns.
+    big5_openness_pct: int | None = None
+    big5_conscientiousness_pct: int | None = None
+    big5_extraversion_pct: int | None = None
+    big5_agreeableness_pct: int | None = None
+    big5_neuroticism_pct: int | None = None
 
 
 @dataclass(frozen=True)
@@ -183,11 +212,14 @@ def _parse_int(value: str) -> int | None:
 
 
 _FIELD_TYPES = {f.name: f.type for f in fields(Resident)}
+_OPTIONAL_FIELDS = frozenset(f"big5_{t}_pct" for t in BIG_FIVE_TRAITS)
 
 
 def _resident_from_row(row: dict[str, str]) -> Resident:
     values: dict[str, object] = {}
     for name, type_ in _FIELD_TYPES.items():
+        if name in _OPTIONAL_FIELDS and name not in row:
+            continue  # older residents.csv without Big Five: keep the default (None)
         raw = row[name]
         if type_ == "bool":
             values[name] = _parse_bool(raw, name)
@@ -264,13 +296,37 @@ def assertiveness_adjustment(resident: Resident) -> int:
     return total
 
 
+def big_five(resident: Resident) -> dict[str, int] | None:
+    """{trait: percentile 0-100} if the resident has all five Big Five scores, else None."""
+    values = {t: getattr(resident, f"big5_{t}_pct") for t in BIG_FIVE_TRAITS}
+    if any(v is None for v in values.values()):
+        return None
+    return values
+
+
+def _normal_score(percentile: int) -> float:
+    return NormalDist().inv_cdf(min(max(percentile, 1), 99) / 100)
+
+
+def persuadability_from_big_five(agreeableness_pct: int, openness_pct: int) -> int:
+    """ASSUMPTION (see top of module): high Agreeableness and low Openness -> persuadable."""
+    z = (_normal_score(agreeableness_pct) - _normal_score(openness_pct)) / math.sqrt(2)
+    return _clamp(round(100 * NormalDist().cdf(z)))
+
+
 def persuadability(resident: Resident) -> int:
     """0-100: how readily this juror changes their mind. Deterministic per resident."""
+    b5 = big_five(resident)
+    if b5 is not None:
+        return persuadability_from_big_five(b5["agreeableness"], b5["openness"])
     return _clamp(BASE_SCORE + persuadability_adjustment(resident) + _noise(resident.resident_id, "persuadability"))
 
 
 def assertiveness(resident: Resident) -> int:
     """0-100: how readily this juror speaks up and pushes a view. Deterministic per resident."""
+    b5 = big_five(resident)
+    if b5 is not None:
+        return _clamp(b5["extraversion"])  # assertiveness is a facet of Extraversion
     return _clamp(BASE_SCORE + assertiveness_adjustment(resident) + _noise(resident.resident_id, "assertiveness"))
 
 
@@ -649,7 +705,49 @@ def _beliefs(r: Resident) -> str:
     return " ".join(parts)
 
 
+# Big Five in plain words, by trait band (low / mid / high percentile).
+_BIG_FIVE_TEXT: dict[str, dict[str, str]] = {
+    "openness": {
+        "low": "You prefer the familiar and the practical to new ideas.",
+        "mid": "You are open to some new ideas but like what you know.",
+        "high": "You are curious and enjoy new ideas and ways of looking at things.",
+    },
+    "conscientiousness": {
+        "low": "You are easygoing about details and plans, and sometimes careless.",
+        "mid": "You are reasonably organized and reliable.",
+        "high": "You are careful, organized and dependable, and you like to get details right.",
+    },
+    "extraversion": {
+        "low": "You are quiet and reserved; in a group you listen more than you talk.",
+        "mid": "In a group you speak up when you have something to add.",
+        "high": "You are outgoing and talkative, and comfortable speaking up in a group.",
+    },
+    "agreeableness": {
+        "low": "You can be blunt and critical, and you don't mind disagreeing with people.",
+        "mid": "You are generally cooperative but will push back when you disagree.",
+        "high": "You are warm and sympathetic, and you try to get along with people.",
+    },
+    "neuroticism": {
+        "low": "You stay calm under pressure and rarely get upset.",
+        "mid": "You are usually calm, though stress can get to you.",
+        "high": "You worry easily and can get upset under pressure.",
+    },
+}
+
+
+def trait_band(percentile: int) -> str:
+    """"low", "mid" or "high" for a Big Five percentile."""
+    if percentile <= TRAIT_BAND_LOW_MAX:
+        return "low"
+    if percentile < TRAIT_BAND_HIGH_MIN:
+        return "mid"
+    return "high"
+
+
 def _personality(r: Resident) -> str:
+    b5 = big_five(r)
+    if b5 is not None:
+        return " ".join(_BIG_FIVE_TEXT[t][trait_band(b5[t])] for t in BIG_FIVE_TRAITS)
     return f"{_PERSUADABILITY_TEXT[band(persuadability(r))]} {_ASSERTIVENESS_TEXT[band(assertiveness(r))]}"
 
 

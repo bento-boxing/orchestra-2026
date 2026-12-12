@@ -6,7 +6,9 @@ Usage:
 Every downloaded file is recorded in data/<venue>/raw/manifest.json with its
 source URL, retrieval time, size and sha256, so a run can be audited and
 reproduced. Files already on disk are reused unless --refresh is passed.
-No API keys are needed.
+No API keys are needed. ANES (optional, Big Five personality) is the exception:
+it needs a free registration, so `anes` only records files you put in
+data/anes/raw/ yourself (see README.md).
 """
 
 from __future__ import annotations
@@ -105,6 +107,27 @@ class Manifest:
             "note": note,
         }
         self.save()
+
+    def record_local(self, key: str, file: Path, sha256: str, source: str, url: str,
+                     note: str = "", **extra) -> None:
+        """A file we may not download or redistribute (e.g. ANES): hash only."""
+        self.entries[key] = {
+            "source": source,
+            "url": url,
+            "retrieved_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+            "bytes": file.stat().st_size,
+            "sha256": sha256,
+            "note": note,
+            **extra,
+        }
+        self.save()
+
+    def drop(self, prefix: str) -> None:
+        stale = [k for k in self.entries if k.startswith(prefix)]
+        for k in stale:
+            del self.entries[k]
+        if stale:
+            self.save()
 
     def save(self) -> None:
         self.path.write_text(json.dumps(self.entries, indent=2, sort_keys=True))
@@ -286,7 +309,26 @@ def fetch_gss(v: Venue, out: Path, m: Manifest, refresh: bool) -> None:
         print(f"  gss     {y}: {len(df):,} respondents, {len(keep)} vars (missing {len(missing)})")
 
 
-SOURCES = ["geography", "acs", "pums", "elections", "qcew", "gss"]
+def fetch_anes(v: Venue, out: Path, m: Manifest, refresh: bool) -> None:
+    """ANES Time Series (Big Five / TIPI). Not downloaded: ANES needs a free registered
+    account and forbids redistribution. We find the user's local files, hash them into
+    the manifest, or print how to get them."""
+    from pipeline import anes
+
+    files = anes.find_files()
+    m.drop("anes/")  # re-list from what is on disk now
+    if not files:
+        print("  " + anes.missing_message())
+        return
+    for f in files:
+        m.record_local(
+            f"anes/{f.year}/{f.path.name}", f.path, f.sha256(), "anes_time_series", anes.ANES_URL,
+            "local file (registration required, not redistributed); TIPI Big Five", year=f.year,
+        )
+        print(f"  anes    {f.year}: {f.path.name}")
+
+
+SOURCES = ["geography", "acs", "pums", "elections", "qcew", "gss", "anes"]
 
 
 def main() -> None:
@@ -309,6 +351,7 @@ def main() -> None:
         "elections": lambda: fetch_elections(v, out, m, a.refresh),
         "qcew": lambda: fetch_qcew(v, out, m, a.refresh),
         "gss": lambda: fetch_gss(v, out, m, a.refresh),
+        "anes": lambda: fetch_anes(v, out, m, a.refresh),
     }
     for name, fn in steps.items():
         if name in only:

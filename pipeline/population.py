@@ -12,6 +12,8 @@ Steps (see DATA_SOURCES.md section 3):
      ("MRP-lite"), conditioned on party ID.
   5. Calibrate party ID so the population reproduces the county's 2024 vote.
   6. Sample every resident's party and attitudes (seeded).
+  7. Optional: Big Five personality fitted on ANES (pipeline/anes.py), only if the
+     registration-only ANES files are in data/anes/raw/.
 
 Writes CSVs to data/<venue>/processed/ (see DATA_DICTIONARY.md).
 """
@@ -409,6 +411,11 @@ def main() -> None:
                 seg_prob_rows.append((seg, name, c, round(float(row[c]), 4)))
     print(f"[6] sampled {len(ATTITUDES)} attitudes for every resident")
 
+    # 7. Big Five personality from ANES. Optional: skipped (outputs unchanged) without
+    #    the registration-only ANES files. Own RNG stream, so steps 1-6 are unaffected.
+    from pipeline import anes  # imported here: pipeline.anes imports this module
+    big5 = anes.add_big_five(res, seed=seed, prior_strength=k)
+
     # ---- write outputs ----
     segments = att_keys.assign(segment_id=res.segment_id.values).drop_duplicates("segment_id")
     segments = segments[["segment_id"] + seg_cols]
@@ -430,8 +437,10 @@ def main() -> None:
         "has_disability", "hearing_difficulty", "in_group_quarters", "household_size",
         "lives_alone", "children_in_household", "homeowner", "lot_10_acres_plus",
         "household_income", "relationship_to_householder",
-    ] + list(ATTITUDES)
+    ] + list(ATTITUDES) + (anes.BIG_FIVE_COLUMNS if big5 else [])
     res[resident_cols].to_csv(out / "residents.csv", index=False)
+    if big5:
+        big5[1].to_csv(out / "big_five_effects.csv", index=False)
 
     tcols = [c for c in templates.columns if c != "eth3"]
     templates[tcols].to_csv(out / "templates.csv", index=False)
@@ -493,6 +502,8 @@ def main() -> None:
                               "logit_offset": round(delta, 4)},
         "input_manifest": json.loads((v.raw_dir / "manifest.json").read_text()),
     }
+    if big5:
+        meta["big_five"] = big5[0]
     (out / "population_meta.json").write_text(json.dumps(meta, indent=2, default=str))
     print(f"Wrote {out}")
 
