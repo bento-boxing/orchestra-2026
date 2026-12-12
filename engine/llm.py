@@ -49,7 +49,7 @@ CACHE_WRITE_MULTIPLIER = 1.25
 
 DEFAULT_MODEL = "claude-haiku-5-5"
 DEFAULT_EFFORT = "low"
-DEFAULT_CONCURRENCY = 50
+DEFAULT_CONCURRENCY = 25
 # The SDK waits out 429/529/5xx answers itself (honouring retry-after) before we see an error;
 # generous retries mean hitting a rate limit slows a batch down instead of producing invalid data.
 SDK_MAX_RETRIES = 10
