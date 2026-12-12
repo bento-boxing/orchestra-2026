@@ -363,7 +363,7 @@ def main(argv: Sequence[str] | None = None) -> list[RunRecord]:
 
     from engine.case import load_case
     from engine.llm import make_backend
-    from engine.persona import load_residents
+    from engine.persona import RESIDENTS_ENV_VAR, load_residents
     from engine.settings import load_settings
 
     parser = build_parser()
@@ -432,6 +432,13 @@ def main(argv: Sequence[str] | None = None) -> list[RunRecord]:
     except ValueError as exc:
         parser.error(str(exc))
     residents = load_residents()
+    venue = current_venue()
+    stray = sorted({r.area_id for r in residents} - {venue.town_area_id, venue.rural_area_id})
+    if stray:  # e.g. RESIDENTS_CSV still points at another venue's pool
+        parser.error(
+            f"residents' area ids {stray} are not {venue.name}'s ({venue.town_area_id}, {venue.rural_area_id}); "
+            f"check {RESIDENTS_ENV_VAR} and JURY_CONFIG"
+        )
 
     last = args.seed + args.n - 1
     print(

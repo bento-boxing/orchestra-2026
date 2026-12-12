@@ -133,7 +133,7 @@ def main() -> None:
     }
     if len(meat) and meat.disclosure_code.iloc[0] != "N":  # "N" = suppressed by BLS
         qcew[f"{key}_jobs"] = int(meat.annual_avg_emplvl.iloc[0])
-        qcew["note"] = qcew["note"].split("; ", 1)[1].capitalize()
+        qcew["note"] = "Location quotient = how many times more concentrated than the US average (by establishments)."
 
     # PUMS: who works in the key industry, and are they jury-eligible?
     p = pd.read_csv(raw / f"pums_{v.pums_year}_5yr_p_puma.csv", dtype=str)

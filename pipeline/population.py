@@ -101,6 +101,13 @@ def code(series: pd.Series, width: int) -> pd.Series:
     return series.fillna("").astype(str).str.replace(r"\.0$", "", regex=True).str.zfill(width)
 
 
+def works_in_key_industry(indp: pd.Series, v) -> pd.Series:
+    """The `works_in_meatpacking` flag: PUMS INDP code is one of the venue's key-industry codes
+    (config [economy] key_industry_codes; Storm Lake: 1180, animal slaughtering and processing).
+    The column keeps its Storm Lake name for every venue so graph/ and web/ keep working."""
+    return indp.isin(v.key_industry.codes)
+
+
 def build_templates(v, dic) -> pd.DataFrame:
     raw = v.raw_dir
     p = pd.read_csv(raw / f"pums_{v.pums_year}_5yr_p_puma.csv", dtype=str)
@@ -158,8 +165,7 @@ def build_templates(v, dic) -> pd.DataFrame:
     occ = code(elig.OCCP, 4)
     t["occupation_code"] = np.where(elig.OCCP.notna(), occ, "")
     t["occupation"] = np.where(elig.OCCP.notna(), occ.map(dic["OCCP"]), "")
-    # The venue's key local industry (config [economy]); the column name is kept for every venue.
-    t["works_in_meatpacking"] = elig.INDP.isin(v.key_industry.codes)
+    t["works_in_meatpacking"] = works_in_key_industry(elig.INDP, v)
     t["works_in_agriculture"] = elig.INDP.fillna("").str.startswith(("01", "02")) | (
         t.industry.str.startswith("AGR"))
     t["personal_income"] = pd.to_numeric(elig.PINCP, errors="coerce").astype("Int64")
