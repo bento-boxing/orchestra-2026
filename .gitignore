@@ -67,3 +67,6 @@ data/storm_lake/results/mock/
 
 # --- Live jury feed for the Studio (scripts/live_jury.sh) ---
 web/public/live/
+
+# --- ANES microdata: registration-only, terms forbid redistribution (pipeline/anes.py) ---
+data/anes/raw/
