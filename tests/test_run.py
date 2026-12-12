@@ -333,3 +333,11 @@ def test_summary_call_line():
     s = summarize([], call_stats={"calls": 1234, "avg_s": 2.25, "p90_s": 4.0, "retried_responses": 3})
     assert ("calls:       1,234 API calls, 2.2s average, 4.0s p90; "
             "3 rate-limit/overload/server errors retried") in format_summary(s)
+
+
+def test_summary_call_line_by_status():
+    from engine.run import format_summary, summarize
+
+    s = summarize([], call_stats={"calls": 10, "avg_s": 2.0, "p90_s": 3.0, "retried_responses": 5,
+                                  "retried_by_status": {529: 2, 429: 3}})
+    assert "5 rate-limit/overload/server errors retried (429: 3, 529: 2)" in format_summary(s)
