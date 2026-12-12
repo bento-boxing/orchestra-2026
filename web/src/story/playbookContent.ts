@@ -40,7 +40,7 @@ export const PLAYBOOK: Playbook = {
         "Follow with “Alone in the dark” (8 in 10 jurors moved your way) and “He warned him” (7 in 10).",
         "Answer “Why didn't he look?”: 1,199 of 1,200 jurors asked whether Dale could see who it was.",
         "Cut “Coffee talk isn't intent” and fold “The break-ins were real” into “Alone in the dark”. They are your two weakest; the break-ins switched only 10 verdicts.",
-        "In jury selection, ask about views, not demographics: firing at a threat you can't see, and fear at night.",
+        "In jury selection, look for self-described conservatives. They ended at not guilty twice as often as moderates (27% vs 14%) and were most of the jurors who held out.",
       ],
     },
   ],
