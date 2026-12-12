@@ -53,6 +53,15 @@ SURNAMES = {
 
 OCCUPATION_PLAIN = {
     "MGR-Farmers, Ranchers, And Other Agricultural Managers": "Farmer",
+    "MED-Licensed Practical And Licensed Vocational Nurses": "Licensed practical nurse",
+    "CMM-Computer Occupations, All Other": "Computer specialist",
+    "CMM-Other Mathematical Science Occupations": "Mathematical scientist",
+    "FFF-First-Line Supervisors Of Farming, Fishing, And Forestry Workers": "Farm supervisor",
+    "CLN-First-Line Supervisors Of Housekeeping And Janitorial Workers": "Housekeeping supervisor",
+    "CLN-First-Line Supervisors Of Landscaping, Lawn Service, And Groundskeeping Workers": "Landscaping supervisor",
+    "PRD-Print Binding And Finishing Workers": "Print binder",
+    "CON-Rail-Track Laying And Maintenance Equipment Operators": "Rail track worker",
+    "SAL-Sales Representatives Of Services, Except Advertising, Insurance, Financial Services, And Travel": "Sales representative",
     "TRN-Driver/Sales Workers And Truck Drivers": "Truck driver",
     "TRN-Laborers And Freight, Stock, And Material Movers, Hand": "Warehouse worker",
     "PRD-Packaging And Filling Machine Operators And Tenders": "Packaging line operator",
