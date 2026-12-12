@@ -10,6 +10,7 @@ Hackathon project: simulate mock juries from AI personas built on the real makeu
 | [CASE_FILE.md](CASE_FILE.md) | Fictional case *State of Iowa v. Dale Hendricks* ("The Night Knock"), with argument IDs |
 | [DATA_SOURCES.md](DATA_SOURCES.md) | Public data sources, how they're stitched, headline numbers, caveats |
 | [DATA_DICTIONARY.md](DATA_DICTIONARY.md) | Output tables, columns, keys, suggested graph shape |
+| [graph/README.md](graph/README.md) | **Results**: the graphs, the knowledge graph behind them, and where every file is |
 
 ## Data (already built, in `data/storm_lake/`)
 
@@ -53,3 +54,13 @@ uv run python -m engine.run --n 20 --seed 1 --prefix x6 --wildcard X6   # admit 
 ```
 
 Each finished jury is appended as one line to `data/storm_lake/results/runs.jsonl` (`--out` to change). Run ids are `<prefix>-<seed>`; reusing one is refused. The same seed draws the same jury, so compare variants on the same seeds.
+
+## Results graph (`graph/`)
+
+Open `data/storm_lake/graph/viewer.html` in a browser to explore the results, as **one jury's story** or **the impact across all juries**. To rebuild it after new runs:
+
+```bash
+uv run python -m graph.run_all
+```
+
+See [graph/README.md](graph/README.md) for every graph and file, and [graph/TURINGDB.md](graph/TURINGDB.md) to load the graph into TuringDB (optional, not built yet).
