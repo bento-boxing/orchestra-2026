@@ -95,3 +95,20 @@ uv run python -m graph.run_all
 ```
 
 See [graph/README.md](graph/README.md) for every graph and file, and [graph/TURINGDB.md](graph/TURINGDB.md) to load the graph into TuringDB (optional, not built yet).
+
+## Trial playbook (`analysis/`)
+
+Turns the jury runs into evidence-backed advice for **both sides**: arguments to lead with, keep, rework or cut; gaps to close (what jurors still ask); evidence to emphasize; phrasing that moved simulated jurors; jury-selection topics (attitudes and life circumstances only, never race, ethnicity, origin, language, sex or religion); and what to expect from the other side.
+
+```bash
+uv run python -m analysis.playbook --dry-run     # facts only, free, no API call
+uv run python -m analysis.playbook               # facts + one Claude Opus 5.5 call
+uv run python -m analysis.playbook --compare data/storm_lake/results/noD2.jsonl --compare-label "Without D2"
+```
+
+1. **Facts (code):** `playbook_facts.json`: verdicts and hang rate (with where hung juries ended up), the judge's instruction (schema 1.3), the trial's effect, each argument's mean shift with a 95% interval that resamples whole juries ("clear" only if it excludes 0; "backfire" if it clearly helps the other side), argument × attitude-group contrasts (groups of 20+ jurors), jurors' open questions, evidence cited by jurors who moved, the most persuasive deliberation moments with the speaker's words, and the holdouts in hung juries. `--compare` adds the verdict difference for an experiment file (e.g. runs made with `--remove D2`).
+2. **Playbook (one API call):** Claude Opus 5.5 (`ANALYSIS_MODEL`), adaptive thinking, effort high, structured output, with a server-side fallback if the model declines. It writes `playbook.json`; `playbook.md` is rendered from it in code. Every claim must quote a number from the facts; numbers it can't find in the facts, unknown argument ids and quotes that don't match a persuasive moment are listed under "Automatic checks".
+
+Outputs go to `data/storm_lake/results/playbook/` (`--out-dir` to change; `--runs` defaults to `$RESULTS_JSONL`). Credentials as for the engine: `ant auth login`, or `ANTHROPIC_API_KEY` in `.env`. The prompt is about 28K tokens for 20 juries, so one playbook costs roughly $0.30–0.60 (Opus 5.5: $4/M input, $20/M output, thinking included); the script prints the actual tokens and cost.
+
+**Read it with care:** the jurors are simulated from synthetic residents, 20 juries give wide intervals, the case is fictional with simplified law, and segment contrasts are leads (many are tested, so some are chance). It is a preparation aid, not a prediction or legal advice.
