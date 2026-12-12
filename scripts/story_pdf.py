@@ -42,8 +42,54 @@ async def main():
         await pg.screenshot(path=str(f), full_page=True, animations="disabled")
         files.append(f)
         await b.close()
-    ims = [Image.open(f).convert("RGB") for f in files]
-    ims[0].save(OUT, save_all=True, append_images=ims[1:], resolution=150)
-    print("wrote", OUT, len(ims), "pages", [im.size for im in ims])
+    write_pdf(files)
 
-asyncio.run(main())
+
+PAGE_W, PAGE_H = 2400, 1500  # one page size for every page: 16:10 landscape (1600 x 1000 CSS px at 1.5x)
+MAX_SHRINK = 0.7             # a chapter up to ~1.4 pages tall is scaled to fit; taller ones are split
+
+
+def blank_row(im: Image.Image, target: int, span: int) -> int:
+    """Row nearest `target` where the image is one flat colour, so a split doesn't cut through content."""
+    g = im.convert("L")
+    w = g.width
+    for d in range(0, span):
+        for y in (target - d, target + d):
+            if 0 < y < g.height:
+                row = g.crop((w // 8, y, w * 7 // 8, y + 1)).getextrema()
+                if row[1] - row[0] <= 6:
+                    return y
+    return target
+
+
+def pieces(im: Image.Image) -> list[Image.Image]:
+    if im.height * (PAGE_W / im.width) <= PAGE_H / MAX_SHRINK:
+        return [im]
+    n = -(-im.height // PAGE_H)
+    out, top = [], 0
+    for k in range(1, n):
+        cut = blank_row(im, im.height * k // n, im.height // (3 * n))
+        out.append(im.crop((0, top, im.width, cut))); top = cut
+    out.append(im.crop((0, top, im.width, im.height)))
+    return out
+
+
+def on_page(im: Image.Image) -> Image.Image:
+    s = min(PAGE_W / im.width, PAGE_H / im.height)
+    im = im.resize((round(im.width * s), round(im.height * s)), Image.LANCZOS)
+    page = Image.new("RGB", (PAGE_W, PAGE_H), im.getpixel((im.width - 2, im.height - 2)))
+    page.paste(im, ((PAGE_W - im.width) // 2, (PAGE_H - im.height) // 2))
+    return page
+
+
+def write_pdf(files: list[Path]) -> None:
+    pages = [on_page(p) for f in files for p in pieces(Image.open(f).convert("RGB"))]
+    pages[0].save(OUT, save_all=True, append_images=pages[1:], resolution=150, quality=88)
+    print("wrote", OUT, len(pages), "pages, all", f"{PAGE_W}x{PAGE_H}")
+
+
+if __name__ == "__main__":
+    if len(sys.argv) > 4 and sys.argv[4] == "--from-shots":
+        write_pdf(sorted(SHOTS.glob("*.png")))
+    else:
+        asyncio.run(main())
