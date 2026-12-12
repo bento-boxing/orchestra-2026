@@ -1,0 +1,155 @@
+# Results Schema: Simulation Output
+
+> Agreed contract between the **simulation engine** (writes results) and the **knowledge graph + dashboard** (read results).
+> Change it only by agreement, and bump `schema_version` when you do.
+
+## In one minute
+
+- **One file:** `data/storm_lake/results/runs.jsonl`
+- **One line = one finished jury run.** The engine appends a line only when a run is complete, so parallel runs never interleave and a crashed run leaves nothing half-written.
+- **The LLM reports, code calculates.** Jurors return leaning, verdict, reasons and questions. Code computes `delta`, picks speakers, applies the decision rule and sets `final_verdict`.
+
+## Simulation flow this schema assumes
+
+1. **Gut reaction:** every juror reads the neutral packet (CASE_FILE §9). One measurement each.
+2. **Argument phase (batched):** every juror gets one call with all arguments in this run's order and returns a leaning after each argument.
+3. **Speaker selection (code, not LLM):** from the leanings after the last argument:
+   - up to `per_side` strongest jurors at or above `+threshold` → `speaker_guilty`
+   - up to `per_side` strongest at or below `-threshold` → `speaker_not_guilty`
+   - if a side has nobody past the threshold, take its most extreme juror anyway
+   - `swing` jurors: closest to 0, lowest confidence → `swing`
+   - everyone else → `listener`
+4. **Deliberation (`rounds_used` rounds):** each speaker makes one statement per round (a `turn`) and updates their own leaning in the same call. Each listener re-scores once per round and names who moved them (`influenced_by`).
+5. **Final vote:** the last deliberation measurement is the vote. Code applies `decision_rule` to get `final_verdict`.
+
+Cost: 12 jurors, 5 speakers, 2 rounds = 12 + 2 × (5 + 7) = **36 calls per jury** (vs 60 if everyone speaks).
+
+> **Pitch note:** in a real jury everyone speaks. Limiting speakers is a deliberate cost simplification; the swing juror is there so doubts are still voiced.
+
+## Scales and codes
+
+| Field | Meaning |
+|---|---|
+| `leaning` | −100 = certain **Not Guilty** … 0 = undecided … +100 = certain **Guilty of Murder 2** (CASE_FILE §10) |
+| `confidence` | 0–100, how sure the juror is |
+| `verdict` | `A` = Murder 2, `B` = Involuntary Manslaughter, `C` = Not Guilty (CASE_FILE §7) |
+| `final_verdict` | `A`, `B`, `C` or `hung` |
+| IDs in `trigger`, `refs`, `q_target` | Arguments `P1–P7`, `D1–D8`; evidence `E…`; disputed facts `F1–F6`; witnesses `W…`; wildcards `X1–X6`; turns `t-NN` |
+
+## The record (one line, shown expanded)
+
+```json
+{
+  "schema_version": "1.0",
+  "run_id": "run-007", "seed": 7, "case_id": "night_knock", "mock": false,
+  "jury_size": 12, "decision_rule": "unanimous",
+  "argument_order": ["D3", "P2", "P5"], "arguments_removed": [], "wildcards": [],
+  "speaker_rule": {"threshold": 60, "per_side": 2, "swing": 1},
+  "rounds_used": 2, "final_verdict": "hung",
+  "model_juror": "…", "prompt_version": "v1",
+  "tokens_in": 0, "tokens_out": 0, "cost_usd": 0.0, "duration_s": 0.0,
+  "jurors": [
+    {
+      "resident_id": "BV-00417", "seat": 3, "foreperson": false,
+      "persuadability": 35, "role": "speaker_guilty",
+      "measurements": [
+        {"phase": "gut", "trigger": "packet",
+         "leaning": 20, "confidence": 40, "verdict": "B", "reason": "…", "refs": []},
+        {"phase": "argument", "trigger": "P2", "pos": 2,
+         "leaning": 45, "confidence": 55, "verdict": "B", "reason": "…", "refs": ["E5"],
+         "question": "Was the porch light on?", "q_target": "F4"},
+        {"phase": "deliberation", "trigger": "t-04", "round": 1,
+         "leaning": 30, "confidence": 50, "verdict": "B", "reason": "…", "refs": ["F5"],
+         "influenced_by": "BV-08812"}
+      ]
+    }
+  ],
+  "turns": [
+    {"turn_id": "t-04", "round": 1, "speaker_id": "BV-08812", "text": "…", "refs": ["D1", "F5"]}
+  ]
+}
+```
+
+## Field reference
+
+### Run level
+
+| Field | Type | Set by | What it is | Why it matters |
+|---|---|---|---|---|
+| `schema_version` | str | code | Version of this contract | Lets readers reject files written to an old format |
+| `run_id` | str | code | Unique run key, e.g. `run-007` | Everything joins on it |
+| `seed` | int | code | Seed for jury draw, argument order and sampling | Makes a run (and the replay) reproducible |
+| `case_id` | str | code | `night_knock` | Room for a second case later |
+| `mock` | bool | code | `true` for generated test data | Never mix mock and real runs in results |
+| `jury_size` | int | config | Usually 12 | Needed to apply the decision rule |
+| `decision_rule` | str | config | `unanimous` or `majority_N` (e.g. `majority_10`) | Hung juries only exist relative to the rule |
+| `argument_order` | list | code | Order this jury heard the arguments | Separates "persuasive" from "heard last" (order effects) |
+| `arguments_removed` | list | config | Arguments left out in this run | "Remove one argument" tests (CASE_FILE §10) |
+| `wildcards` | list | config | Wildcard facts admitted, e.g. `["X1"]` | "What if this came in" tests |
+| `speaker_rule` | obj | config | `threshold`, `per_side`, `swing` | Changing it changes who speaks: compare only runs with the same rule |
+| `rounds_used` | int | code | Deliberation rounds actually run | 0 = no deliberation |
+| `final_verdict` | str | **code** | `A`/`B`/`C`/`hung` from final votes + rule | Feeds the verdict chart; never let the LLM declare it |
+| `model_juror`, `prompt_version` | str | code | What produced the run | Don't mix runs from different prompts |
+| `tokens_in`, `tokens_out`, `cost_usd`, `duration_s` | num | code | Run cost | Cost tracking (PROJECT_BRIEF §4.7) and the pitch's "£ per mock jury" |
+
+### Juror level (`jurors[]`, one per seat)
+
+| Field | Type | Set by | What it is | Why it matters |
+|---|---|---|---|---|
+| `resident_id` | str | code | Links to `residents.csv` | Demographics, segment and attitudes come from the join. **Don't copy them into results.** |
+| `seat` | int | code | 1–12 | |
+| `foreperson` | bool | code | Foreperson flag | May carry extra influence: record before analysing |
+| `persuadability` | int | code | 0–100 trait given to the persona | Main control against jurors converging (PROJECT_BRIEF §4.4); check stubborn jurors shift less |
+| `role` | str | **code** | `speaker_guilty`, `speaker_not_guilty`, `swing`, `listener` | Do speakers persuade or do listeners resist? |
+| `excluded_reason` | str | code | Optional. e.g. `limited_english` if drawn then excused | Keeps the jury draw honest (726 limited-English residents) |
+| `measurements` | list | engine | In time order. **Array order = step order.** | Delta is computed from consecutive entries |
+
+### Measurement level (`jurors[].measurements[]`)
+
+| Field | Type | Set by | When present | What it is / why it matters |
+|---|---|---|---|---|
+| `phase` | str | code | always | `gut`, `argument`, `deliberation`. Queries filter on it |
+| `trigger` | str | code | always | What came just before: `packet`, an argument ID, or a `turn_id`. Becomes the cause on the `SHIFTED` edge |
+| `pos` | int | code | `argument` only | Position of that argument in this run's order (order effects) |
+| `round` | int | code | `deliberation` only | Deliberation round |
+| `leaning` | int | LLM | always | −100…+100. Reject out-of-range values |
+| `confidence` | int | LLM | always | 0–100. Wavering vs settled at the same leaning |
+| `verdict` | str | LLM | always | `A`/`B`/`C`. Should agree with leaning: flag +80 with `C` |
+| `reason` | str | LLM | always | ≤ 25 words. Tooltips and replay; short keeps tokens down |
+| `refs` | list | LLM | always (may be empty) | Evidence/facts relied on. Ranks disputed facts F1–F6, not just arguments |
+| `question` | str | LLM | optional | What the juror still wants to know |
+| `q_target` | str | LLM | with `question` | Argument or fact the question is about. Shows where the case is weak |
+| `influenced_by` | str | LLM | optional, deliberation | `resident_id` of who moved them. Becomes the `PERSUADED` edge. Ask directly; don't infer |
+| `valid` / `error` | bool / str | code | only when a check failed | `"valid": false` + reason. Report a quality rate instead of silently dropping rows |
+
+**Not stored, derived on read:** `delta` (this leaning minus the juror's previous one), `step` (array index), `is_speaker`, the turn that influenced a listener (match `influenced_by` to `turns`).
+
+### Turn level (`turns[]`, deliberation utterances)
+
+| Field | Type | What it is |
+|---|---|---|
+| `turn_id` | str | `t-01`, `t-02`… unique within a run |
+| `round` | int | Deliberation round |
+| `speaker_id` | str | `resident_id` of the speaker |
+| `text` | str | What they said. Needed for transcript replay |
+| `refs` | list | IDs mentioned. Which points dominate discussion |
+
+## Graph mapping (DATA_DICTIONARY "Suggested graph shape")
+
+| Graph element | Built from |
+|---|---|
+| `(:Jury {run_id, seed, final_verdict})-[:TRIED]->(:Case)` | run |
+| `(:Resident)-[:SEATED_ON {seat, role, persuadability}]->(:Jury)` | juror |
+| `(:Resident)-[:LEANING {step, phase, leaning, confidence, verdict}]->(:Jury)` | measurement |
+| `(:Argument)-[:SHIFTED {run_id, delta, pos}]->(:Resident)` | `phase = argument` measurement + `delta` |
+| `(:Resident)-[:PERSUADED {run_id, round, delta}]->(:Resident)` | deliberation measurement with `influenced_by` |
+| `(:Resident)-[:ASKED {run_id}]->(:Question)-[:GAP_IN]->(:Argument\|:Fact)` | `question` + `q_target` |
+| `(:Argument)-[:CITES]->(:Evidence\|:Fact)` | CASE_FILE §8 (static) |
+
+## Checks the engine should run before writing a line
+
+- `leaning` in −100…100, `confidence` in 0…100, `verdict` in A/B/C
+- every argument in `argument_order` has exactly one `argument` measurement per juror
+- `influenced_by` is a speaker in the same run (and not the juror themself)
+- `final_verdict` matches `decision_rule` applied to each juror's last verdict
+- on failure: keep the row, set `"valid": false` and `"error"`
