@@ -22,10 +22,10 @@
    - group jurors by current verdict (A, B, C)
    - within a group, the next speaker is the one with the fewest turns so far, then one who didn't speak last round, then the more assertive, then a seeded random tie-break
    - every verdict group present gets one speaker, smallest group first; remaining slots (up to `2 × per_side`) go round the groups again, smallest first, so minority positions are always heard (7 A / 5 C gives 2 + 2)
-   - plus `swing` extra speakers: lowest confidence, then leaning closest to 0
+   - plus `swing` extra speakers: the least-heard jurors (fewest turns, then didn't speak last round), and among them the lowest confidence, then leaning closest to 0
    - speakers talk in order of assertiveness; everyone else listens that round
    - a juror's `role` records their round-1 part (`speaker_guilty` for A/B, `speaker_not_guilty` for C, `swing`, `listener`); who spoke later is in `turns`
-5. **Deliberation (up to `max_rounds`, default 6):** each speaker makes one statement (a `turn`), hearing the earlier speakers of that round, and updates their own leaning in the same call. Each listener re-scores once per round and names who moved them (`influenced_by`). After each round, deliberation stops early if every juror's latest verdict is the same (`stop_reason: "unanimous"`), or if no juror's verdict has changed for `stalemate_rounds` rounds in a row (`"stalemate"`, default 2; the verdicts after the arguments count as round 0). Otherwise it continues until `max_rounds` (`"max_rounds"`). If more than one applies, unanimous wins, then stalemate.
+5. **Deliberation (up to `max_rounds`, default 6):** each speaker makes one statement (a `turn`), hearing the earlier speakers of that round, and updates their own leaning in the same call. Each listener re-scores once per round and names who moved them (`influenced_by`). After each round, deliberation stops early if every juror's latest verdict is the same (`stop_reason: "unanimous"`), or if no juror's verdict has changed for `stalemate_rounds` rounds in a row (`"stalemate"`, default 3; the verdicts after the arguments count as round 0). Otherwise it continues until `max_rounds` (`"max_rounds"`). If more than one applies, unanimous wins, then stalemate.
 6. **Final vote:** the last deliberation measurement is the vote. Code applies `decision_rule` to get `final_verdict`.
 
 Calls per jury: 12 (gut) + 12 (trial) + 12 × 15 (one per argument) + up to 6 × 12 (deliberation: each juror speaks or listens once a round) = **at most 276**, fewer when the jury stops early (unanimous or stalemate). The trial and argument calls share a cached prompt prefix; check `cost_usd` after real runs.
@@ -53,7 +53,7 @@ Calls per jury: 12 (gut) + 12 (trial) + 12 × 15 (one per argument) + up to 6 ×
   "jury_size": 12, "decision_rule": "unanimous",
   "argument_order": ["D3", "P2", "P5"], "arguments_removed": [], "wildcards": [],
   "speaker_rule": {"threshold": 60, "per_side": 2, "swing": 1, "rotate": true},
-  "max_rounds": 6, "stalemate_rounds": 2, "rounds_used": 3, "stop_reason": "stalemate", "final_verdict": "hung",
+  "max_rounds": 6, "stalemate_rounds": 3, "rounds_used": 4, "stop_reason": "stalemate", "final_verdict": "hung",
   "model_juror": "…", "prompt_version": "v2",
   "tokens_in": 0, "tokens_out": 0, "cost_usd": 0.0, "duration_s": 0.0,
   "jurors": [
@@ -98,7 +98,7 @@ Calls per jury: 12 (gut) + 12 (trial) + 12 × 15 (one per argument) + up to 6 ×
 | `wildcards` | list | config | Wildcard facts admitted, e.g. `["X1"]` | "What if this came in" tests |
 | `speaker_rule` | obj | config | `threshold` (kept for reference, not used by rotation), `per_side`, `swing`, `rotate` (`true` = speakers re-picked every round) | Changing it changes who speaks: compare only runs with the same rule |
 | `max_rounds` | int | config | Round limit for this run (default 6, `config/storm_lake.toml` `[deliberation]`) | Compare only runs with the same limit |
-| `stalemate_rounds` | int | config | End early if no juror's verdict changed for this many rounds (default 2; 0 = off) | Compare only runs with the same setting |
+| `stalemate_rounds` | int | config | End early if no juror's verdict changed for this many rounds (default 3; 0 = off) | Compare only runs with the same setting |
 | `rounds_used` | int | code | Deliberation rounds actually run (≤ `max_rounds`) | 0 = no deliberation; fewer than `max_rounds` means the jury stopped early |
 | `stop_reason` | str | **code** | `unanimous` (every juror's latest verdict matched after a round), `stalemate` (no verdict changed for `stalemate_rounds` rounds) or `max_rounds` | Separates early agreement from running out of rounds |
 | `final_verdict` | str | **code** | `A`/`B`/`C`/`hung` from final votes + rule | Feeds the verdict chart; never let the LLM declare it |

@@ -16,7 +16,7 @@ from engine.rules import (
 )
 from engine.settings import DeliberationSettings, load_settings
 
-SETTINGS = DeliberationSettings()  # 12 jurors, unanimous, 6 rounds, stalemate 2, threshold 60, 2/side, 1 swing
+SETTINGS = DeliberationSettings(stalemate_rounds=2)  # 12 jurors, unanimous, 6 rounds, stalemate 2 (default is 3), threshold 60, 2/side, 1 swing
 
 
 # parse_rule
@@ -127,7 +127,7 @@ def test_stalemate_resets_after_a_change():
 
 
 def test_stalemate_has_priority_over_max_rounds():
-    s = DeliberationSettings(max_rounds=2)
+    s = DeliberationSettings(max_rounds=2, stalemate_rounds=2)
     assert stop_reason_after_round(2, [SPLIT] * 3, s) == "stalemate"
 
 
@@ -244,6 +244,8 @@ def test_pick_speakers_swing_order():
     # Lowest confidence beats closeness to 0.
     standings["s1"] = (40, 10, "A")
     assert pick(standings, turns, settings=s).swing == {"s1"}
+    # Least-heard comes first: once s1 has spoken more, a surer juror with fewer turns wins.
+    assert pick(standings, {**turns, "s1": 2}, last={"s3"}, settings=s).swing == {"s4"}
 
 
 def test_pick_speakers_speaking_order():
@@ -362,7 +364,7 @@ def test_load_settings_real_config(monkeypatch):
     assert s.max_rounds == 6
     assert s.stop_when_unanimous is True
     assert s.decision_rule == "unanimous"
-    assert s.stalemate_rounds == 2
+    assert s.stalemate_rounds == 3
     assert s.speaker_rule() == {"threshold": 60, "per_side": 2, "swing": 1, "rotate": True}
 
 
@@ -383,7 +385,7 @@ def test_load_settings_env_override(monkeypatch, tmp_path):
 def test_load_settings_stalemate_default(tmp_path):
     cfg = tmp_path / "venue.toml"
     cfg.write_text("[deliberation]\nmax_rounds = 4\n")
-    assert load_settings(cfg).stalemate_rounds == 2
+    assert load_settings(cfg).stalemate_rounds == 3
 
 
 @pytest.mark.parametrize(

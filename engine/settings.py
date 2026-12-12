@@ -31,7 +31,7 @@ class DeliberationSettings:
     decision_rule: str = "unanimous"
     max_rounds: int = 6
     stop_when_unanimous: bool = True
-    stalemate_rounds: int = 2
+    stalemate_rounds: int = 3
     speaker_threshold: int = 60
     speakers_per_side: int = 2
     swing_speakers: int = 1

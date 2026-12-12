@@ -174,9 +174,9 @@ def pick_speakers(
       4. Remaining slots up to 2 x per_side go round the groups again, smallest group
          first, each taking its next candidate, so minority positions are heard. A group
          with no candidates left is skipped.
-      5. Then up to `swing` extra speakers from everyone not yet picked: lowest
-         confidence, then leaning closest to 0, then did not speak last round, then a
-         random tie-break.
+      5. Then up to `swing` extra speakers from everyone not yet picked: fewest turns
+         so far, then did not speak last round, then lowest confidence, then leaning
+         closest to 0, then a random tie-break (the least-heard, least-sure juror).
       6. Speaking order: assertiveness descending, ties by fewest turns so far, then id.
 
     Small or one-sided juries just yield fewer speakers; nobody is picked twice. The
@@ -216,7 +216,9 @@ def pick_speakers(
                 picked.append(groups[v].pop(0))
 
     rest = [j for j in ids if j not in picked]
-    rest.sort(key=lambda j: (standings[j][1], abs(standings[j][0]), spoke(j), tiebreak[j]))
+    rest.sort(
+        key=lambda j: (turns(j), spoke(j), standings[j][1], abs(standings[j][0]), tiebreak[j])
+    )
     swing = rest[: settings.swing_speakers]
     picked.extend(swing)
 

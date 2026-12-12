@@ -230,17 +230,19 @@ def test_unanimous_beats_stalemate_at_round_1(case, residents):
 
 
 def test_stalemate_7_5(case, residents, settings):
-    """The real-run failure: 7 A / 5 C every round. Stops at round 2 as a stalemate."""
+    """The real-run failure: 7 A / 5 C every round. Stops at round 3 as a stalemate."""
     r = run(case, residents, ScriptedBackend(lambda seat: ("A", 60) if seat <= 7 else ("C", -60)), settings)
-    assert settings.stalemate_rounds == 2
+    assert settings.stalemate_rounds == 3
     assert r.stop_reason == "stalemate"
-    assert r.rounds_used == 2
+    assert r.rounds_used == 3
     assert r.final_verdict == "hung"
     assert check_run(r) == []
-    # Different jurors speak in rounds 1 and 2, and the C minority is heard both times.
+    # Different jurors speak each round, and the C minority is heard every time.
     seat = {j.resident_id: j.seat for j in r.jurors}
-    by_round = {rd: [seat[t.speaker_id] for t in r.turns if t.round == rd] for rd in (1, 2)}
-    assert set(by_round[1]) != set(by_round[2])
+    by_round = {rd: [seat[t.speaker_id] for t in r.turns if t.round == rd] for rd in (1, 2, 3)}
+    assert set(by_round[1]) != set(by_round[2]) != set(by_round[3])
+    # The swing slot rotates too: nobody speaks in all three rounds.
+    assert not set(by_round[1]) & set(by_round[2]) & set(by_round[3])
     for seats in by_round.values():
         assert len(seats) == len(set(seats)) == 5
         assert sum(s > 7 for s in seats) >= 2
