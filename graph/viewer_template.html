@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jury viewer</title>
+<style>
+:root {
+  color-scheme: light;
+  --page: #f9f9f9; --surface: #ffffff; --ink: #191919; --ink-2: #666666;
+  --grid: #e7e7e7; --axis: #c2c2c2; --border: rgba(11,11,11,.10);
+  --guilty: #ec4647; --not-guilty: #257de0; --neutral: #d9d9d9; --accent: #6a4ce2;
+  --warn-bg: #fbb315; --line: #b9b9b9;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --page: #0b0b0b; --surface: #191919; --ink: #efefef; --ink-2: #9c9c9c;
+    --grid: #303030; --axis: #474747; --border: rgba(255,255,255,.10);
+    --guilty: #eb6263; --not-guilty: #338ced; --neutral: #4a4a4a; --accent: #9887ef;
+    --line: #5c5c5c;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink);
+  font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 1240px; margin: 0 auto; padding: 24px 20px 48px; }
+h1 { font-size: 22px; margin: 0; }
+h2 { font-size: 16px; margin: 0 0 2px; }
+p { margin: 0; }
+.sub { color: var(--ink-2); font-size: 13px; }
+.head { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.mock { background: var(--warn-bg); color: #0b0b0b; font-weight: 700; padding: 4px 10px; border-radius: 6px; }
+.controls { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 16px 0; }
+select, button { font: inherit; color: var(--ink); background: var(--surface);
+  border: 1px solid var(--axis); border-radius: 6px; padding: 6px 12px; min-height: 36px; }
+button { cursor: pointer; }
+button:disabled { opacity: .4; cursor: default; }
+input[type=range] { flex: 1; min-width: 160px; accent-color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
+.two { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 16px; }
+.stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 16px; }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); } }
+svg { display: block; width: 100%; height: auto; }
+svg text { fill: var(--ink-2); font-size: 12px; }
+svg .strong { fill: var(--ink); font-weight: 600; }
+svg .num { font-variant-numeric: tabular-nums; }
+.juror, .arrow, .bar { cursor: pointer; }
+.juror:focus, .arrow:focus { outline: none; }
+.juror:focus-visible .ring, .juror.sel .ring { stroke: var(--accent); stroke-width: 3; }
+.arrow .hit { stroke: transparent; stroke-width: 18; fill: none; }
+.arrow .ink { fill: none; opacity: .75; }
+.arrow:hover .ink, .arrow:focus-visible .ink, .arrow.sel .ink { opacity: 1; }
+.dim { opacity: .18 !important; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--ink-2); margin-top: 8px; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.key { width: 18px; height: 4px; border-radius: 2px; display: inline-block; }
+.key.dash { height: 0; border-top: 2px dashed var(--ink-2); border-radius: 0; }
+.key.dot { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--ink); }
+#panel { overflow-wrap: anywhere; max-height: 640px; overflow-y: auto; }
+h3 { font-size: 14px; margin: 16px 0 4px; }
+.moment { display: block; width: 100%; text-align: left; margin-top: 6px; }
+#tip { position: fixed; pointer-events: none; z-index: 5; background: var(--surface); border: 1px solid var(--axis);
+  border-radius: 8px; padding: 8px 10px; font-size: 13px; max-width: 300px; box-shadow: 0 4px 14px rgba(0,0,0,.18); display: none; }
+#tip div { display: flex; justify-content: space-between; gap: 14px; }
+#tip b { font-variant-numeric: tabular-nums; }
+.scroll { overflow-x: auto; }
+@media (max-width: 860px) { #rank { min-width: 820px; } }
+table { border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+th, td { padding: 4px 8px; text-align: right; border-bottom: 1px solid var(--grid); white-space: nowrap; }
+th:first-child { text-align: left; position: sticky; left: 0; background: var(--surface); }
+summary { cursor: pointer; font-weight: 600; }
+[hidden] { display: none !important; }
+.tabs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 12px; margin-top: 16px; }
+.tabs button { text-align: left; padding: 12px 16px; border-radius: 10px; border: 2px solid var(--grid); }
+.tabs button strong { display: block; font-size: 16px; }
+.tabs button[aria-selected=true] { border-color: var(--accent); }
+.graphs { display: grid; gap: 6px; margin-top: 14px; font-size: 13px; }
+.graphs div { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.graphs div > span { color: var(--ink-2); min-width: 72px; }
+.graphs a { color: var(--ink); text-decoration: none; padding: 3px 10px; border: 1px solid var(--axis); border-radius: 14px; background: var(--surface); }
+.graphs a.main { font-weight: 600; }
+.graphs a[aria-current=true] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.solo { float: right; margin-left: 12px; font-size: 13px; color: var(--accent); }
+body.embed .nav > :not(.head), body.embed h1, body.embed .solo { display: none; }
+body.embed main { padding: 12px; }
+body.embed .stack { margin-top: 0; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+.big { font-size: 30px; font-weight: 600; line-height: 1.2; }
+.half { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 16px; }
+.heat td { text-align: center; min-width: 84px; border: 2px solid var(--surface); border-radius: 4px; }
+.heat td.faint { color: var(--ink-2); }
+.heat td.sure { font-weight: 700; }
+.heat th { white-space: normal; text-align: center; }
+.heat th:first-child { min-width: 200px; font-weight: 400; text-align: left; }
+.pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 16px; }
+.quote { font-size: 16px; }
+blockquote { margin: 6px 0; padding-left: 12px; border-left: 3px solid var(--axis); }
+</style>
+</head>
+<body>
+<main>
+  <div class="nav">
+  <div class="head"><h1 id="title"></h1><span class="mock" id="mock" hidden>MOCK DATA: made-up numbers</span></div>
+  <p class="sub">Simulated jurors, not real people.</p>
+
+  <div class="tabs" role="tablist" id="tabs" hidden>
+    <button role="tab" id="tab-story" aria-controls="story"><strong>One jury: the story</strong><span class="sub">Follow 12 jurors step by step and see who changed whose mind</span></button>
+    <button role="tab" id="tab-impact" aria-controls="impact"><strong>All juries: the impact</strong><span class="sub">See what moves jurors on average, and which jurors it moves</span></button>
+  </div>
+  <nav class="graphs" id="graphs" aria-label="Individual graphs"></nav>
+  </div>
+  <div class="controls" id="runRow"><label><span id="runLabel">Jury</span> <select id="run"></select></label></div>
+
+  <div id="story" role="tabpanel" aria-labelledby="tab-story">
+  <div class="controls">
+    <button id="prev" aria-label="Previous step">‹ Back</button>
+    <button id="play">Play</button>
+    <button id="next" aria-label="Next step">Next ›</button>
+    <input type="range" id="slider" min="0" value="0" aria-label="Step">
+  </div>
+  <p id="outcome"></p>
+  <p class="sub">One jury is an example, not a finding.</p>
+
+  <div class="stack">
+    <div class="two" data-graph="deliberation">
+      <section class="card">
+        <h2 id="stepTitle"></h2>
+        <p class="sub" id="stepSub"></p>
+        <svg id="net" viewBox="0 0 680 600" role="group" aria-label="Who moved whom at this step"></svg>
+        <div class="legend">
+          <span><i class="key" style="background:var(--guilty)"></i>towards guilty</span>
+          <span><i class="key" style="background:var(--not-guilty)"></i>towards not guilty</span>
+          <span>thicker = bigger shift</span>
+          <span><i class="key dash"></i>moved, but named no one</span>
+          <span><i class="key dot"></i>spoke this round</span>
+        </div>
+      </section>
+      <section class="card" id="panel" aria-live="polite"></section>
+    </div>
+
+    <section class="card" data-graph="leanings">
+      <h2>How each juror's leaning changed</h2>
+      <p class="sub">+100 = certain guilty of murder, −100 = certain not guilty. Click the chart to jump to a step; click a juror above to highlight their line.</p>
+      <svg id="lines" viewBox="0 0 1160 380" role="img" aria-label="Leaning of each juror at every step"></svg>
+    </section>
+
+    <section class="card" data-graph="jury-arguments">
+      <h2>How hard each argument pushed this jury</h2>
+      <p class="sub">Average change in leaning right after the argument, across this jury's jurors. Treat it as rough: jurors score each argument without seeing their previous score, so some of every jump is chance.</p>
+      <div class="legend" id="barsKey" hidden><span><svg width="4" height="16" style="width:4px"><rect width="3" height="16" fill="var(--ink)"/></svg><span id="barsKeyText"></span></span></div>
+      <svg id="bars" role="group" aria-label="Average shift per argument"></svg>
+    </section>
+
+    <details class="card" data-graph="table"><summary>Table of every leaning</summary><div class="scroll"><table id="table"></table></div></details>
+  </div>
+  </div>
+
+  <div id="impact" role="tabpanel" aria-labelledby="tab-impact" hidden>
+    <div class="stack">
+      <div class="tiles" id="tiles" data-graph="verdicts"></div>
+      <section class="card" data-graph="arguments">
+        <h2>Which arguments move jurors</h2>
+        <p class="sub">Average change in leaning right after each argument, across all juries. The line is the 95% range: if it crosses zero, we can't tell which way the argument pushes.</p>
+        <div class="legend">
+          <span><i class="key" style="background:var(--guilty)"></i>prosecution argument</span>
+          <span><i class="key" style="background:var(--not-guilty)"></i>defense argument</span>
+          <span>hollow dot = direction unclear</span>
+          <span><svg width="14" height="14" style="width:14px"><path d="M7 1L13 7L7 13L1 7z" fill="var(--accent)"/></svg><span id="rankKey"></span></span>
+        </div>
+        <div class="scroll"><svg id="rank" role="group" aria-label="Average shift and 95% range per argument"></svg></div>
+        <p class="sub" id="rankNote"></p>
+      </section>
+      <section class="card" data-graph="groups">
+        <h2>Compare jurors: who each argument moves</h2>
+        <p class="sub" id="heatNote"></p>
+        <div class="controls"><label>Compare jurors by <select id="dim"></select></label></div>
+        <div class="scroll"><table class="heat" id="heat"></table></div>
+      </section>
+      <section class="card" data-graph="change-of-mind" id="replay"></section>
+      <div class="half">
+        <section class="card" data-graph="questions"><h2>What jurors keep asking about</h2><p class="sub" id="gapNote"></p><svg id="gapBars" role="group" aria-label="Jurors asking about each point"></svg><div id="gapText" aria-live="polite"></div></section>
+        <section class="card" data-graph="persuasion"><h2>Who changes minds in deliberation</h2><p class="sub" id="persNote"></p><div id="persTop"></div></section>
+      </div>
+    </div>
+  </div>
+</main>
+<div id="tip"></div>
+
+<script>
+const DATA = /*VIEWER_DATA*/null;
+const $ = id => document.getElementById(id);
+const VERDICTS = { A: "Guilty of murder", B: "Involuntary manslaughter", C: "Not guilty", hung: "Hung jury" };
+const STOPS = { unanimous: "unanimous", stalemate: "stopped at a stalemate", max_rounds: "ran out of rounds" };
+let run, step = 0, sel = null, timer = null;   // sel: {juror: id} or {arrow: index into shownArrows}
+let shownArrows = [];
+
+const signed = n => n === null || n === undefined ? "–" : (n > 0 ? "+" : n < 0 ? "−" : "") + Math.abs(n);
+const tone = d => d > 0 ? "var(--guilty)" : d < 0 ? "var(--not-guilty)" : "var(--axis)";
+const name = j => "Juror " + j.seat;
+const byId = id => run.jurors.find(j => j.id === id);
+const mean = xs => xs.reduce((a, b) => a + b, 0) / xs.length;
+
+function el(tag, attrs = {}, ...kids) {          // text is always added as text, never as HTML
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) k === "onclick" ? e.onclick = v : e.setAttribute(k, v);
+  e.append(...kids); return e;
+}
+function svg(tag, attrs = {}, text) {
+  const e = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+function clickable(node, label, fn) {
+  node.setAttribute("tabindex", "0"); node.setAttribute("role", "button"); node.setAttribute("aria-label", label);
+  node.addEventListener("click", ev => { ev.stopPropagation(); fn(); });
+  node.addEventListener("keydown", ev => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); fn(); } });
+}
+function tip(ev, title, rows) {
+  const t = $("tip"); t.replaceChildren(el("strong", {}, title));
+  for (const [k, v] of rows) t.append(el("div", {}, el("span", {}, k), el("b", {}, v)));
+  t.style.display = "block";
+  const w = t.offsetWidth, h = t.offsetHeight;
+  t.style.left = Math.max(8, Math.min(ev.clientX + 14, innerWidth - w - 8)) + "px";
+  t.style.top = Math.max(8, Math.min(ev.clientY + 14, innerHeight - h - 8)) + "px";
+}
+const hideTip = () => $("tip").style.display = "none";
+
+function stepName(s) {
+  if (s.kind === "gut") return "Gut reaction";
+  if (s.kind === "trial") return "After the trial evidence";
+  if (s.kind === "argument") return s.id + ": " + DATA.arguments[s.id].title;
+  return "Deliberation, round " + s.round;
+}
+const stepShort = s => ({ gut: "Gut", trial: "Trial", argument: s.id, round: "R" + s.round })[s.kind];
+const spokeIn = s => s.kind === "round"
+  ? Object.entries(run.turns).filter(([, t]) => t.round === s.round).map(([id, t]) => ({ id, ...t })) : [];
+
+// Every shift at a step: named sources first, then shifts nobody was credited with.
+function shiftsAt(i) {
+  const named = run.arrows.filter(a => a[0] === i).map(([, from, to, d, turn]) => ({ step: i, from, to, d, turn }));
+  const credited = new Set(named.map(a => a.to));
+  const kind = run.steps[i].kind, rest = [];
+  if (i > 0) for (const j of run.jurors) {
+    const r = j.rows[i];
+    if (r && r.d !== null && !credited.has(j.id) && kind !== "argument")
+      rest.push({ step: i, from: null, to: j.id, d: r.d, turn: null });
+  }
+  return [...named, ...rest].filter(a => a.d !== 0 || (a.from && kind === "round"));
+}
+function sourceName(a) {
+  const s = run.steps[a.step];
+  if (s.kind === "trial") return "The trial evidence";
+  if (s.kind === "argument") return s.id + " (" + DATA.arguments[s.id].title + ")";
+  return a.from ? name(byId(a.from)) : "No one named";
+}
+
+/* --- network ------------------------------------------------------------- */
+const CX = 340, CY = 300, R = 210, NODE = 23;
+const place = j => { const a = (j.seat - 1) / run.jurors.length * 2 * Math.PI - Math.PI / 2;
+  return [CX + R * Math.cos(a), CY + R * Math.sin(a), a]; };
+
+function drawNet() {
+  const root = $("net"), s = run.steps[step]; root.replaceChildren();
+  const defs = svg("defs"); root.append(defs);
+  for (const [id, color] of [["g", "var(--guilty)"], ["n", "var(--not-guilty)"], ["z", "var(--axis)"]]) {
+    const m = svg("marker", { id: "head-" + id, viewBox: "0 0 10 10", refX: 8, refY: 5, markerWidth: 16, markerHeight: 16,
+      markerUnits: "userSpaceOnUse", orient: "auto-start-reverse" });
+    m.append(svg("path", { d: "M0 0L10 5L0 10z", fill: color })); defs.append(m);
+  }
+  shownArrows = shiftsAt(step);
+  const speakers = new Set(spokeIn(s).map(t => t.speaker));
+  const related = a => !sel || (sel.arrow !== undefined ? shownArrows[sel.arrow] === a : a.to === sel.juror || a.from === sel.juror);
+  const hub = s.kind !== "gut" && (s.kind !== "round" || shownArrows.some(a => !a.from));
+
+  shownArrows.forEach((a, i) => {
+    const [x2, y2] = place(byId(a.to));
+    const fromJuror = s.kind === "round" && a.from;
+    const [x1, y1] = fromJuror ? place(byId(a.from)) : [CX, CY];
+    // Juror-to-juror arrows curve inwards, clear of the jurors between them. Those crossing the
+    // middle curve outwards instead, so they never seem to come from the hub.
+    const mx = (x1 + x2) / 2, my = (y1 + y2) / 2, dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy);
+    const off = Math.hypot(mx - CX, my - CY), [ox, oy] = off > 1 ? [(mx - CX) / off, (my - CY) / off] : [-dy / len, dx / len];
+    const bend = !fromJuror ? 0 : off > 80 ? -28 : off > 1 ? 40 : 120, qx = mx + ox * bend, qy = my + oy * bend;
+    const trim = (px, py, gap) => { const l = Math.hypot(qx - px, qy - py) || 1; return [px + (qx - px) / l * gap, py + (qy - py) / l * gap]; };
+    const [sx, sy] = trim(x1, y1, fromJuror ? NODE + 4 : 40), [ex, ey] = trim(x2, y2, NODE + 6);
+    const d = `M${sx} ${sy}Q${qx} ${qy} ${ex} ${ey}`;
+    const g = svg("g", { class: "arrow" + (sel && sel.arrow === i ? " sel" : "") });
+    const ink = svg("path", { class: "ink", d, stroke: tone(a.d), "stroke-width": Math.min(7, 1.5 + Math.abs(a.d) / 5),
+      "marker-end": `url(#head-${a.d > 0 ? "g" : a.d < 0 ? "n" : "z"})` });
+    if (s.kind === "round" && !a.from) ink.setAttribute("stroke-dasharray", "5 5");
+    if (!related(a)) ink.classList.add("dim");
+    g.append(ink, svg("path", { class: "hit", d }));
+    const label = `${sourceName(a)} to ${name(byId(a.to))}: ${signed(a.d)}`;
+    clickable(g, label, () => { sel = sel && sel.arrow === i ? null : { arrow: i }; draw(); });
+    g.addEventListener("pointermove", ev => tip(ev, sourceName(a) + " → " + name(byId(a.to)), [["Shift", signed(a.d)]]));
+    g.addEventListener("pointerleave", hideTip);
+    root.append(g);
+  });
+
+  if (hub) {
+    const label = s.kind === "argument" ? s.id : s.kind === "trial" ? "Trial" : "No one";
+    const sub = s.kind === "argument" ? DATA.arguments[s.id].side : s.kind === "trial" ? "evidence" : "named";
+    root.append(svg("circle", { cx: CX, cy: CY, r: 36, fill: "var(--surface)", stroke: "var(--axis)", "stroke-width": 1.5,
+      ...(s.kind === "round" ? { "stroke-dasharray": "5 5" } : {}) }));
+    root.append(svg("text", { x: CX, y: CY, "text-anchor": "middle", class: "strong" }, label));
+    root.append(svg("text", { x: CX, y: CY + 15, "text-anchor": "middle" }, sub));
+  }
+
+  for (const j of run.jurors) {
+    const [x, y, a] = place(j), r = j.rows[step];
+    const g = svg("g", { class: "juror" + (sel && sel.juror === j.id ? " sel" : "") });
+    if (speakers.has(j.id)) g.append(svg("circle", { cx: x, cy: y, r: NODE + 4, fill: "none", stroke: "var(--ink)", "stroke-width": 2 }));
+    const pct = r ? Math.min(100, Math.abs(r.l)) : 0;
+    g.append(svg("circle", { class: "ring", cx: x, cy: y, r: NODE, stroke: "var(--surface)", "stroke-width": 2,
+      style: `fill: color-mix(in oklab, ${r && r.l > 0 ? "var(--guilty)" : "var(--not-guilty)"} ${pct}%, var(--neutral))` }));
+    g.append(svg("text", { x, y: y + 4, "text-anchor": "middle", class: "strong" }, j.seat));
+    const lx = x + Math.cos(a) * 46, ly = y + Math.sin(a) * 42;
+    const anchor = Math.abs(Math.cos(a)) < .3 ? "middle" : Math.cos(a) > 0 ? "start" : "end";
+    const pull = anchor === "middle" ? 0 : anchor === "start" ? -2 : 2;
+    g.append(svg("text", { x: lx + pull, y: ly, "text-anchor": anchor, class: "strong num" }, r ? `${signed(r.l)} · ${r.v}` : "no data"));
+    if (r && r.d !== null) g.append(svg("text", { x: lx + pull, y: ly + 14, "text-anchor": anchor, class: "num" },
+      r.d ? "moved " + signed(r.d) : "no change"));
+    clickable(g, `${name(j)}, leaning ${r ? signed(r.l) : "unknown"}`, () => { sel = sel && sel.juror === j.id ? null : { juror: j.id }; draw(); });
+    g.addEventListener("pointermove", ev => tip(ev, name(j), [["Leaning", r ? signed(r.l) : "–"], ["Confidence", r ? r.c : "–"], ["Verdict", r ? VERDICTS[r.v] : "–"]]));
+    g.addEventListener("pointerleave", hideTip);
+    root.append(g);
+  }
+}
+
+/* --- side panel ---------------------------------------------------------- */
+function jurorBlock(j) {
+  const r = j.rows[step];
+  return [el("p", { class: "sub" }, j.who), el("p", { class: "sub" }, `Open to persuasion ${j.persuadability}/100, assertive ${j.assertiveness}/100`),
+    ...(r ? [el("h3", {}, "Their reason at this step"), el("blockquote", {}, r.r),
+      el("p", {}, `Leaning ${signed(r.l)} (${r.d === null ? "first reading" : r.d ? "moved " + signed(r.d) : "no change"}), verdict: ${VERDICTS[r.v]}`)]
+      : [el("p", {}, "This reading was invalid and is left out.")])];
+}
+function drawPanel() {
+  const p = $("panel"), s = run.steps[step]; p.replaceChildren();
+  if (sel && sel.arrow !== undefined) {
+    const a = shownArrows[sel.arrow], j = byId(a.to);
+    p.append(el("h2", {}, `${sourceName(a)} → ${name(j)}`), el("p", {}, `Shift: ${signed(a.d)}`));
+    if (a.turn && run.turns[a.turn]) p.append(el("h3", {}, "What the speaker said"), el("blockquote", {}, run.turns[a.turn].text),
+      el("p", { class: "sub" }, `${name(j)} said this speaker moved them. That is their own account, not proof.`));
+    else if (s.kind === "argument") p.append(el("h3", {}, "The argument"), el("blockquote", {}, DATA.arguments[s.id].text));
+    else if (s.kind === "round") p.append(el("p", { class: "sub" }, "They changed position this round without naming anyone."));
+    p.append(el("h3", {}, name(j)), ...jurorBlock(j));
+  } else if (sel) {
+    const j = byId(sel.juror); p.append(el("h2", {}, name(j)), ...jurorBlock(j));
+    for (const t of spokeIn(s).filter(t => t.speaker === j.id)) p.append(el("h3", {}, "What they said this round"), el("blockquote", {}, t.text));
+  } else {
+    p.append(el("h2", {}, "At this step"));
+    if (s.kind === "gut") p.append(el("p", {}, "Jurors have only read a short neutral summary. These are their starting positions."));
+    if (s.kind === "trial") p.append(el("p", {}, "Jurors have heard the facts, evidence and witnesses, but no arguments yet."));
+    if (s.kind === "argument") p.append(el("p", {}, `The ${DATA.arguments[s.id].side} argues:`), el("blockquote", {}, DATA.arguments[s.id].text));
+    for (const t of spokeIn(s)) p.append(el("h3", {}, name(byId(t.speaker)) + " said"), el("blockquote", {}, t.text));
+    p.append(el("h3", {}, "Biggest shifts in this jury"));
+    run.steps.flatMap((_, i) => i ? shiftsAt(i) : []).sort((a, b) => Math.abs(b.d) - Math.abs(a.d)).slice(0, 6).forEach(a =>
+      p.append(el("button", { class: "moment", onclick: () => { step = a.step; sel = { juror: a.to }; stop(); draw(); } },
+        `${signed(a.d)}  ${name(byId(a.to))}, ${stepName(run.steps[a.step])}`)));
+    p.append(el("p", { class: "sub", style: "margin-top:12px" }, "Click a juror or an arrow for details."));
+  }
+}
+
+/* --- line chart ---------------------------------------------------------- */
+const W = 1160, H = 380, ML = 46, MR = 60, MT = 26, MB = 34;
+const X = i => ML + i * (W - ML - MR) / (run.steps.length - 1), Y = v => MT + (100 - v) / 200 * (H - MT - MB);
+function drawLines() {
+  const root = $("lines"); root.replaceChildren();
+  for (const v of [-100, -50, 0, 50, 100]) {
+    root.append(svg("line", { x1: ML, x2: W - MR, y1: Y(v), y2: Y(v), stroke: v ? "var(--grid)" : "var(--axis)" }));
+    root.append(svg("text", { x: ML - 8, y: Y(v) + 4, "text-anchor": "end", class: "num" }, signed(v)));
+  }
+  const firstRound = run.steps.findIndex(s => s.kind === "round");
+  root.append(svg("text", { x: X(2), y: 14 }, "Arguments, in the order heard"));
+  if (firstRound > 0) root.append(svg("text", { x: X(firstRound), y: 14 }, "Deliberation"));
+  root.append(svg("line", { x1: X(step), x2: X(step), y1: MT, y2: H - MB, stroke: "var(--accent)", "stroke-width": 1.5 }));
+  run.steps.forEach((s, i) => root.append(svg("text", { x: X(i), y: H - 12, "text-anchor": "middle", class: i === step ? "strong" : "" }, stepShort(s))));
+  const focus = sel && (sel.juror || shownArrows[sel.arrow].to);
+  for (const j of [...run.jurors].sort((a, b) => (a.id === focus) - (b.id === focus))) {
+    const on = j.id === focus;
+    let d = "", pen = "M";
+    j.rows.forEach((r, i) => { if (r) { d += pen + X(i) + " " + Y(r.l); pen = "L"; } else pen = "M"; });
+    root.append(svg("path", { d, fill: "none", stroke: on ? "var(--accent)" : "var(--line)", "stroke-width": on ? 3 : 2,
+      "stroke-linejoin": "round", "stroke-linecap": "round", opacity: focus && !on ? .5 : 1 }));
+    if (on) {
+      const r = j.rows.at(-1);
+      if (r) root.append(svg("text", { x: W - MR + 8, y: Y(r.l) + 4, class: "strong" }, name(j)));
+      if (j.rows[step]) root.append(svg("circle", { cx: X(step), cy: Y(j.rows[step].l), r: 5, fill: "var(--accent)", stroke: "var(--surface)", "stroke-width": 2 }));
+    }
+  }
+  const cross = svg("line", { y1: MT, y2: H - MB, stroke: "var(--ink-2)", visibility: "hidden" });
+  const pad = svg("rect", { x: 0, y: 0, width: W, height: H, fill: "transparent", style: "cursor:pointer" });
+  const at = ev => { const b = root.getBoundingClientRect(), x = (ev.clientX - b.left) / b.width * W;
+    return Math.max(0, Math.min(run.steps.length - 1, Math.round((x - ML) / (W - ML - MR) * (run.steps.length - 1)))); };
+  pad.addEventListener("pointermove", ev => {
+    const i = at(ev); cross.setAttribute("x1", X(i)); cross.setAttribute("x2", X(i)); cross.setAttribute("visibility", "visible");
+    tip(ev, stepName(run.steps[i]), run.jurors.filter(j => j.rows[i]).sort((a, b) => b.rows[i].l - a.rows[i].l)
+      .map(j => [name(j), signed(j.rows[i].l) + (j.rows[i].d ? ` (${signed(j.rows[i].d)})` : "")]));
+  });
+  pad.addEventListener("pointerleave", () => { hideTip(); cross.setAttribute("visibility", "hidden"); });
+  pad.addEventListener("click", ev => go(at(ev)));
+  root.append(cross, pad);
+}
+
+/* --- argument bars ------------------------------------------------------- */
+function drawBars() {
+  const root = $("bars"); root.replaceChildren();
+  const rows = run.steps.map((s, i) => ({ s, i })).filter(x => x.s.kind === "argument").map(({ s, i }) => {
+    const ds = run.arrows.filter(a => a[0] === i).map(a => a[3]);
+    return { i, id: s.id, m: ds.length ? mean(ds) : 0, n: ds.length, up: ds.filter(d => d > 0).length, down: ds.filter(d => d < 0).length };
+  }).sort((a, b) => b.m - a.m);
+  const all = overall();
+  const row = 26, w = 1160, mid = 700, span = 360, max = Math.max(1, ...rows.map(r => Math.abs(r.m)), ...rows.map(r => Math.abs(all[r.id]?.mean ?? 0)));
+  root.setAttribute("viewBox", `0 0 ${w} ${rows.length * row + 26}`);
+  root.append(svg("text", { x: mid - 8, y: 12, "text-anchor": "end" }, "‹ not guilty"), svg("text", { x: mid + 8, y: 12 }, "guilty ›"));
+  rows.forEach((r, k) => {
+    const y = 22 + k * row, len = Math.abs(r.m) / max * span, dir = r.m < 0 ? -1 : 1, h = 14, rad = Math.min(4, len);
+    const g = svg("g", { class: "bar" }), x = mid + dir * len;
+    g.append(svg("rect", { x: 0, y: y - 4, width: w, height: row, fill: "transparent" }));
+    g.append(svg("text", { x: 0, y: y + 11, class: "strong" }, r.id), svg("text", { x: 34, y: y + 11 }, DATA.arguments[r.id].title));
+    g.append(svg("path", { fill: tone(r.m), d: `M${mid} ${y}H${x - dir * rad}Q${x} ${y} ${x} ${y + rad}V${y + h - rad}Q${x} ${y + h} ${x - dir * rad} ${y + h}H${mid}z` }));
+    const v = signed(Math.round(r.m * 10) / 10);
+    const avg = all[r.id];
+    // Keep the value clear of the average marker when that sits just past the bar's end.
+    const ax = avg ? mid + avg.mean / max * span : null, near = ax !== null && (ax - x) * dir > -4 && (ax - x) * dir < 46;
+    g.append(svg("text", { x: (near ? ax : x) + dir * 8, y: y + 11, "text-anchor": dir > 0 ? "start" : "end", class: "num strong" }, v));
+    if (avg) g.append(svg("rect", { x: ax - 1.5, y: y - 3, width: 3, height: 20, fill: "var(--ink)", stroke: "var(--surface)", "stroke-width": 1 }));
+    clickable(g, `${r.id} average shift ${v}, go to this step`, () => go(r.i));
+    g.addEventListener("pointermove", ev => tip(ev, r.id + ": " + DATA.arguments[r.id].title,
+      [["This jury", v], ...(avg ? [["All juries", signed(avg.mean)]] : []), ["Moved towards guilty", r.up + " of " + r.n], ["Moved towards not guilty", r.down + " of " + r.n]]));
+    g.addEventListener("pointerleave", hideTip);
+    root.append(g);
+  });
+  root.append(svg("line", { x1: mid, x2: mid, y1: 18, y2: rows.length * row + 22, stroke: "var(--axis)" }));
+}
+
+function drawTable() {
+  const t = $("table"); t.replaceChildren();
+  t.append(el("tr", {}, el("th", {}, "Juror"), ...run.steps.map(s => el("th", {}, stepShort(s)))));
+  for (const j of run.jurors) t.append(el("tr", {}, el("th", {}, name(j)), ...j.rows.map(r => el("td", {}, r ? signed(r.l) : "–"))));
+}
+
+/* --- impact (all juries) ------------------------------------------------- */
+const IMPACT = DATA.impact;
+const GROUPS = {
+  age_band: ["Age", { "18-29": "18–29", "30-44": "30–44", "45-64": "45–64", "65+": "65+" }],
+  party: ["Party", { republican: "Republican", independent: "Independent", democrat: "Democrat" }],
+  community: ["Community", { rural: "Rural", small_city_town: "Town" }],
+  educ: ["Education", { less_than_hs: "No diploma", high_school: "High school or some college", associate: "Associate degree", bachelor: "Bachelor's", graduate: "Graduate" }],
+};
+const overall = () => IMPACT ? Object.fromEntries(IMPACT.argument_ranking.arguments.map(a => [a.id, a])) : {};
+const juryMean = id => {
+  const i = run.steps.findIndex(s => s.kind === "argument" && s.id === id);
+  const ds = run.arrows.filter(a => a[0] === i).map(a => a[3]);
+  return ds.length ? mean(ds) : null;
+};
+// Open the story at one juror's reading in one round.
+function watch(runId, round, jurorId) {
+  show("story"); $("run").value = runId; pick(runId);
+  step = run.steps.findIndex(s => s.kind === "round" && s.round === round);
+  const i = shiftsAt(step).findIndex(a => a.to === jurorId);
+  sel = i < 0 ? { juror: jurorId } : { arrow: i };
+  draw(); scrollTo(0, 0);
+}
+
+function drawTiles() {
+  const v = IMPACT.verdicts, n = v.juries.length, votes = v.juror_final_votes, t = IMPACT.trial_effect.overall;
+  const hung = v.final_verdict.find(x => x.value === "hung").n;
+  const reached = v.final_verdict.filter(x => x.value !== "hung" && x.n);
+  const top = [...votes].sort((a, b) => b.n - a.n)[0];
+  const tile = (big, text) => el("div", { class: "card" }, el("div", { class: "big" }, big), el("p", { class: "sub" }, text));
+  $("tiles").replaceChildren(
+    tile(`${hung} of ${n}`, "juries hung"),
+    tile(`${n - hung} of ${n}`, "juries agreed" + (reached.length ? ": " + reached.map(x => `${x.n} ${VERDICTS[x.value].toLowerCase()}`).join(", ") : "")),
+    tile(Math.round(top.share * 100) + "%", `of jurors' final votes were ${VERDICTS[top.value].toLowerCase()}`),
+    tile(signed(Math.round(t.mean)), `average shift from the trial evidence, before any argument (95% range ${signed(Math.round(t.ci_low))} to ${signed(Math.round(t.ci_high))})`));
+}
+
+function drawRank() {
+  const root = $("rank"), rows = IMPACT.argument_ranking.arguments; root.replaceChildren();
+  const w = 1160, left = 330, right = w - 70, row = 30, top = 26, h = top + rows.length * row + 8;
+  root.setAttribute("viewBox", `0 0 ${w} ${h}`);
+  const mine = Object.fromEntries(rows.map(r => [r.id, juryMean(r.id)]));
+  const reach = Math.max(...rows.flatMap(r => [r.mean, r.ci_low ?? 0, r.ci_high ?? 0, mine[r.id] ?? 0]).map(Math.abs));
+  const lim = Math.ceil(reach / 10) * 10, x = v => left + (v + lim) / (2 * lim) * (right - left);
+  for (let v = -lim; v <= lim; v += 10) {
+    root.append(svg("line", { x1: x(v), x2: x(v), y1: top - 6, y2: h, stroke: v ? "var(--grid)" : "var(--axis)", "stroke-width": v ? 1 : 1.5 }));
+    root.append(svg("text", { x: x(v), y: 12, "text-anchor": "middle", class: "num" }, signed(v)));
+  }
+  rows.forEach((r, k) => {
+    const y = top + k * row + row / 2, color = r.side === "prosecution" ? "var(--guilty)" : "var(--not-guilty)", g = svg("g", { class: "bar" });
+    g.append(svg("rect", { x: 0, y: y - row / 2, width: w, height: row, fill: "transparent" }));
+    g.append(svg("text", { x: 0, y: y + 4, class: "strong" }, r.id), svg("text", { x: 34, y: y + 4 }, r.title));
+    if (r.ci_low !== null) g.append(svg("line", { x1: x(r.ci_low), x2: x(r.ci_high), y1: y, y2: y, stroke: color, "stroke-width": 2, "stroke-linecap": "round" }));
+    g.append(svg("circle", { cx: x(r.mean), cy: y, r: 6, fill: r.clear ? color : "var(--surface)", stroke: r.clear ? "var(--surface)" : color, "stroke-width": 2 }));
+    const m = mine[r.id];
+    if (m !== null) g.append(svg("path", { d: `M${x(m)} ${y - 6}L${x(m) + 6} ${y}L${x(m)} ${y + 6}L${x(m) - 6} ${y}z`, fill: "var(--accent)", stroke: "var(--surface)", "stroke-width": 1.5 }));
+    g.append(svg("text", { x: w, y: y + 4, "text-anchor": "end", class: "num strong" }, signed(Math.round(r.mean * 10) / 10)));
+    const range = r.ci_low === null ? "–" : `${signed(r.ci_low)} to ${signed(r.ci_high)}`;
+    clickable(g, `${r.id} ${r.title}: ${signed(r.mean)}, 95% range ${range}. Show it in the story`, () => {
+      const i = run.steps.findIndex(s => s.id === r.id); if (i >= 0) { show("story"); go(i); scrollTo(0, 0); } });
+    g.addEventListener("pointermove", ev => tip(ev, r.id + ": " + r.title, [["All juries", signed(r.mean)], ["95% range", range],
+      [run.id, m === null ? "–" : signed(Math.round(m * 10) / 10)], ["Moved the way its side wanted", Math.round(r.share_moved_as_intended * 100) + "%"],
+      ["Moved the other way", Math.round(r.share_moved_against * 100) + "%"]]));
+    g.addEventListener("pointerleave", hideTip);
+    root.append(g);
+  });
+  $("rankKey").textContent = "the jury selected above (" + run.id + ")";
+  const c = IMPACT.argument_ranking.measures_correlation;
+  $("rankNote").textContent = "Click an argument to see it in the selected jury's story." + (c === null ? "" :
+    ` Scoring each argument against the juror's own average, which is less noisy, gives a ${c >= .8 ? "similar" : "different"} ranking (correlation ${c}).`);
+}
+
+function drawHeat() {
+  const dim = $("dim").value, names = GROUPS[dim][1], cells = IMPACT.segment_shift.dimensions[dim], trial = IMPACT.trial_effect.dimensions[dim];
+  const size = IMPACT.segment_shift.movement[dim], groups = Object.keys(names).filter(g => size.some(m => m.group === g));
+  const t = $("heat"); t.replaceChildren(el("tr", {}, el("th", {}, ""), ...groups.map(g => el("th", {}, names[g]))));
+  const cell = (c, isTrial) => {
+    if (!c) return el("td", {}, "–");
+    const sure = c.clear ?? (c.ci_low > 0 || c.ci_high < 0);
+    const td = el("td", { tabindex: "0", class: c.low_n ? "faint" : sure ? "sure" : "",
+      style: `background: color-mix(in oklab, ${tone(c.mean)} ${Math.min(60, Math.abs(c.mean) * 2)}%, var(--surface))` },
+      signed(Math.round(c.mean)) + (c.low_n ? " *" : ""));
+    const rows = [["Average shift", signed(c.mean)], ["95% range", c.ci_low === null ? "–" : `${signed(c.ci_low)} to ${signed(c.ci_high)}`], ["Jurors", c.n], ["Juries", c.juries]];
+    td.addEventListener("pointermove", ev => tip(ev, names[c.group], rows));
+    td.addEventListener("pointerleave", hideTip);
+    td.addEventListener("focus", () => { const b = td.getBoundingClientRect(); tip({ clientX: b.left, clientY: b.bottom }, names[c.group], rows); });
+    td.addEventListener("blur", hideTip);
+    return td;
+  };
+  t.append(el("tr", {}, el("th", {}, "Trial evidence"), ...groups.map(g => cell(trial.find(c => c.group === g)))));
+  for (const a of IMPACT.argument_ranking.arguments)
+    t.append(el("tr", {}, el("th", {}, `${a.id}: ${a.title}`), ...groups.map(g => cell(cells.find(c => c.argument === a.id && c.group === g)))));
+  t.append(el("tr", {}, el("th", {}, "Average size of a shift, either way"), ...groups.map(g => {
+    const m = size.find(c => c.group === g); return el("td", {}, `${m.mean.toFixed(1)} (${m.ci_low === null ? "–" : m.ci_low.toFixed(1) + " to " + m.ci_high.toFixed(1)})`); })));
+  $("heatNote").textContent = "Average shift by group. Red = towards guilty, blue = towards not guilty. Bold = the 95% range excludes zero; * = fewer than 10 readings. " +
+    "With this many cells some will look clear by luck, so treat a single cell as a lead to check, not a finding.";
+}
+
+function drawReplay() {
+  const m = IMPACT.replay.moment, root = $("replay");
+  root.replaceChildren(el("h2", {}, "The biggest change of mind"));
+  if (!m) return root.append(el("p", { class: "sub" }, "No juror named anyone who moved them."));
+  const who = p => `Juror ${p.seat}: ${p.age}, ${p.sex}, ${p.community === "rural" ? "rural" : "town"}, ${p.party}, ${(p.occupation || "not working").split("-").slice(-1)[0]}`;
+  const side = (title, r) => el("div", {}, el("h3", {}, title), el("p", {}, `${signed(r.leaning)}, ${VERDICTS[r.verdict]}`), el("blockquote", {}, r.reason));
+  root.append(el("p", { class: "sub" }, `${m.run_id}, round ${m.round}. The largest shift a juror credited to another juror: ${signed(m.delta)}.`),
+    el("h3", {}, who(m.speaker) + ", said"), el("blockquote", { class: "quote" }, m.text),
+    el("h3", {}, who(m.listener)),
+    el("div", { class: "pair" }, side("Before", m.before), side("After", m.after)),
+    el("button", { onclick: () => watch(m.run_id, m.round, m.listener.resident_id) }, "Watch it in the story"));
+}
+
+function drawGaps() {
+  const g = IMPACT.gaps, rows = g.targets.slice(0, 10), root = $("gapBars"); root.replaceChildren();
+  $("gapNote").textContent = `How many of the ${g.jurors_seated} jurors asked about each point at least once. Click one for examples.`;
+  const w = 560, row = 40, span = w - 60, max = g.jurors_seated; root.setAttribute("viewBox", `0 0 ${w} ${rows.length * row}`);
+  rows.forEach((r, k) => {
+    const y = k * row, len = Math.max(4, r.jurors / max * span), n = svg("g", { class: "bar" });
+    n.append(svg("rect", { x: 0, y, width: w, height: row, fill: "transparent" }), svg("text", { x: 0, y: y + 13 }, `${r.id}: ${r.label}`),
+      svg("path", { fill: "var(--accent)", d: `M0 ${y + 19}H${len - 4}Q${len} ${y + 19} ${len} ${y + 23}V${y + 27}Q${len} ${y + 31} ${len - 4} ${y + 31}H0z` }),
+      svg("text", { x: len + 8, y: y + 30, class: "strong num" }, r.jurors));
+    clickable(n, `${r.label}: ${r.jurors} jurors. Show examples`, () => $("gapText").replaceChildren(el("h3", {}, `Examples about ${r.id}`), ...r.most_asked.map(q => el("blockquote", {}, q))));
+    n.addEventListener("pointermove", ev => tip(ev, r.id + ": " + r.label, [["Jurors who asked", `${r.jurors} of ${max}`], ["Juries", r.juries], ["Times asked", r.questions]]));
+    n.addEventListener("pointerleave", hideTip);
+    root.append(n);
+  });
+}
+
+function drawPersuasion() {
+  const p = IMPACT.persuasion;
+  $("persNote").textContent = `Jurors changed position ${p.readings_moved} times in ${p.readings.toLocaleString("en")} deliberation readings, and credited another juror ${p.named_and_moved} of those times. The biggest credited shifts:`;
+  $("persTop").replaceChildren(...p.top.map(t => el("button", { class: "moment", onclick: () => watch(t.run_id, t.round, t.listener) },
+    `${signed(t.delta)}  Juror ${t.speaker_seat} → Juror ${t.listener_seat}, ${t.run_id}, round ${t.round}`)));
+}
+
+/* --- choosing a view or a single graph ------------------------------------ */
+// Each graph has its own address: viewer.html#graph=<id>. Optional extras: &jury=demo-0006,
+// &step=17 (one-jury graphs), &by=party (groups), &embed=1 (the graph alone, for slides or an iframe).
+const GRAPHS = {
+  deliberation: { view: "story", main: true, label: "Deliberation simulator" },
+  leanings: { view: "story", label: "Leanings over time" },
+  "jury-arguments": { view: "story", label: "Arguments in this jury" },
+  table: { view: "story", label: "Table" },
+  arguments: { view: "impact", main: true, label: "Which arguments move jurors" },
+  groups: { view: "impact", main: true, label: "Compare jurors" },
+  verdicts: { view: "impact", label: "Verdicts" },
+  "change-of-mind": { view: "impact", label: "Biggest change of mind" },
+  questions: { view: "impact", label: "What jurors ask" },
+  persuasion: { view: "impact", label: "Who changes minds" },
+};
+const card = id => document.querySelector(`[data-graph="${id}"]`);
+
+// Show a whole view, or only one of its graphs.
+function show(view, graph = null, remember = true) {
+  for (const t of ["story", "impact"]) { $(t).hidden = t !== view; $("tab-" + t).setAttribute("aria-selected", t === view); $("tab-" + t).tabIndex = t === view ? 0 : -1; }
+  for (const [id, g] of Object.entries(GRAPHS)) {
+    card(id).hidden = graph !== null && id !== graph;
+    if (g.link) g.link.setAttribute("aria-current", id === graph);
+    const solo = card(id).querySelector(".solo");
+    if (solo) { solo.textContent = id === graph ? "Show the full view" : "Show only this"; solo.href = id === graph ? "#view=" + view : "#graph=" + id; }
+  }
+  if (graph === "table") card("table").open = true;
+  $("runLabel").textContent = view === "story" ? "Jury" : "Compare with jury";
+  $("runRow").hidden = view === "impact" && graph !== null && graph !== "arguments";
+  if (view === "impact") stop();
+  hideTip();
+  if (remember) try { history.pushState(null, "", graph ? "#graph=" + graph : "#view=" + view); } catch { /* not allowed in some embeds */ }
+}
+
+function openAddress() {
+  const q = new URLSearchParams(location.hash.slice(1)), g = GRAPHS[q.get("graph")];
+  document.body.classList.toggle("embed", q.get("embed") === "1");
+  if (DATA.runs.some(r => r.id === q.get("jury"))) { $("run").value = q.get("jury"); pick(q.get("jury")); }
+  if (q.has("step")) go(+q.get("step") || 0);
+  if (IMPACT && GROUPS[q.get("by")]) { $("dim").value = q.get("by"); drawHeat(); }
+  const usable = g && (g.view === "story" || IMPACT);
+  show(usable ? g.view : q.get("view") === "impact" && IMPACT ? "impact" : "story", usable ? q.get("graph") : null, false);
+}
+
+function drawGraphList() {
+  for (const [view, label] of [["story", "One jury"], ["impact", "All juries"]]) {
+    if (view === "impact" && !IMPACT) continue;
+    const row = el("div", {}, el("span", {}, label));
+    for (const [id, g] of Object.entries(GRAPHS).filter(([, g]) => g.view === view)) {
+      g.link = el("a", { href: "#graph=" + id, ...(g.main ? { class: "main", title: "Main graph" } : {}) }, (g.main ? "★ " : "") + g.label);
+      row.append(g.link);
+      const heading = card(id).querySelector("h2");
+      if (heading) heading.before(el("a", { class: "solo", href: "#graph=" + id }, "Show only this"));
+    }
+    $("graphs").append(row);
+  }
+  $("graphs").append(el("p", { class: "sub" }, "★ = main graph. Click a name to see that graph on its own."));
+}
+
+/* --- state --------------------------------------------------------------- */
+function draw() {
+  const s = run.steps[step];
+  $("slider").value = step; $("prev").disabled = step === 0; $("next").disabled = step === run.steps.length - 1;
+  $("slider").setAttribute("aria-valuetext", stepName(s));
+  $("stepTitle").textContent = stepName(s);
+  const shifts = shiftsAt(step), moved = shifts.filter(a => a.d).length, named = shifts.filter(a => a.from && a.d).length;
+  $("stepSub").textContent = `Step ${step + 1} of ${run.steps.length}. ` + (s.kind === "gut" ? "Starting positions."
+    : `${moved} of ${run.jurors.length} jurors moved` + (s.kind === "round" ? `; ${named} of those named who moved them.` : "."));
+  drawNet(); drawPanel(); drawLines();
+}
+function go(i) { step = Math.max(0, Math.min(run.steps.length - 1, i)); if (sel && sel.arrow !== undefined) sel = null; draw(); }
+function stop() { clearInterval(timer); timer = null; $("play").textContent = "Play"; }
+function pick(id) {
+  stop(); run = DATA.runs.find(r => r.id === id); step = 0; sel = null;
+  $("slider").max = run.steps.length - 1;
+  const votes = {}; run.jurors.forEach(j => { const r = j.rows.findLast(Boolean); if (r) votes[r.v] = (votes[r.v] || 0) + 1; });
+  $("outcome").replaceChildren(el("strong", {}, VERDICTS[run.verdict]),
+    ` after ${run.rounds} of up to ${run.maxRounds} rounds (${STOPS[run.stop]}). Final votes: ` +
+    Object.keys(votes).sort().map(v => `${votes[v]} ${VERDICTS[v].toLowerCase()} (${v})`).join(", ") + ".");
+  drawBars(); drawTable(); draw();
+  if (IMPACT) drawRank();
+}
+$("title").textContent = DATA.caseTitle; $("mock").hidden = !DATA.mock;
+DATA.runs.forEach(r => $("run").append(el("option", { value: r.id }, `${r.id}: ${VERDICTS[r.verdict]}`)));
+$("run").onchange = e => pick(e.target.value);
+$("prev").onclick = () => { stop(); go(step - 1); };
+$("next").onclick = () => { stop(); go(step + 1); };
+$("slider").oninput = e => { stop(); go(+e.target.value); };
+$("play").onclick = () => {
+  if (timer) return stop();
+  if (step === run.steps.length - 1) go(0);
+  $("play").textContent = "Pause";
+  timer = setInterval(() => step < run.steps.length - 1 ? go(step + 1) : stop(), 1500);
+};
+if (IMPACT) {
+  $("tabs").hidden = false; $("barsKey").hidden = false;
+  $("barsKeyText").textContent = `average of all ${IMPACT.verdicts.juries.length} juries`;
+  for (const t of ["story", "impact"]) $("tab-" + t).onclick = () => show(t);
+  $("tabs").onkeydown = e => { if (e.key === "ArrowLeft" || e.key === "ArrowRight") { const t = $("story").hidden ? "story" : "impact"; show(t); $("tab-" + t).focus(); } };
+  for (const [k, [label]] of Object.entries(GROUPS)) $("dim").append(el("option", { value: k }, label));
+  $("dim").onchange = drawHeat;
+  drawTiles(); drawHeat(); drawReplay(); drawGaps(); drawPersuasion();
+}
+drawGraphList();
+if (DATA.runs.length) { pick(DATA.runs[0].id); openAddress(); addEventListener("hashchange", openAddress); }
+</script>
+</body>
+</html>

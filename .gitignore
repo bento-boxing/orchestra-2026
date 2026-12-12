@@ -57,3 +57,10 @@ obj/
 
 # --- Shareable bundles ---
 *.zip
+
+# --- Results graph: large files that `python -m graph.run_all` rebuilds ---
+data/storm_lake/graph/graph.jsonl
+data/storm_lake/graph/nodes_*.csv
+data/storm_lake/graph/edges_*.csv
+data/storm_lake/graph/mock/
+data/storm_lake/results/mock/

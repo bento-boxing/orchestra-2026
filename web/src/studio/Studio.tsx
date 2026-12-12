@@ -164,13 +164,14 @@ export function Studio({ data }: { data: AppData }) {
             <h2>The jury right now</h2>
             <p className="hint">{seat ? "Your seat is marked. Click another juror to switch." : "Click a juror to take their seat."}</p>
             <div className="tally" role="img" aria-label={`${tally.A} murder, ${tally.B} manslaughter, ${tally.C} not guilty`}>
-              <div style={{ flexGrow: tally.C, background: "var(--ng)" }} />
-              <div style={{ flexGrow: tally.B, background: "#8b5a73" }} />
-              <div style={{ flexGrow: tally.A, background: "var(--g)" }} />
+              <div style={{ flexGrow: tally.C, background: TALLY_COLOR.C }} />
+              <div style={{ flexGrow: tally.B, background: TALLY_COLOR.B }} />
+              <div style={{ flexGrow: tally.A, background: TALLY_COLOR.A }} />
             </div>
             <div className="tally-keys">
               {(["C", "B", "A"] as Verdict[]).map((v) => (
                 <span key={v}>
+                  <i style={{ background: TALLY_COLOR[v] }} />
                   <b>{tally[v]}</b> {VERDICT_LABEL[v].toLowerCase()}
                 </span>
               ))}
@@ -270,10 +271,13 @@ export function Studio({ data }: { data: AppData }) {
   );
 }
 
+/** Verdicts are an ordinal scale, not sides: darker means a heavier verdict. No hue. */
+const TALLY_COLOR: Record<Verdict, string> = { A: "var(--night)", B: "var(--slate)", C: "var(--frost)" };
+
 function TranscriptLine({ e, active, names }: { e: Line; active: boolean; names: string[] }) {
   const cls = ["t-line", e.kind === "phase" ? "phase" : e.kind === "argument" ? "arg" : "", e.you ? "you" : "", active ? "active" : ""].join(" ");
   const chips = (e.shifts ?? []).map((s) => (
-    <span key={s.seat} className={`chip ${s.delta > 0 ? "g" : "ng"}`}>
+    <span key={s.seat} className="chip">
       {names[s.seat - 1].split(" ")[0]} <Delta d={s.delta} />
     </span>
   ));

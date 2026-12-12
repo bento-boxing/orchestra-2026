@@ -1,0 +1,152 @@
+{
+ "source": "pandas_fallback",
+ "runs": {
+  "mock": false,
+  "juries": 20,
+  "sha256": "b5e2fd4e6b8f98a432251f3df5b0eaa4bcfb1018e3d44c555eedf88cd71f744b"
+ },
+ "note": "Leaning after the trial minus gut reaction (+ = towards guilty).",
+ "overall": {
+  "mean": 30.28,
+  "ci_low": 26.7,
+  "ci_high": 33.49,
+  "n": 240,
+  "juries": 20
+ },
+ "dimensions": {
+  "age_band": [
+   {
+    "group": "18-29",
+    "mean": 32.27,
+    "ci_low": 26.24,
+    "ci_high": 37.18,
+    "n": 67,
+    "juries": 19,
+    "low_n": false
+   },
+   {
+    "group": "30-44",
+    "mean": 28.43,
+    "ci_low": 18.25,
+    "ci_high": 36.86,
+    "n": 51,
+    "juries": 19,
+    "low_n": false
+   },
+   {
+    "group": "45-64",
+    "mean": 29.04,
+    "ci_low": 22.36,
+    "ci_high": 34.33,
+    "n": 73,
+    "juries": 20,
+    "low_n": false
+   },
+   {
+    "group": "65+",
+    "mean": 31.33,
+    "ci_low": 25.21,
+    "ci_high": 36.79,
+    "n": 49,
+    "juries": 20,
+    "low_n": false
+   }
+  ],
+  "party": [
+   {
+    "group": "democrat",
+    "mean": 24.9,
+    "ci_low": 17.66,
+    "ci_high": 31.9,
+    "n": 50,
+    "juries": 18,
+    "low_n": false
+   },
+   {
+    "group": "independent",
+    "mean": 31.15,
+    "ci_low": 26.25,
+    "ci_high": 35.78,
+    "n": 89,
+    "juries": 20,
+    "low_n": false
+   },
+   {
+    "group": "republican",
+    "mean": 32.18,
+    "ci_low": 26.6,
+    "ci_high": 36.89,
+    "n": 101,
+    "juries": 20,
+    "low_n": false
+   }
+  ],
+  "community": [
+   {
+    "group": "rural",
+    "mean": 29.03,
+    "ci_low": 24.66,
+    "ci_high": 33.41,
+    "n": 124,
+    "juries": 20,
+    "low_n": false
+   },
+   {
+    "group": "small_city_town",
+    "mean": 31.61,
+    "ci_low": 26.23,
+    "ci_high": 36.44,
+    "n": 116,
+    "juries": 20,
+    "low_n": false
+   }
+  ],
+  "educ": [
+   {
+    "group": "associate",
+    "mean": 30.52,
+    "ci_low": 22.91,
+    "ci_high": 36.9,
+    "n": 29,
+    "juries": 13,
+    "low_n": false
+   },
+   {
+    "group": "bachelor",
+    "mean": 31.18,
+    "ci_low": 20.9,
+    "ci_high": 40.0,
+    "n": 38,
+    "juries": 17,
+    "low_n": false
+   },
+   {
+    "group": "graduate",
+    "mean": 24.38,
+    "ci_low": 13.27,
+    "ci_high": 36.25,
+    "n": 24,
+    "juries": 16,
+    "low_n": false
+   },
+   {
+    "group": "high_school",
+    "mean": 30.21,
+    "ci_low": 24.96,
+    "ci_high": 35.52,
+    "n": 127,
+    "juries": 20,
+    "low_n": false
+   },
+   {
+    "group": "less_than_hs",
+    "mean": 35.23,
+    "ci_low": 25.79,
+    "ci_high": 44.12,
+    "n": 22,
+    "juries": 12,
+    "low_n": false
+   }
+  ]
+ }
+}

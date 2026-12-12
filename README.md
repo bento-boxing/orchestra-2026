@@ -10,6 +10,7 @@ Hackathon project: simulate mock juries from AI personas built on the real makeu
 | [CASE_FILE.md](CASE_FILE.md) | Fictional case *State of Iowa v. Dale Hendricks* ("The Night Knock"), with argument IDs |
 | [DATA_SOURCES.md](DATA_SOURCES.md) | Public data sources, how they're stitched, headline numbers, caveats |
 | [DATA_DICTIONARY.md](DATA_DICTIONARY.md) | Output tables, columns, keys, suggested graph shape |
+| [graph/README.md](graph/README.md) | **Results**: the graphs, the knowledge graph behind them, and where every file is |
 
 ## Data (already built, in `data/storm_lake/`)
 
@@ -81,3 +82,13 @@ uv run python -m engine.run --n 5 --seed 1 --live=deliberation --live-run run-00
 Leaning runs from −100 (sure not guilty) to +100 (sure of verdict A); ▲/▼ is the change since that juror's previous reading, and `C→B` marks a verdict change. `--live` (= `--live=all`) shows every phase, about 200 lines per jury; `--live=deliberation` shows only the rounds and the stop line. Lines from parallel juries interleave, each prefixed by its run id; `--live-run RUN_ID` shows one jury. Colour is used only on a terminal and never when `NO_COLOR` is set.
 
 `--live-jsonl PATH` also appends every event as one JSON line (e.g. for a dashboard to tail). It is a separate file from `runs.jsonl`, its format is unstable and not part of RESULTS_SCHEMA.md; `runs.jsonl` remains the only results. In code, pass `on_event=callback` to `engine.jury.run_jury` to get the same events (`engine/events.py`).
+
+## Results graph (`graph/`)
+
+Open `data/storm_lake/graph/viewer.html` in a browser to explore the results, as **one jury's story** or **the impact across all juries**. To rebuild it after new runs:
+
+```bash
+uv run python -m graph.run_all
+```
+
+See [graph/README.md](graph/README.md) for every graph and file, and [graph/TURINGDB.md](graph/TURINGDB.md) to load the graph into TuringDB (optional, not built yet).
