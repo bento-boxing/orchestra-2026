@@ -9,7 +9,10 @@ Step 2 (one Messages API call): the facts + a compact case summary -> a structur
 (JSON schema from `Playbook`, via `output_config.format`) -> playbook.json, and playbook.md
 rendered here in code so the layout is fixed.
 
-Outputs go to data/storm_lake/results/playbook/ by default (`--out-dir`). Credentials come from
+Paths default to the venue config (JURY_CONFIG, default config/storm_lake.toml): runs from
+$RESULTS_JSONL or data/<venue>/results/runs.jsonl, the case from $CASE_JSON or the config's
+[case] path, graph outputs from data/<venue>/graph/outputs/. Outputs go to
+data/<venue>/results/playbook/ by default (`--out-dir`). Credentials come from
 the SDK's normal resolution (`ant auth login`, or ANTHROPIC_API_KEY in the environment / .env).
 """
 
@@ -30,11 +33,8 @@ from analysis.facts import compute_facts, load_segments, sha256_file
 from engine.case import Case, load_case
 from engine.persona import REPO_ROOT
 from engine.results import read_runs
+from pipeline.config import current as current_venue
 
-DEFAULT_RUNS = "data/storm_lake/results/runs.jsonl"
-DEFAULT_CASE = "data/storm_lake/case/night_knock.json"
-DEFAULT_OUT_DIR = "data/storm_lake/results/playbook"
-GRAPH_OUTPUTS = "data/storm_lake/graph/outputs"
 DEFAULT_MODEL = "claude-opus-5-5"
 EFFORT = "high"
 # Adaptive thinking counts against max_tokens; streaming keeps a large cap safe from timeouts.
@@ -388,8 +388,8 @@ def _rel(path: Path) -> str:
 
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="python -m analysis.playbook", description=__doc__.split("\n\n")[0])
-    p.add_argument("--runs", default=None, help=f"runs file (default $RESULTS_JSONL or {DEFAULT_RUNS})")
-    p.add_argument("--out-dir", default=DEFAULT_OUT_DIR, help=f"output folder (default {DEFAULT_OUT_DIR})")
+    p.add_argument("--runs", default=None, help="runs file (default $RESULTS_JSONL or data/<venue>/results/runs.jsonl)")
+    p.add_argument("--out-dir", default=None, help="output folder (default data/<venue>/results/playbook)")
     p.add_argument("--compare", default=None, help="an experiment runs file to compare with (e.g. --remove D2 runs)")
     p.add_argument("--compare-label", default=None, help='label for --compare, e.g. "Without D2"')
     p.add_argument("--dry-run", action="store_true", help="write playbook_facts.json and print the prompt size; no API call")
@@ -400,8 +400,9 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def build_facts(args: argparse.Namespace) -> tuple[dict[str, Any], Case]:
-    runs_path = _resolve(args.runs or os.environ.get("RESULTS_JSONL") or DEFAULT_RUNS)
-    case = load_case(_resolve(os.environ.get("CASE_JSON") or DEFAULT_CASE))
+    venue = current_venue()
+    runs_path = _resolve(args.runs or os.environ.get("RESULTS_JSONL") or venue.results_dir / "runs.jsonl")
+    case = load_case(_resolve(os.environ.get("CASE_JSON") or venue.case_json))
     runs = read_runs(runs_path)
     compare_runs = compare_path = compare_sha = None
     if args.compare:
@@ -415,7 +416,7 @@ def build_facts(args: argparse.Namespace) -> tuple[dict[str, Any], Case]:
         compare_runs=compare_runs, compare_path=Path(_rel(compare_path)) if compare_path else None,
         compare_sha=compare_sha,
         compare_label=args.compare_label or (Path(args.compare).stem if args.compare else "experiment"),
-        graph_outputs=_resolve(GRAPH_OUTPUTS),
+        graph_outputs=venue.graph_dir / "outputs",
     )
     return facts, case
 
@@ -430,7 +431,7 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     load_dotenv(REPO_ROOT / ".env", override=False)
     args = build_parser().parse_args(argv)
-    out_dir = Path(args.out_dir)
+    out_dir = Path(args.out_dir) if args.out_dir else current_venue().results_dir / "playbook"
     if not out_dir.is_absolute():  # relative to the repo root, like the other paths
         out_dir = REPO_ROOT / out_dir
 

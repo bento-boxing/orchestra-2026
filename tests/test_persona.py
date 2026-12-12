@@ -8,7 +8,6 @@ import pytest
 
 from engine.persona import (
     BASE_SCORE,
-    DEFAULT_RESIDENTS,
     NOISE,
     REPO_ROOT,
     Resident,
@@ -16,6 +15,7 @@ from engine.persona import (
     assertiveness_adjustment,
     band,
     build_persona,
+    default_residents_path,
     excluded_reason,
     load_residents,
     persona_text,
@@ -77,7 +77,7 @@ def test_codes_and_types_parsed(residents):
 
 
 def test_path_from_env_var(tmp_path, monkeypatch):
-    df = pd.read_csv(REPO_ROOT / DEFAULT_RESIDENTS, dtype=str, keep_default_na=False, nrows=3)
+    df = pd.read_csv(default_residents_path(), dtype=str, keep_default_na=False, nrows=3)
     small = tmp_path / "residents.csv"
     df.to_csv(small, index=False)
     monkeypatch.setenv("RESIDENTS_CSV", str(small))

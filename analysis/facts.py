@@ -16,7 +16,6 @@ from __future__ import annotations
 
 import hashlib
 import math
-import os
 from collections import Counter, defaultdict
 from dataclasses import dataclass
 from pathlib import Path
@@ -26,7 +25,7 @@ import numpy as np
 import pandas as pd
 
 from engine.case import Case
-from engine.persona import DEFAULT_RESIDENTS, REPO_ROOT, RESIDENTS_ENV_VAR
+from engine.persona import REPO_ROOT, default_residents_path
 from engine.results import JurorRecord, Measurement, RunRecord, verdict_history
 
 SEED = 42
@@ -86,7 +85,7 @@ def sha256_file(path: str | Path) -> str:
 
 
 def residents_path() -> Path:
-    raw = Path(os.environ.get(RESIDENTS_ENV_VAR, DEFAULT_RESIDENTS))
+    raw = default_residents_path()
     return raw if raw.is_absolute() or raw.exists() else REPO_ROOT / raw
 
 
