@@ -40,7 +40,8 @@ The same seed (`config/storm_lake.toml`, `[population] seed = 42`) gives a byte-
 | `lookups/birthplaces.csv` | 80 | `code` | | US state or country of birth |
 | `lookups/ancestries.csv` | 92 | `code` | | Ancestry (German, Norwegian, Mexican, Lao…) |
 | `lookups/languages.csv` | 25 | `code` | | Language spoken at home (blank code = English only) |
-| `population_meta.json` | | | | Build metadata: seed, versions, calibration, input file hashes |
+| `big_five_effects.csv` | 155 | (`factor`, `level`, `trait`) | | Only with ANES: each covariate level's effect on each trait (1–7 points), `neutralised` = control only |
+| `population_meta.json` | | | | Build metadata: seed, versions, calibration, input file hashes (+ `big_five` model summary with ANES) |
 
 Lookup tables also carry a `residents` count column.
 
@@ -133,6 +134,24 @@ How the model works:
 - Each attitude is estimated by demographic cell, with small cells shrunk toward broader ones (partial pooling, `prior_strength = 20`).
 - Every attitude except party is **conditioned on party**. So calibrating party to the 66.8% Republican two-party vote carries through to guns, immigration and the rest.
 
+### Big Five personality (optional; source: ANES 2012 + 2016 TIPI, modelled)
+**Only present if the ANES files were in `data/anes/raw/` when the pool was built** (see README). Without them these columns don't exist and the engine uses its rule-based personality.
+
+| Column | Type | Values |
+|---|---|---|
+| `big5_openness` | float | 1–7 (TIPI scale, 2 decimals): curious, open to new ideas |
+| `big5_conscientiousness` | float | 1–7: organised, dependable |
+| `big5_extraversion` | float | 1–7: outgoing, talkative, assertive |
+| `big5_agreeableness` | float | 1–7: warm, cooperative |
+| `big5_neuroticism` | float | 1–7: worries, easily upset (= 8 − TIPI Emotional Stability) |
+| `big5_<trait>_pct` | int | 0–100: percentile of the score among US adults (weighted ANES). The engine reads only these. |
+
+How the model works (`pipeline/anes.py`, details in DATA_SOURCES.md step 7):
+- Each ANES trait = mean of its two TIPI items (one reverse-scored). National means (1–7): O 4.89, C 5.63, E 4.16, A 5.12, N 3.10.
+- Weighted regression of the five traits on age band, education, party, ideology and Midwest, shrunk with `prior_strength`. Sex, race/ethnicity, survey mode and year are controls only: they never move a resident's scores.
+- Each resident's five scores are **drawn together** (mean + correlated residual), so two residents with the same demographics differ, and the traits keep their real correlations (e.g. Neuroticism vs. Conscientiousness ≈ −0.35).
+- In the engine: `assertiveness` = Extraversion percentile; `persuadability` = 100·Φ((z_A − z_O)/√2) (agreeable and less open → more persuadable; an assumption). The persona text describes each trait in plain words (low ≤ 30th percentile, high ≥ 70th).
+
 ---
 
 ## Other tables
@@ -195,4 +214,5 @@ This is the payoff of a graph: queries like *"which argument moved rural, 65+, g
 - **Veterans run slightly high** (6.7% vs. ~5.0% in Census), because the wider region is older.
 - **Party calibration uses one county-wide vote total**; the town vs. rural split comes only from demographics. Precinct results would sharpen it.
 - **Eligibility, not attendance.** Real summons lists come from voter and driver's-licence records, and exemptions and no-shows change who actually serves.
+- **Big Five personality** (if built) is a national model from a two-item-per-trait inventory asked in 2012/2016. Demographics explain only 3–8% of each trait, so most of a resident's personality is a random (seeded) draw.
 - **Limited English.** 726 residents speak English "not well" or "not at all". They are citizens and in the pool, but a real court would likely excuse many of them. The persona/jury step can filter on `english_ability`.

@@ -57,6 +57,8 @@ Other facts the data surfaces:
 | 5 | **BLS QCEW 2024** | Jobs and establishments by industry | County + state | Context: the plant economy. Validates the industry mix. |
 | 6 | **General Social Survey (GSS) 2022 + 2024** | ~8,100 respondents nationally with demographics **and attitudes**: gun ownership, gun laws, courts too harsh/lenient, capital punishment, confidence in courts, police use of force, fear of crime, trust in people, immigration views, party, ideology, religion. Includes **community size** (small city / town / open country) and **region** (Midwest). | National, individual | **Attitude model.** Learns how attitudes vary by demographic, applied to our synthetic people. |
 
+| 7 | **ANES Time Series 2016 (+ 2012)**: *optional, manual download* | The Ten-Item Personality Inventory (TIPI; Gosling et al. 2003), the only Big Five measure in a large US probability sample with party and ideology. ~8,700 usable respondents (2012: 5,283, 2016: 3,404). Not in 2020/2024. | National, individual | **Big Five personality model** (step 7). Needs a free ANES account; terms forbid redistribution, so `fetch --only anes` only hashes files you put in `data/anes/raw/` (see README). |
+
 ### Not fetched yet (nice-to-have or manual)
 
 | Source | What it adds | Why not yet |
@@ -65,7 +67,7 @@ Other facts the data surfaces:
 | **Iowa precinct results** | Town vs. rural vote split (Storm Lake wards vs. townships) | Needs scraping. Would sharpen in-town vs. rural politics. |
 | **US Religion Census 2020** (county) | Catholic vs. Lutheran vs. other adherents | Download needs manual step. GSS covers religion at the individual level. |
 | **Cooperative Election Study (CES)** | 60k respondents with county identifiers + gun/immigration/police attitudes | Large file. A stronger attitude source than GSS if we have time. |
-| **ANES / Pew** | More attitude data | Need registration or login. |
+| **ANES attitudes / Pew** | More attitude data (ANES is already used for Big Five, step 7) | Need registration or login. |
 | **LEHD LODES** | Who commutes into the county to work | Nice for the "outsiders" narrative, not needed for personas. |
 | **RAND state firearm ownership estimates** | State-level gun ownership for calibration | Single number. Can hand-enter. |
 | **Census decennial 1990–2020** | "How the town changed" chart | Needs a free Census API key. |
@@ -137,7 +139,14 @@ This is the "engine". Each step is a well-established technique; what we've buil
 
 6. **Sample the persona pool** (e.g. 500–1,000 people) with a fixed random seed. Every persona carries a `source_trace`: which PUMS record it came from, its weight, and the attitude cell used.
 
-7. **LLM backstory.** Turn the structured row into a short first-person life story, with occupation, family, how long they've lived here, and experiences with police, guns and courts. The structured attributes are **ground truth**: the LLM may elaborate, not contradict.
+7. **Big Five personality (optional, `pipeline/anes.py`).** If the ANES files are present:
+   - Score the TIPI: ANES codes each item 1 ("extremely poorly") to 7 ("extremely well"); the reverse-keyed item of each pair becomes 8 − x; trait = mean of the pair. Negative ANES missing codes are dropped. We store Neuroticism (the opposite of TIPI's Emotional Stability).
+   - Fit the five traits jointly: weighted (ANES post-election weights) linear regression on one-hot main effects for age band, education, party, ideology and Midwest, with a ridge penalty of `prior_strength` respondents on every level (partial pooling toward the overall mean). Sex, race/ethnicity, interview mode and survey year are fitted as controls and then held at their national average, so they never shift a resident's personality (the persona hard rule). Iowa alone is far too small; Midwest is the regional term.
+   - Draw each resident's five scores together: fitted mean + multivariate-normal residual with the fitted 5×5 residual covariance, clipped to 1–7, on its own seeded random stream (steps 1–6 are unchanged). Also store each score's percentile among US adults.
+   - Demographics explain little personality (R² ≈ 3–8% per trait), which is expected: most of the variation is the within-person draw.
+   - Without the files this step is skipped and every output is byte-identical to before.
+
+8. **LLM backstory.** Turn the structured row into a short first-person life story, with occupation, family, how long they've lived here, and experiences with police, guns and courts. The structured attributes are **ground truth**: the LLM may elaborate, not contradict.
 
 ### PUMS variables that give us the "locals vs. newcomers" axis
 | Variable | Meaning | Use |
@@ -174,6 +183,7 @@ Each step is standard practice somewhere; the novelty is chaining them per venue
 - **Attitudes are national patterns, locally calibrated.** GSS is a national sample (~1,800 Midwest respondents across 2022 and 2024), not a Storm Lake survey. A real product would add a local survey.
 - **Jury-pool reality.** Real pools come from voter and DMV lists, and exemptions and no-shows skew who actually serves. We model eligibility, not turnout.
 - **No real people.** Personas are statistical composites. Nothing identifies or profiles real residents or real venire members.
+- **Big Five is national, self-reported and short.** The TIPI has two items per trait (low reliability), was asked in 2012/2016, and is applied to 2020–2024 residents. `persuadability` from Agreeableness and low Openness is our assumption, not a validated scale.
 - **Stereotype check.** If simulated jurors vote along demographic lines exactly as the table predicts, the personas are too thin. We should measure **within-group variance**, not just between-group differences.
 
 ---
@@ -186,6 +196,8 @@ pipeline/config.py               config loader
 pipeline/fetch.py                downloads every source + manifest
 pipeline/snapshot.py             headline numbers (town vs county vs state)
 pipeline/population.py           steps 1-5: filter, rake, home location, attitudes, calibration
+pipeline/anes.py                 step 7 (optional): Big Five from ANES TIPI
+data/anes/raw/                   ANES files you download yourself (git-ignored, not redistributable)
 pipeline/validate.py             checks the pool against Census totals -> validation.md
 data/storm_lake/raw/             raw downloads + manifest.json + GSS codebooks + PUMS dictionary
 data/storm_lake/processed/       residents, segments, attitudes, areas, templates, lookups/
