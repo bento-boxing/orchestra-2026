@@ -54,3 +54,6 @@ target/
 bin/
 obj/
 *.class
+
+# --- Shareable bundles ---
+*.zip

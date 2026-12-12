@@ -1,0 +1,128 @@
+{
+  "venue": "Storm Lake, Iowa",
+  "built_at": "2026-12-12T14:30:58+00:00",
+  "seed": 42,
+  "prior_strength": 20.0,
+  "acs_release": "ACS 2024 5-year",
+  "pums_year": 2024,
+  "gss_years": [
+    2022,
+    2024
+  ],
+  "gss_respondents": 8135,
+  "templates": 7492,
+  "residents": 12514,
+  "segments": 608,
+  "party_calibration": {
+    "election_year": 2024,
+    "target_gop_two_party": 0.6684,
+    "uncalibrated_gop_two_party": 0.6318,
+    "logit_offset": 0.09
+  },
+  "input_manifest": {
+    "acs_acs2024_5yr.json": {
+      "bytes": 176917,
+      "note": "20 tables x 3 geographies (state, county, town)",
+      "retrieved_at": "2026-12-12T14:11:40+00:00",
+      "sha256": "26f4132689ddbf0ab61c2307d20900a3e50417cf12044f2874325c8f6f970e12",
+      "source": "acs_5yr_tables",
+      "url": "https://api.censusreporter.org/1.0/data/show/acs2024_5yr"
+    },
+    "county_pres_2016.csv": {
+      "bytes": 297734,
+      "note": "",
+      "retrieved_at": "2026-12-12T14:11:47+00:00",
+      "sha256": "c6f6a2079bc3b64ec32028fa5ab5ca8fcef2018878402537e942fb19c615031a",
+      "source": "county_presidential_results",
+      "url": "https://raw.githubusercontent.com/tonmcg/US_County_Level_Election_Results_08-24/master/2016_US_County_Level_Presidential_Results.csv"
+    },
+    "county_pres_2020.csv": {
+      "bytes": 347884,
+      "note": "",
+      "retrieved_at": "2026-12-12T14:11:47+00:00",
+      "sha256": "98c7412018bfaa2a9ac4fea088fd5bb4bbf1c5f2b93f524da574a2d83c25ccbe",
+      "source": "county_presidential_results",
+      "url": "https://raw.githubusercontent.com/tonmcg/US_County_Level_Election_Results_08-24/master/2020_US_County_Level_Presidential_Results.csv"
+    },
+    "county_pres_2024.csv": {
+      "bytes": 352475,
+      "note": "",
+      "retrieved_at": "2026-12-12T14:11:48+00:00",
+      "sha256": "538a8fbe2d7a20524b049dd1b3b9ec7e215c4433d99f91fbd7b0dea05270136a",
+      "source": "county_presidential_results",
+      "url": "https://raw.githubusercontent.com/tonmcg/US_County_Level_Election_Results_08-24/master/2024_US_County_Level_Presidential_Results.csv"
+    },
+    "gss_2022_subset.csv": {
+      "bytes": 833305,
+      "note": "4149 respondents; 53 vars; missing: ['natlaw', 'wtssall']",
+      "retrieved_at": "2026-12-12T14:11:50+00:00",
+      "sha256": "98bd74aaaa52c70035057b6e383e1fee8bc9aaa6239a5afb55d4ed65d874138c",
+      "source": "gss",
+      "url": "https://gss.norc.org/content/dam/gss/get-the-data/documents/stata/2022_stata.zip"
+    },
+    "gss_2024_subset.csv": {
+      "bytes": 744898,
+      "note": "3986 respondents; 51 vars; missing: ['natlaw', 'size', 'srcbelt', 'wtssall']",
+      "retrieved_at": "2026-12-12T14:11:51+00:00",
+      "sha256": "4a2cfd922f21a27140d5eba39767ad53ea8b2776a38a9923e6f77b7096324ae6",
+      "source": "gss",
+      "url": "https://gss.norc.org/content/dam/gss/get-the-data/documents/stata/2024_stata.zip"
+    },
+    "pums_2024_5yr_dictionary.csv": {
+      "bytes": 330431,
+      "note": "",
+      "retrieved_at": "2026-12-12T14:28:16+00:00",
+      "sha256": "8816ab616c9025bf6a217588d18c402ebb84ddf889d5d1bd7161a9f0c2e099ae",
+      "source": "acs_pums_dictionary",
+      "url": "https://www2.census.gov/programs-surveys/acs/tech_docs/pums/data_dict/PUMS_Data_Dictionary_2020-2024.csv"
+    },
+    "pums_2024_5yr_h_puma.csv": {
+      "bytes": 267273,
+      "note": "filtered to PUMA {2020: ['01900'], 2010: ['01900']}; 5059 rows",
+      "retrieved_at": "2026-12-12T14:11:47+00:00",
+      "sha256": "a5d75c7cb8fecc27aa23dfc8d11c032dedb109836e35042f610380fb73765919",
+      "source": "acs_pums",
+      "url": "https://www2.census.gov/programs-surveys/acs/data/pums/2024/5-Year/csv_hia.zip"
+    },
+    "pums_2024_5yr_p_puma.csv": {
+      "bytes": 928233,
+      "note": "filtered to PUMA {2020: ['01900'], 2010: ['01900']}; 9903 rows",
+      "retrieved_at": "2026-12-12T14:11:44+00:00",
+      "sha256": "52ba1bff82585086eb240da3c0c9a711715380526564441f8f033e6fafc710c0",
+      "source": "acs_pums",
+      "url": "https://www2.census.gov/programs-surveys/acs/data/pums/2024/5-Year/csv_pia.zip"
+    },
+    "qcew_2024_19000.csv": {
+      "bytes": 440660,
+      "note": "",
+      "retrieved_at": "2026-12-12T14:11:48+00:00",
+      "sha256": "dd6f5adf8b76f70c35e126f97141c0f746e3b5349837f801a29a3e217d2f830a",
+      "source": "bls_qcew",
+      "url": "https://data.bls.gov/cew/data/api/2024/a/area/19000.csv"
+    },
+    "qcew_2024_19021.csv": {
+      "bytes": 103859,
+      "note": "",
+      "retrieved_at": "2026-12-12T14:11:48+00:00",
+      "sha256": "6f90c36d0af93aab1ebba263e094c4c62086f08568bdc277272c36370f1594f7",
+      "source": "bls_qcew",
+      "url": "https://data.bls.gov/cew/data/api/2024/a/area/19021.csv"
+    },
+    "tract_to_puma_2010.txt": {
+      "bytes": 1481853,
+      "note": "",
+      "retrieved_at": "2026-12-12T14:11:38+00:00",
+      "sha256": "3874b04b00b38d4b31d41de6fa799a9587778e9ade1a6ab10b02bb03a7f5a5ec",
+      "source": "census_geography",
+      "url": "https://www2.census.gov/geo/docs/maps-data/data/rel/2010_Census_Tract_to_2010_PUMA.txt"
+    },
+    "tract_to_puma_2020.txt": {
+      "bytes": 1709076,
+      "note": "",
+      "retrieved_at": "2026-12-12T14:11:37+00:00",
+      "sha256": "5262f460b2c8dbe86b00549e916317b1791fdc595c9af72ab18f6f6a67040531",
+      "source": "census_geography",
+      "url": "https://www2.census.gov/geo/docs/maps-data/data/rel2020/2020_Census_Tract_to_2020_PUMA.txt"
+    }
+  }
+}

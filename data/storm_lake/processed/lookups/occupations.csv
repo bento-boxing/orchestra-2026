@@ -1,0 +1,362 @@
+code,label,group,residents
+0205,"MGR-Farmers, Ranchers, And Other Agricultural Managers",MGR,410
+9130,TRN-Driver/Sales Workers And Truck Drivers,TRN,363
+9620,"TRN-Laborers And Freight, Stock, And Material Movers, Hand",TRN,358
+8800,PRD-Packaging And Filling Machine Operators And Tenders,PRD,336
+4720,SAL-Cashiers,SAL,309
+6050,FFF-Other Agricultural Workers,FFF,237
+3255,MED-Registered Nurses,MED,231
+4220,CLN-Janitors And Building Cleaners,CLN,215
+2310,EDU-Elementary And Middle School Teachers,EDU,207
+7810,"PRD-Butchers And Other Meat, Poultry, And Fish Processing Workers",PRD,204
+4700,SAL-First-Line Supervisors Of Retail Sales Workers,SAL,196
+4600,PRS-Childcare Workers,PRS,192
+5740,"OFF-Secretaries And Administrative Assistants, Except Legal, Medical, And Executive",OFF,173
+8990,"PRD-Miscellaneous Production Workers, Including Equipment Operators And Tenders",PRD,163
+4020,EAT-Cooks,EAT,153
+4760,SAL-Retail Salespersons,SAL,133
+2320,EDU-Secondary School Teachers,EDU,133
+4810,SAL-Insurance Sales Agents,SAL,131
+0440,MGR-Other Managers,MGR,126
+7700,PRD-First-Line Supervisors Of Production And Operating Workers,PRD,126
+6355,CON-Electricians,CON,119
+2545,EDU-Teaching Assistants,EDU,111
+3603,HLS-Nursing Assistants,HLS,109
+5120,"OFF-Bookkeeping, Accounting, And Auditing Clerks",OFF,106
+7340,"RPR-Maintenance And Repair Workers, General",RPR,97
+4710,SAL-First-Line Supervisors Of Non-Retail Sales Workers,SAL,94
+5160,OFF-Tellers,OFF,92
+3500,MED-Licensed Practical And Licensed Vocational Nurses,MED,92
+9645,TRN-Stockers And Order Fillers,TRN,90
+5240,OFF-Customer Service Representatives,OFF,88
+6305,CON-Construction Equipment Operators,CON,83
+4230,CLN-Maids And Housekeeping Cleaners,CLN,81
+0800,FIN-Accountants And Auditors,FIN,80
+7750,PRD-Other Assemblers And Fabricators,PRD,79
+3602,HLS-Personal Care Aides,HLS,77
+7330,RPR-Industrial And Refractory Machinery Mechanics,RPR,75
+8140,"PRD-Welding, Soldering, And Brazing Workers",PRD,74
+0230,MGR-Education And Childcare Administrators,MGR,67
+4850,"SAL-Sales Representatives, Wholesale And Manufacturing",SAL,64
+0310,MGR-Food Service Managers,MGR,64
+6260,CON-Construction Laborers,CON,63
+6230,CON-Carpenters,CON,61
+5860,"OFF-Office Clerks, General",OFF,61
+4055,EAT-Fast Food And Counter Workers,EAT,60
+0120,MGR-Financial Managers,MGR,55
+4510,"PRS-Hairdressers, Hairstylists, And Cosmetologists",PRS,53
+5610,"OFF-Shipping, Receiving, And Inventory Clerks",OFF,51
+5000,OFF-First-Line Supervisors Of Office And Administrative Support Workers,OFF,48
+5400,OFF-Receptionists And Information Clerks,OFF,48
+4000,EAT-Chefs And Head Cooks,EAT,48
+4030,EAT-Food Preparation Workers,EAT,48
+5360,"OFF-Human Resources Assistants, Except Payroll And Timekeeping",OFF,47
+2205,EDU-Postsecondary Teachers,EDU,46
+2040,CMS-Clergy,CMS,46
+6442,"CON-Plumbers, Pipefitters, And Steamfitters",CON,45
+7200,RPR-Automotive Service Technicians And Mechanics,RPR,45
+0020,MGR-General And Operations Managers,MGR,45
+7855,"PRD-Food Processing Workers, All Other",PRD,43
+1108,"CMM-Computer Occupations, All Other",CMM,43
+0010,MGR-Chief Executives And Legislators,MGR,42
+2300,EDU-Preschool And Kindergarten Teachers,EDU,42
+3870,PRT-Police Officers,PRT,41
+7210,RPR-Bus And Truck Mechanics And Diesel Engine Specialists,RPR,41
+0750,"BUS-Business Operations Specialists, All Other",BUS,40
+5550,OFF-Postal Service Mail Carriers,OFF,40
+3421,MED-Pharmacy Technicians,MED,39
+0220,MGR-Construction Managers,MGR,38
+8760,PRD-Dental And Ophthalmic Laboratory Technicians And Medical Appliance Technicians,PRD,38
+2634,ENT-Graphic Designers,ENT,37
+9600,TRN-Industrial Truck And Tractor Operators,TRN,37
+8740,"PRD-Inspectors, Testers, Sorters, Samplers, And Weighers",PRD,37
+3010,MED-Dentists,MED,36
+0420,MGR-Social And Community Service Managers,MGR,36
+6200,CON-First-Line Supervisors Of Construction Trades And Extraction Workers,CON,34
+4010,EAT-First-Line Supervisors Of Food Preparation And Serving Workers,EAT,33
+9640,"TRN-Packers And Packagers, Hand",TRN,31
+1555,"ENG-Other Engineering Technologists And Technicians, Except Drafters",ENG,31
+4110,EAT-Waiters And Waitresses,EAT,30
+8030,PRD-Machinists,PRD,29
+5940,OFF-Other Office And Administrative Support Workers,OFF,29
+0350,MGR-Medical And Health Services Managers,MGR,29
+2435,EDU-Librarians And Media Collections Specialists,EDU,28
+0140,MGR-Industrial Production Managers,MGR,28
+3645,HLS-Medical Assistants,HLS,28
+2330,EDU-Special Education Teachers,EDU,27
+4251,CLN-Landscaping And Groundskeeping Workers,CLN,26
+0850,FIN-Personal Financial Advisors,FIN,26
+0630,BUS-Human Resources Workers,BUS,26
+2100,"LGL-Lawyers, And Judges, Magistrates, And Other Judicial Workers",LGL,24
+9121,"TRN-Bus Drivers, School",TRN,24
+3640,HLS-Dental Assistants,HLS,23
+8225,PRD-Other Metal Workers And Plastic Workers,PRD,23
+9920,"Unemployed, With No Work Experience In The Last 5 Years Or Earlier Or Never Worked","Unemployed, With No Work Experience In The Last 5 Years Or Earlier Or Never Worked",23
+5840,OFF-Insurance Claims And Policy Processing Clerks,OFF,23
+9122,"TRN-Bus Drivers, Transit And Intercity",TRN,21
+5310,"OFF-Interviewers, Except Eligibility And Loan",OFF,21
+2016,CMS-Social And Human Service Assistants,CMS,21
+4750,SAL-Parts Salespersons,SAL,20
+3930,PRT-Security Guards And Gambling Surveillance Officers,PRT,20
+3090,MED-Physicians,MED,19
+3300,MED-Clinical Laboratory Technologists And Technicians,MED,19
+6410,CON-Painters and Paperhangers,CON,19
+4622,PRS-Recreation Workers,PRS,19
+7000,"RPR-First-Line Supervisors Of Mechanics, Installers, And Repairers",RPR,19
+1530,ENG-Other Engineers,ENG,19
+1900,SCI-Agricultural And Food Science Technicians,SCI,19
+2360,EDU-Other Teachers and Instructors,EDU,19
+0335,MGR-Entertainment and Recreation Managers,MGR,18
+3310,MED-Dental Hygienists,MED,18
+7315,"RPR-Heating, Air Conditioning, And Refrigeration Mechanics And Installers",RPR,17
+2002,"CMS-Educational, Guidance, And Career Counselors And Advisors",CMS,17
+0705,BUS-Project Management Specialists,BUS,17
+1720,SCI-Chemists And Materials Scientists,SCI,17
+0052,MGR-Sales Managers,MGR,17
+8650,"PRD-Crushing, Grinding, Polishing, Mixing, And Blending Workers",PRD,17
+4130,EAT-Dining Room And Cafeteria Attendants And Bartender Helpers,EAT,16
+2170,"LGL-Title Examiners, Abstractors, and Searchers",LGL,16
+9610,TRN-Cleaners Of Vehicles And Equipment,TRN,16
+0910,FIN-Credit Counselors And Loan Officers,FIN,16
+3646,HLS-Medical Transcriptionists,HLS,15
+7010,"RPR-Computer, Automated Teller, And Office Machine Repairers",RPR,15
+3050,MED-Pharmacists,MED,15
+5320,"OFF-Library Assistants, Clerical",OFF,15
+3402,MED-Paramedics,MED,15
+3160,MED-Physical Therapists,MED,15
+0845,FIN-Financial And Investment Analysts,FIN,15
+2145,LGL-Paralegals And Legal Assistants,LGL,14
+2633,ENT-Floral Designers,ENT,14
+3245,MED-Other Therapists,MED,14
+5522,"OFF-Dispatchers, Except Police, Fire, And Ambulance",OFF,14
+4920,SAL-Real Estate Brokers And Sales Agents,SAL,14
+0540,"BUS-Claims Adjusters, Appraisers, Examiners, And Investigators",BUS,14
+4120,"EAT-Food Servers, Nonrestaurant",EAT,14
+3802,PRT-Correctional Officers and Jailers,PRT,14
+2025,CMS-Other Community and Social Service Specialists,CMS,14
+8620,PRD-Water And Wastewater Treatment Plant And System Operators,PRD,13
+0136,MGR-Human Resources Managers,MGR,13
+3150,MED-Occupational Therapists,MED,13
+5630,"OFF-Weighers, Measurers, Checkers, And Samplers, Recordkeeping",OFF,13
+8300,PRD-Laundry And Dry-Cleaning Workers,PRD,13
+7410,RPR-Electrical Power-Line Installers And Repairers,RPR,13
+7640,"RPR-Other Installation, Maintenance, And Repair Workers",RPR,13
+4210,"CLN-First-Line Supervisors Of Landscaping, Lawn Service, And Groundskeeping Workers",CLN,13
+2014,"CMS-Social Workers, All Other",CMS,13
+6730,CON-Highway Maintenance Workers,CON,12
+1021,CMM-Software Developers,CMM,12
+3323,MED-Radiologic Technologists And Technicians,MED,12
+4150,"EAT-Hosts And Hostesses, Restaurant, Lounge, And Coffee Shop",EAT,12
+0810,FIN-Property Appraisers and Assessors,FIN,12
+8710,PRD-Cutting Workers,PRD,12
+2722,ENT-Coaches and Scouts,ENT,12
+4200,CLN-First-Line Supervisors Of Housekeeping And Janitorial Workers,CLN,11
+5510,OFF-Couriers And Messengers,OFF,11
+2011,"CMS-Child, Family, And School Social Workers",CMS,11
+5810,OFF-Data Entry Keyers,OFF,11
+8950,PRD-Helpers--Production Workers,PRD,11
+3258,"MED-Nurse Practitioners, And Nurse Midwives",MED,11
+7720,"PRD-Electrical, Electronics, And Electromechanical Assemblers",PRD,11
+0530,"BUS-Purchasing Agents, Except Wholesale, Retail, And Farm Products",BUS,11
+3630,HLS-Massage Therapists,HLS,11
+5140,OFF-Payroll And Timekeeping Clerks,OFF,10
+3210,MED-Recreational Therapists,MED,10
+6520,CON-Sheet Metal Workers,CON,10
+4640,PRS-Residential Advisors,PRS,10
+1360,ENG-Civil Engineers,ENG,10
+5110,OFF-Billing And Posting Clerks,OFF,10
+1050,CMM-Computer Support Specialists,CMM,10
+1970,"SCI-Other Life, Physical, And Social Science Technicians",SCI,10
+0710,BUS-Management Analysts,BUS,10
+0410,"MGR-Property, Real Estate, And Community Association Managers",MGR,10
+0735,BUS-Market Research Analysts And Marketing Specialists,BUS,10
+7260,"RPR-Miscellaneous Vehicle And Mobile Equipment Mechanics, Installers, And Repairers",RPR,9
+9720,TRN-Refuse And Recyclable Material Collectors,TRN,9
+7220,RPR-Heavy Vehicle And Mobile Equipment Service Technicians And Mechanics,RPR,9
+7150,RPR-Automotive Body And Related Repairers,RPR,9
+3000,MED-Chiropractors,MED,9
+3430,MED-Dietetic Technicians And Ophthalmic Medical Technicians,MED,9
+4140,EAT-Dishwashers,EAT,9
+3960,PRT-Other Protective Service Workers,PRT,9
+9005,TRN-Supervisors Of Transportation And Material Moving Workers,TRN,9
+4400,PRS-Gambling Services Workers,PRS,9
+6515,CON-Roofers,CON,9
+7800,PRD-Bakers,PRD,8
+7905,PRD-Computer Numerically Controlled Tool Operators And Programmers,PRD,8
+1600,SCI-Agricultural And Food Scientists,SCI,8
+5540,OFF-Postal Service Clerks,OFF,8
+1105,CMM-Network And Computer Systems Administrators,CMM,8
+0160,"MGR-Transportation, Storage, And Distribution Managers",MGR,8
+0051,MGR-Marketing Managers,MGR,8
+7020,RPR-Radio And Telecommunications Equipment Installers And Repairers,RPR,8
+5300,"OFF-Hotel, Motel, And Resort Desk Clerks",OFF,8
+8255,PRD-Printing Press Operators,PRD,8
+2810,"ENT-News Analysts, Reporters, And Journalists",ENT,7
+8630,PRD-Miscellaneous Plant And System Operators,PRD,7
+0300,MGR-Architectural And Engineering Managers,MGR,7
+2555,EDU-Other Educational Instruction And Library Workers,EDU,7
+3545,MED-Miscellaneous Health Technologists and Technicians,MED,7
+2723,"ENT-Umpires, Referees, And Other Sports Officials",ENT,7
+0150,MGR-Purchasing Managers,MGR,7
+9365,TRN-Transportation Service Attendants,TRN,7
+3601,HLS-Home Health Aides,HLS,7
+4655,"PRS-Personal Care and Service Workers, All Other",PRS,7
+0110,MGR-Computer And Information Systems Managers,MGR,7
+2861,ENT-Interpreters and Translators,ENT,7
+0565,BUS-Compliance Officers,BUS,7
+0102,MGR-Facilities Managers,MGR,7
+4840,"SAL-Sales Representatives Of Services, Except Advertising, Insurance, Financial Services, And Travel",SAL,7
+2350,EDU-Tutors,EDU,7
+4965,"SAL-Sales And Related Workers, All Other",SAL,6
+4350,PRS-Animal Caretakers,PRS,6
+3250,MED-Veterinarians,MED,6
+4040,EAT-Bartenders,EAT,6
+6005,"FFF-First-Line Supervisors Of Farming, Fishing, And Forestry Workers",FFF,6
+2640,ENT-Other Designers,ENT,6
+3515,MED-Medical Records Specialists,MED,6
+9150,"TRN-Motor Vehicle Operators, All Other",TRN,6
+1825,SCI-Other Psychologists,SCI,6
+8810,PRD-Painting Workers,PRD,6
+3655,HLS-Other Healthcare Support Workers,HLS,5
+1430,"ENG-Industrial Engineers, Including Health And Safety",ENG,5
+3423,MED-Surgical Technologists,MED,5
+0860,FIN-Insurance Underwriters,FIN,5
+4950,"SAL-Door-To-Door Sales Workers, News And Street Vendors, And Related Workers",SAL,5
+7420,RPR-Telecommunications Line Installers And Repairers,RPR,5
+2006,"CMS-Counselors, All Other",CMS,5
+2600,ENT-Artists And Related Workers,ENT,5
+3256,MED-Nurse Anesthetists,MED,5
+2825,ENT-Public Relations Specialists,ENT,5
+0820,FIN-Budget Analysts,FIN,5
+5521,OFF-Public Safety Telecommunicators,OFF,5
+6250,"CON-Cement Masons, Concrete Finishers, And Terrazzo Workers",CON,5
+3230,MED-Speech-Language Pathologists,MED,5
+3648,HLS-Veterinary Assistants And Laboratory Animal Caretakers,HLS,5
+3710,PRT-First-Line Supervisors Of Police And Detectives,PRT,5
+0700,BUS-Logisticians,BUS,5
+1420,ENG-Environmental Engineers,ENG,5
+6220,"CON-Brickmasons, Blockmasons, Stonemasons, And Reinforcing Iron And Rebar Workers",CON,5
+7840,PRD-Food Batchmakers,PRD,5
+3520,"MED-Opticians, Dispensing",MED,4
+2910,ENT-Photographers,ENT,4
+2752,ENT-Musicians and Singers,ENT,4
+5720,OFF-Legal Secretaries and Administrative Assistants,OFF,4
+5850,"OFF-Mail Clerks And Mail Machine Operators, Except Postal Service",OFF,4
+7360,RPR-Millwrights,RPR,4
+3910,PRT-Private Detectives And Investigators,PRT,4
+7350,"RPR-Maintenance Workers, Machinery",RPR,4
+2015,CMS-Probation Officers And Correctional Treatment Specialists,CMS,4
+8555,PRD-Other Woodworkers,PRD,4
+7320,RPR-Home Appliance Repairers,RPR,4
+7120,RPR-Audiovisual Equipment Installers And Repairers,RPR,4
+1910,SCI-Biological Technicians,SCI,4
+1640,SCI-Conservation Scientists And Foresters,SCI,3
+6660,CON-Construction And Building Inspectors,CON,3
+4930,SAL-Sales Engineers,SAL,3
+5820,OFF-Word Processors And Typists,OFF,3
+6240,"CON-Carpet, Floor, And Tile Installers And Finishers",CON,3
+5100,OFF-Bill And Account Collectors,OFF,3
+4820,"SAL-Securities, Commodities, And Financial Services Sales Agents",SAL,3
+2001,CMS-Substance Abuse And Behavioral Disorder Counselors,CMS,3
+4940,SAL-Telemarketers,SAL,3
+1006,CMM-Computer Systems Analysts,CMM,3
+1560,ENG-Surveying And Mapping Technicians,ENG,3
+1310,"ENG-Surveyors, Cartographers, And Photogrammetrists",ENG,3
+1800,SCI-Economists,SCI,3
+1545,ENG-Other Drafters,ENG,3
+9142,TRN-Taxi Drivers,TRN,3
+3424,MED-Veterinary Technologists and Technicians,MED,3
+6330,"CON-Drywall Installers, Ceiling Tile Installers, And Tapers",CON,3
+3422,MED-Psychiatric Technicians,MED,3
+2862,ENT-Court Reporters and Simultaneous Captioners,ENT,3
+6740,CON-Rail-Track Laying And Maintenance Equipment Operators,CON,3
+3649,HLS-Phlebotomists,HLS,3
+3330,MED-Nuclear Medicine Technologists and Medical Dosimetrists,MED,3
+1745,"SCI-Environmental Scientists And Specialists, Including Health",SCI,3
+2400,"EDU-Archivists, Curators, And Museum Technicians",EDU,3
+0520,"BUS-Wholesale And Retail Buyers, Except Farm Products",BUS,3
+1460,ENG-Mechanical Engineers,ENG,2
+1920,SCI-Chemical Technicians,SCI,2
+1007,CMM-Information Security Analysts,CMM,2
+2631,ENT-Commercial And Industrial Designers,ENT,2
+7510,"RPR-Coin, Vending, And Amusement Machine Servicers And Repairers",RPR,2
+0060,MGR-Public Relations And Fundraising Managers,MGR,2
+7130,RPR-Security And Fire Alarm Systems Installers,RPR,2
+8320,PRD-Sewing Machine Operators,PRD,2
+3401,MED-Emergency Medical Technicians,MED,2
+4420,"PRS-Ushers, Lobby Attendants, And Ticket Takers",PRS,2
+1610,SCI-Biological Scientists,SCI,2
+7950,"PRD-Cutting, Punching, And Press Machine Setters, Operators, And Tenders, Metal And Plastic",PRD,2
+4340,PRS-Animal Trainers,PRS,2
+3550,MED-Other Healthcare Practitioners and Technical Occupations,MED,2
+8610,PRD-Stationary Engineers And Boiler Operators,PRD,2
+3647,HLS-Pharmacy Aides,HLS,2
+8830,PRD-Photographic Process Workers And Processing Machine Operators,PRD,2
+0510,"BUS-Buyers And Purchasing Agents, Farm Products",BUS,2
+2740,ENT-Dancers And Choreographers,ENT,2
+2635,ENT-Interior Designers,ENT,2
+8500,PRD-Cabinetmakers And Bench Carpenters,PRD,2
+8130,PRD-Tool And Die Makers,PRD,2
+5220,"OFF-Court, Municipal, And License Clerks",OFF,2
+7430,RPR-Precision Instrument And Equipment Repairers,RPR,2
+7730,PRD-Engine And Other Machine Assemblers,PRD,2
+8350,"PRD-Tailors, Dressmakers, And Sewers",PRD,2
+0040,MGR-Advertising And Promotions Managers,MGR,2
+5600,"OFF-Production, Planning, And Expediting Clerks",OFF,2
+6010,FFF-Agricultural Inspectors,FFF,2
+6825,EXT-Surface Mining Machine Operators And Earth Drillers,EXT,2
+4522,PRS-Skincare Specialists,PRS,2
+2004,CMS-Mental Health Counselors,CMS,2
+5420,OFF-Other Information And Records Clerks,OFF,2
+3700,PRT-First-Line Supervisors Of Correctional Officers,PRT,2
+8600,"PRD-Power Plant Operators, Distributors, And Dispatchers",PRD,2
+3030,MED-Dietitians And Nutritionists,MED,2
+1220,CMM-Operations Research Analysts,CMM,2
+3620,HLS-Physical Therapist Assistants And Aides,HLS,2
+6950,EXT-Other Extraction Workers,EXT,2
+7560,RPR-Riggers,RPR,2
+1410,ENG-Electrical And Electronics Engineers,ENG,1
+8256,PRD-Print Binding And Finishing Workers,PRD,1
+5500,OFF-Cargo And Freight Agents,OFF,1
+3946,PRT-School Bus Monitors,PRT,1
+5260,OFF-File Clerks,OFF,1
+9210,TRN-Locomotive Engineers And Operators,TRN,1
+5165,OFF-Other Financial Clerks,OFF,1
+6130,FFF-Logging Workers,FFF,1
+4800,SAL-Advertising Sales Agents,SAL,1
+4621,PRS-Exercise Trainers And Group Fitness Instructors,PRS,1
+9830,"MIL-Military, Rank Not Specified",MIL,1
+8730,"PRD-Furnace, Kiln, Oven, Drier, And Kettle Operators And Tenders",PRD,1
+1240,CMM-Other Mathematical Science Occupations,CMM,1
+6400,CON-Insulation Workers,CON,1
+4465,"PRS-Morticians, Undertakers, And Funeral Arrangers",PRS,1
+1350,ENG-Chemical Engineers,ENG,1
+3940,PRT-Crossing Guards And Flaggers,PRT,1
+0340,MGR-Lodging Managers,MGR,1
+1032,CMM-Web And Digital Interface Designers,CMM,1
+3610,HLS-Occupational Therapy Assistants And Aides,HLS,1
+0650,BUS-Training And Development Specialists,BUS,1
+2755,"ENT-Disc Jockeys, Except Radio",ENT,1
+5710,OFF-Executive Secretaries And Executive Administrative Assistants,OFF,1
+3140,MED-Audiologists,MED,1
+6040,"FFF-Graders And Sorters, Agricultural Products",FFF,1
+4255,CLN-Other Grounds Maintenance Workers,CLN,1
+9510,TRN-Crane And Tower Operators,TRN,1
+8750,PRD-Jewelers And Precious Stone And Metal Workers,PRD,1
+1031,CMM-Web Developers,CMM,1
+1822,SCI-School Psychologists,SCI,1
+5410,OFF-Reservation And Transportation Ticket Agents And Travel Clerks,OFF,1
+9570,"TRN-Conveyor, Dredge, And Hoist and Winch Operators",TRN,1
+1980,SCI-Occupational Health And Safety Specialists and Technicians,SCI,1
+0725,"BUS-Meeting, Convention, And Event Planners",BUS,1
+9141,TRN-Shuttle Drivers And Chauffeurs,TRN,1
+5560,"OFF-Postal Service Mail Sorters, Processors, And Processing Machine Operators",OFF,1
+8640,"PRD-Chemical Processing Machine Setters, Operators, And Tenders",PRD,1
+4252,CLN-Tree Trimmers and Pruners,CLN,1
+4461,"PRS-Embalmers, Crematory Operators And Funeral Attendants",PRS,1
+6441,CON-Pipelayers,CON,1
+2050,"CMS-Directors, Religious Activities And Education",CMS,1
+0940,FIN-Tax Preparers,FIN,1
+1106,CMM-Computer Network Architects,CMM,1
+2751,ENT-Music Directors and Composers,ENT,1
+9240,TRN-Railroad Conductors And Yardmasters,TRN,1

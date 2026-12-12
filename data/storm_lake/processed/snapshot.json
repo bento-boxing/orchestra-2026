@@ -1,0 +1,164 @@
+{
+  "venue": "Storm Lake, Iowa",
+  "acs_release": {
+    "id": "acs2024_5yr",
+    "name": "ACS 2024 5-year",
+    "years": "2020-2024"
+  },
+  "geographies": {
+    "town": "Storm Lake, IA",
+    "county": "Buena Vista County, IA",
+    "state": "Iowa"
+  },
+  "compare": {
+    "town": {
+      "population": 11428,
+      "adults_18plus": 8345,
+      "jury_eligible_cvap": 6195,
+      "pct_adults_jury_eligible": 74.2,
+      "pct_adults_noncitizen": 25.8,
+      "pct_hispanic_population": 43.5,
+      "pct_hispanic_adults": 38.3,
+      "pct_hispanic_jury_pool": 30.5,
+      "pct_white_nonhispanic_jury_pool": 54.2,
+      "pct_foreign_born": 30.3,
+      "pct_born_in_state": 46.7,
+      "pct_employed_in_manufacturing": 42.3,
+      "pct_households_living_alone": 27.0,
+      "pct_veterans_18plus": 2.4,
+      "pct_speak_non_english_at_home": 53.3,
+      "median_household_income": 62765
+    },
+    "county": {
+      "population": 20753,
+      "adults_18plus": 15234,
+      "jury_eligible_cvap": 12514,
+      "pct_adults_jury_eligible": 82.1,
+      "pct_adults_noncitizen": 17.9,
+      "pct_hispanic_population": 29.4,
+      "pct_hispanic_adults": 25.3,
+      "pct_hispanic_jury_pool": 18.7,
+      "pct_white_nonhispanic_jury_pool": 71.0,
+      "pct_foreign_born": 21.3,
+      "pct_born_in_state": 58.4,
+      "pct_employed_in_manufacturing": 32.4,
+      "pct_households_living_alone": 26.5,
+      "pct_veterans_18plus": 4.1,
+      "pct_speak_non_english_at_home": 36.5,
+      "median_household_income": 71719
+    },
+    "state": {
+      "population": 3210507,
+      "adults_18plus": 2475492,
+      "jury_eligible_cvap": 2381746,
+      "pct_adults_jury_eligible": 96.2,
+      "pct_adults_noncitizen": 3.8,
+      "pct_hispanic_population": 7.3,
+      "pct_hispanic_adults": 6.0,
+      "pct_hispanic_jury_pool": 4.4,
+      "pct_white_nonhispanic_jury_pool": 87.9,
+      "pct_foreign_born": 5.9,
+      "pct_born_in_state": 69.6,
+      "pct_employed_in_manufacturing": 14.7,
+      "pct_households_living_alone": 30.9,
+      "pct_veterans_18plus": 6.5,
+      "pct_speak_non_english_at_home": 9.1,
+      "median_household_income": 75059
+    }
+  },
+  "town_foreign_born_by_arrival": {
+    "before 1990": 679,
+    "1990-1999": 669,
+    "2000-2009": 1120,
+    "2010 or later": 997
+  },
+  "county_top_countries_of_birth": [
+    [
+      "Mexico",
+      1788
+    ],
+    [
+      "Laos",
+      445
+    ],
+    [
+      "Cuba",
+      399
+    ],
+    [
+      "Thailand",
+      265
+    ],
+    [
+      "Burma (Myanmar)",
+      261
+    ],
+    [
+      "Micronesia",
+      237
+    ]
+  ],
+  "county_top_ancestries": [
+    [
+      "German",
+      4910
+    ],
+    [
+      "Irish",
+      1295
+    ],
+    [
+      "English",
+      1037
+    ],
+    [
+      "Swedish",
+      765
+    ],
+    [
+      "Norwegian",
+      693
+    ],
+    [
+      "American",
+      464
+    ]
+  ],
+  "county_presidential": [
+    {
+      "year": 2016,
+      "gop_pct": 59.8,
+      "dem_pct": 34.9,
+      "total_votes": 8179.0
+    },
+    {
+      "year": 2020,
+      "gop_pct": 61.9,
+      "dem_pct": 36.3,
+      "total_votes": 8167.0
+    },
+    {
+      "year": 2024,
+      "gop_pct": 66.0,
+      "dem_pct": 32.8,
+      "total_votes": 7516.0
+    }
+  ],
+  "county_economy_qcew": {
+    "private_jobs": 8874,
+    "manufacturing_jobs": 3630,
+    "pct_private_jobs_manufacturing": 40.9,
+    "meatpacking_establishments": 3,
+    "meatpacking_establishment_location_quotient": 12.64,
+    "note": "Meatpacking employment is suppressed by BLS for confidentiality; location quotient = how many times more concentrated than the US average (by establishments)."
+  },
+  "pums_region": {
+    "person_records_in_puma": 9903,
+    "adult_records": 7951,
+    "meatpacking_worker_records": 196,
+    "pct_meatpacking_workers_jury_eligible": 70.1,
+    "pct_meatpacking_workers_hispanic": 55.1,
+    "pct_jury_eligible_born_in_state": 74.6,
+    "note": "PUMA 01900 covers 10 NW Iowa counties; used for joint distributions, not county totals."
+  }
+}

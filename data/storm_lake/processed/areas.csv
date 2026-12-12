@@ -1,0 +1,5 @@
+area_id,name,level,parent_id,acs_geoid,jury_pool_size,synthetic_residents
+iowa,Iowa,state,,04000US19,,0
+buena_vista_county,Buena Vista County,county,iowa,05000US19021,12514,12514
+storm_lake,Storm Lake (city),town,buena_vista_county,16000US1975630,6195,6195
+rural_buena_vista,Rest of Buena Vista County,county_remainder,buena_vista_county,,6319,6319

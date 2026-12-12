@@ -1,0 +1,35 @@
+# Venue config. To run the engine for another town, copy this file and change the codes.
+# Codes: https://www.census.gov/library/reference/code-lists/ansi.html
+
+[venue]
+name = "Storm Lake, Iowa"
+county_name = "Buena Vista County"
+state_fips = "19"
+state_abbr = "ia"
+county_fips = "021"   # Buena Vista County: jury pool is drawn county-wide
+place_fips = "75630"  # Storm Lake city
+
+[census]
+acs_release = "acs2024_5yr"  # ACS 2020-2024 5-year estimates
+pums_year = 2024             # ACS PUMS 5-year microdata
+# PUMA = smallest geography with microdata. Looked up from the Census
+# tract-to-PUMA relationship files at fetch time; listed here for reference:
+# 2020 PUMA 01900 (10 NW Iowa counties incl. Buena Vista), 2010 PUMA 01900.
+
+[elections]
+years = [2016, 2020, 2024]
+
+[economy]
+qcew_year = 2024
+
+[attitudes]
+gss_years = [2022, 2024]
+
+[population]
+seed = 42             # every random draw is seeded: same config -> same population
+prior_strength = 20   # attitude model: how strongly small groups are pulled toward larger ones
+
+[jury]
+min_age = 18
+citizens_only = true
+jury_size = 12
