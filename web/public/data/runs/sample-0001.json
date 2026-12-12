@@ -1,0 +1,1056 @@
+{
+ "run_id": "sample-0001",
+ "source": "sample",
+ "case_id": "night-knock",
+ "jury_index": 6608,
+ "argument_order": [
+  "P2",
+  "P1",
+  "D1",
+  "D2",
+  "P4"
+ ],
+ "outcome": {
+  "verdict": "hung",
+  "split": "10 manslaughter, 2 not guilty"
+ },
+ "events": [
+  {
+   "i": 0,
+   "kind": "phase",
+   "label": "Gut reaction",
+   "text": "Each juror reads the neutral case packet.",
+   "leanings": [
+    -60,
+    -57,
+    -24,
+    -27,
+    -25,
+    46,
+    21,
+    33,
+    -9,
+    31,
+    13,
+    39
+   ]
+  },
+  {
+   "i": 1,
+   "kind": "phase",
+   "leanings": [
+    -60,
+    -57,
+    -24,
+    -27,
+    -25,
+    46,
+    21,
+    33,
+    -9,
+    31,
+    13,
+    39
+   ],
+   "shifts": [],
+   "label": "Opening statements"
+  },
+  {
+   "i": 2,
+   "kind": "argument",
+   "leanings": [
+    -56,
+    -37,
+    -16,
+    -25,
+    -20,
+    52,
+    29,
+    39,
+    -3,
+    36,
+    23,
+    45
+   ],
+   "shifts": [
+    {
+     "seat": 1,
+     "delta": 4
+    },
+    {
+     "seat": 2,
+     "delta": 20
+    },
+    {
+     "seat": 3,
+     "delta": 8
+    },
+    {
+     "seat": 4,
+     "delta": 2
+    },
+    {
+     "seat": 5,
+     "delta": 5
+    },
+    {
+     "seat": 6,
+     "delta": 6
+    },
+    {
+     "seat": 7,
+     "delta": 8
+    },
+    {
+     "seat": 8,
+     "delta": 6
+    },
+    {
+     "seat": 9,
+     "delta": 6
+    },
+    {
+     "seat": 10,
+     "delta": 5
+    },
+    {
+     "seat": 11,
+     "delta": 10
+    },
+    {
+     "seat": 12,
+     "delta": 6
+    }
+   ],
+   "argument": "P2",
+   "side": "prosecution",
+   "title": "A stranded kid asking for help",
+   "cites": [
+    "E5",
+    "E6",
+    "E10",
+    "E11"
+   ]
+  },
+  {
+   "i": 3,
+   "kind": "argument",
+   "leanings": [
+    -54,
+    -34,
+    -10,
+    -25,
+    -8,
+    52,
+    29,
+    45,
+    11,
+    46,
+    28,
+    49
+   ],
+   "shifts": [
+    {
+     "seat": 1,
+     "delta": 2
+    },
+    {
+     "seat": 2,
+     "delta": 3
+    },
+    {
+     "seat": 3,
+     "delta": 6
+    },
+    {
+     "seat": 5,
+     "delta": 12
+    },
+    {
+     "seat": 8,
+     "delta": 6
+    },
+    {
+     "seat": 9,
+     "delta": 14
+    },
+    {
+     "seat": 10,
+     "delta": 10
+    },
+    {
+     "seat": 11,
+     "delta": 5
+    },
+    {
+     "seat": 12,
+     "delta": 4
+    }
+   ],
+   "argument": "P1",
+   "side": "prosecution",
+   "title": "The locked door",
+   "cites": [
+    "E2",
+    "F1"
+   ]
+  },
+  {
+   "i": 4,
+   "kind": "argument",
+   "leanings": [
+    -64,
+    -38,
+    -18,
+    -37,
+    -12,
+    51,
+    15,
+    43,
+    1,
+    43,
+    22,
+    46
+   ],
+   "shifts": [
+    {
+     "seat": 1,
+     "delta": -10
+    },
+    {
+     "seat": 2,
+     "delta": -4
+    },
+    {
+     "seat": 3,
+     "delta": -8
+    },
+    {
+     "seat": 4,
+     "delta": -12
+    },
+    {
+     "seat": 5,
+     "delta": -4
+    },
+    {
+     "seat": 6,
+     "delta": -1
+    },
+    {
+     "seat": 7,
+     "delta": -14
+    },
+    {
+     "seat": 8,
+     "delta": -2
+    },
+    {
+     "seat": 9,
+     "delta": -10
+    },
+    {
+     "seat": 10,
+     "delta": -3
+    },
+    {
+     "seat": 11,
+     "delta": -6
+    },
+    {
+     "seat": 12,
+     "delta": -3
+    }
+   ],
+   "argument": "D1",
+   "side": "defense",
+   "title": "Alone in the dark",
+   "cites": [
+    "W8",
+    "W9",
+    "F5"
+   ]
+  },
+  {
+   "i": 5,
+   "kind": "argument",
+   "leanings": [
+    -70,
+    -42,
+    -21,
+    -45,
+    -10,
+    53,
+    12,
+    44,
+    -5,
+    43,
+    18,
+    46
+   ],
+   "shifts": [
+    {
+     "seat": 1,
+     "delta": -6
+    },
+    {
+     "seat": 2,
+     "delta": -4
+    },
+    {
+     "seat": 3,
+     "delta": -3
+    },
+    {
+     "seat": 4,
+     "delta": -8
+    },
+    {
+     "seat": 5,
+     "delta": 2
+    },
+    {
+     "seat": 6,
+     "delta": 2
+    },
+    {
+     "seat": 7,
+     "delta": -3
+    },
+    {
+     "seat": 8,
+     "delta": 1
+    },
+    {
+     "seat": 9,
+     "delta": -6
+    },
+    {
+     "seat": 11,
+     "delta": -4
+    }
+   ],
+   "argument": "D2",
+   "side": "defense",
+   "title": "The doorknob",
+   "cites": [
+    "F1"
+   ]
+  },
+  {
+   "i": 6,
+   "kind": "argument",
+   "leanings": [
+    -74,
+    -45,
+    -19,
+    -51,
+    -7,
+    58,
+    16,
+    50,
+    -3,
+    47,
+    21,
+    54
+   ],
+   "shifts": [
+    {
+     "seat": 1,
+     "delta": -4
+    },
+    {
+     "seat": 2,
+     "delta": -3
+    },
+    {
+     "seat": 3,
+     "delta": 2
+    },
+    {
+     "seat": 4,
+     "delta": -6
+    },
+    {
+     "seat": 5,
+     "delta": 3
+    },
+    {
+     "seat": 6,
+     "delta": 5
+    },
+    {
+     "seat": 7,
+     "delta": 4
+    },
+    {
+     "seat": 8,
+     "delta": 6
+    },
+    {
+     "seat": 9,
+     "delta": 2
+    },
+    {
+     "seat": 10,
+     "delta": 4
+    },
+    {
+     "seat": 11,
+     "delta": 3
+    },
+    {
+     "seat": 12,
+     "delta": 8
+    }
+   ],
+   "argument": "P4",
+   "side": "prosecution",
+   "title": "He said he would do it",
+   "cites": [
+    "E9",
+    "W5"
+   ]
+  },
+  {
+   "i": 7,
+   "kind": "phase",
+   "leanings": [
+    -74,
+    -45,
+    -19,
+    -51,
+    -7,
+    58,
+    16,
+    50,
+    -3,
+    47,
+    21,
+    54
+   ],
+   "shifts": [],
+   "label": "Deliberation"
+  },
+  {
+   "i": 8,
+   "kind": "turn",
+   "leanings": [
+    -74,
+    -45,
+    -19,
+    -51,
+    -7,
+    58,
+    16,
+    50,
+    0,
+    47,
+    21,
+    54
+   ],
+   "shifts": [
+    {
+     "seat": 9,
+     "delta": 3
+    }
+   ],
+   "seat": 5,
+   "speaker": "Nate Olson",
+   "text": "Let's start where the instructions start. It comes down to whether it was reasonable for him to think someone was forcing their way in. The door was deadbolted and there isn't a scratch on it. That's what I keep coming back to.",
+   "cites": [
+    "P1",
+    "E2"
+   ]
+  },
+  {
+   "i": 9,
+   "kind": "turn",
+   "leanings": [
+    -74,
+    -47,
+    -19,
+    -54,
+    -7,
+    58,
+    16,
+    50,
+    0,
+    47,
+    21,
+    54
+   ],
+   "shifts": [
+    {
+     "seat": 4,
+     "delta": -3
+    },
+    {
+     "seat": 2,
+     "delta": -2
+    }
+   ],
+   "seat": 1,
+   "speaker": "Kathy Wagner",
+   "text": "I've lived out past the county line for sixty years. At two in the morning nobody knocks. Pounding on your door in a blizzard, you don't stop to think about scratches.",
+   "cites": [
+    "D1"
+   ]
+  },
+  {
+   "i": 10,
+   "kind": "turn",
+   "leanings": [
+    -74,
+    -37,
+    -16,
+    -54,
+    -7,
+    58,
+    16,
+    50,
+    0,
+    47,
+    25,
+    54
+   ],
+   "shifts": [
+    {
+     "seat": 2,
+     "delta": 10
+    },
+    {
+     "seat": 3,
+     "delta": 3
+    },
+    {
+     "seat": 11,
+     "delta": 4
+    }
+   ],
+   "seat": 6,
+   "speaker": "Óscar Rojas",
+   "text": "I work nights at the plant. If my car went in the ditch out there, I'd walk to the first light I saw too. He texted 'gonna find a house'. He was looking for help.",
+   "cites": [
+    "P2",
+    "E6"
+   ]
+  },
+  {
+   "i": 11,
+   "kind": "turn",
+   "leanings": [
+    -77,
+    -37,
+    -16,
+    -54,
+    -7,
+    58,
+    16,
+    50,
+    -4,
+    47,
+    25,
+    54
+   ],
+   "shifts": [
+    {
+     "seat": 1,
+     "delta": -3
+    },
+    {
+     "seat": 9,
+     "delta": -4
+    }
+   ],
+   "seat": 4,
+   "speaker": "Wayne Hansen",
+   "text": "Then why go round to the window first? If I'm asking for help I knock and I wait. Walking around the house is what the guys who hit those farms in December did.",
+   "cites": [
+    "D5",
+    "D4"
+   ]
+  },
+  {
+   "i": 12,
+   "kind": "turn",
+   "leanings": [
+    -77,
+    -37,
+    -16,
+    -54,
+    -7,
+    58,
+    16,
+    50,
+    -1,
+    47,
+    25,
+    56
+   ],
+   "shifts": [
+    {
+     "seat": 9,
+     "delta": 3
+    },
+    {
+     "seat": 12,
+     "delta": 2
+    }
+   ],
+   "seat": 11,
+   "speaker": "Karla Navarro",
+   "text": "Because nobody answered. You check if anyone's awake. The kitchen light was on, so he went to look. I'd have done the same.",
+   "cites": [
+    "F2",
+    "E11"
+   ]
+  },
+  {
+   "i": 13,
+   "kind": "turn",
+   "leanings": [
+    -72,
+    -13,
+    -12,
+    -54,
+    -7,
+    58,
+    16,
+    50,
+    -1,
+    47,
+    25,
+    56
+   ],
+   "shifts": [
+    {
+     "seat": 2,
+     "delta": 24
+    },
+    {
+     "seat": 1,
+     "delta": 5
+    },
+    {
+     "seat": 3,
+     "delta": 4
+    }
+   ],
+   "seat": 2,
+   "speaker": "Brenda Schroeder",
+   "text": "I keep thinking about my grandson. He drives those gravel roads to Alta. If he went in the ditch and somebody shot him through a door... I'm not saying Dale's a murderer. But that boy didn't deserve it.",
+   "cites": [
+    "P2"
+   ]
+  },
+  {
+   "i": 14,
+   "kind": "turn",
+   "leanings": [
+    -72,
+    -9,
+    -12,
+    -54,
+    -7,
+    58,
+    22,
+    50,
+    3,
+    47,
+    25,
+    56
+   ],
+   "shifts": [
+    {
+     "seat": 7,
+     "delta": 6
+    },
+    {
+     "seat": 9,
+     "delta": 4
+    },
+    {
+     "seat": 2,
+     "delta": 4
+    }
+   ],
+   "seat": 7,
+   "speaker": "Grace Johnson",
+   "text": "I live alone too. Since my husband passed I sleep with the hall light on, so I understand being scared. But scared isn't the same thing as reasonable.",
+   "cites": [
+    "D1",
+    "P5"
+   ]
+  },
+  {
+   "i": 15,
+   "kind": "turn",
+   "leanings": [
+    -72,
+    -5,
+    2,
+    -51,
+    -7,
+    58,
+    22,
+    50,
+    3,
+    47,
+    25,
+    56
+   ],
+   "shifts": [
+    {
+     "seat": 3,
+     "delta": 14
+    },
+    {
+     "seat": 4,
+     "delta": 3
+    },
+    {
+     "seat": 2,
+     "delta": 4
+    }
+   ],
+   "seat": 3,
+   "speaker": "Doug Vogel",
+   "text": "He called 911 and he warned him, I'll give him that. Deputies were on the way. If he'd stayed back from that door for twenty minutes, that boy is alive.",
+   "cites": [
+    "D3",
+    "P5"
+   ]
+  },
+  {
+   "i": 16,
+   "kind": "turn",
+   "leanings": [
+    -74,
+    -5,
+    2,
+    -51,
+    -7,
+    58,
+    22,
+    50,
+    3,
+    47,
+    22,
+    56
+   ],
+   "shifts": [
+    {
+     "seat": 1,
+     "delta": -2
+    },
+    {
+     "seat": 11,
+     "delta": -3
+    }
+   ],
+   "seat": 4,
+   "speaker": "Wayne Hansen",
+   "text": "Twenty minutes is a long time when someone's trying your knob. The law says he doesn't have to wait and find out.",
+   "cites": [
+    "D8",
+    "D2"
+   ]
+  },
+  {
+   "i": 17,
+   "kind": "turn",
+   "leanings": [
+    -74,
+    -5,
+    2,
+    -47,
+    -7,
+    58,
+    22,
+    50,
+    9,
+    47,
+    22,
+    56
+   ],
+   "shifts": [
+    {
+     "seat": 9,
+     "delta": 6
+    },
+    {
+     "seat": 4,
+     "delta": 4
+    }
+   ],
+   "seat": 10,
+   "speaker": "Marcus Williams",
+   "text": "We don't know anyone tried the knob. That's only his word. The marks on the knob are from gloves, and Mateo had work gloves on because it was four degrees out.",
+   "cites": [
+    "F1",
+    "E2",
+    "E5"
+   ]
+  },
+  {
+   "i": 18,
+   "kind": "turn",
+   "leanings": [
+    -74,
+    -5,
+    2,
+    -47,
+    1,
+    58,
+    22,
+    53,
+    9,
+    47,
+    22,
+    56
+   ],
+   "shifts": [
+    {
+     "seat": 5,
+     "delta": 8
+    },
+    {
+     "seat": 8,
+     "delta": 3
+    }
+   ],
+   "seat": 12,
+   "speaker": "Ashley Meyer",
+   "text": "And he never turned on a light. Not one. He had time to call and time to shout, but not to look out the window.",
+   "cites": [
+    "P3"
+   ]
+  },
+  {
+   "i": 19,
+   "kind": "turn",
+   "leanings": [
+    -74,
+    -5,
+    2,
+    -47,
+    1,
+    46,
+    22,
+    47,
+    9,
+    47,
+    22,
+    46
+   ],
+   "shifts": [
+    {
+     "seat": 6,
+     "delta": -12
+    },
+    {
+     "seat": 12,
+     "delta": -10
+    },
+    {
+     "seat": 8,
+     "delta": -6
+    }
+   ],
+   "seat": 1,
+   "speaker": "Kathy Wagner",
+   "text": "I don't think it's murder. Murder is when you mean to. That man was terrified, you can hear it on the tape.",
+   "cites": [
+    "D7",
+    "E1"
+   ]
+  },
+  {
+   "i": 20,
+   "kind": "turn",
+   "leanings": [
+    -74,
+    1,
+    5,
+    -47,
+    1,
+    46,
+    24,
+    47,
+    13,
+    47,
+    22,
+    46
+   ],
+   "shifts": [
+    {
+     "seat": 2,
+     "delta": 6
+    },
+    {
+     "seat": 3,
+     "delta": 3
+    },
+    {
+     "seat": 9,
+     "delta": 4
+    },
+    {
+     "seat": 7,
+     "delta": 2
+    }
+   ],
+   "seat": 8,
+   "speaker": "Miguel Castillo",
+   "text": "Maybe not murder. But firing blind through a door at chest height? That's reckless. That's the manslaughter instruction word for word.",
+   "cites": [
+    "P3",
+    "E2"
+   ]
+  },
+  {
+   "i": 21,
+   "kind": "turn",
+   "leanings": [
+    -74,
+    9,
+    5,
+    -47,
+    1,
+    46,
+    24,
+    47,
+    13,
+    47,
+    22,
+    46
+   ],
+   "shifts": [
+    {
+     "seat": 2,
+     "delta": 8
+    }
+   ],
+   "seat": 2,
+   "speaker": "Brenda Schroeder",
+   "text": "Reckless. Yes. I can say that much.",
+   "cites": [
+    "P3"
+   ]
+  },
+  {
+   "i": 22,
+   "kind": "turn",
+   "leanings": [
+    -74,
+    9,
+    5,
+    -47,
+    1,
+    46,
+    24,
+    47,
+    16,
+    47,
+    22,
+    46
+   ],
+   "shifts": [
+    {
+     "seat": 9,
+     "delta": 3
+    }
+   ],
+   "seat": 9,
+   "speaker": "Taylor Kruse",
+   "text": "I was leaning his way when we sat down. I'm at manslaughter now. Fear explains it. It doesn't excuse firing without looking.",
+   "cites": [
+    "P3"
+   ]
+  },
+  {
+   "i": 23,
+   "kind": "turn",
+   "leanings": [
+    -74,
+    9,
+    5,
+    -47,
+    1,
+    46,
+    24,
+    47,
+    16,
+    47,
+    22,
+    46
+   ],
+   "shifts": [],
+   "seat": 4,
+   "speaker": "Wayne Hansen",
+   "text": "I can't get there. Alone, someone pounding, won't answer when you say you're armed. I'd have done the same thing.",
+   "cites": [
+    "D3",
+    "D1"
+   ]
+  },
+  {
+   "i": 24,
+   "kind": "turn",
+   "leanings": [
+    -74,
+    9,
+    5,
+    -47,
+    1,
+    46,
+    24,
+    47,
+    16,
+    47,
+    22,
+    46
+   ],
+   "shifts": [],
+   "seat": 1,
+   "speaker": "Kathy Wagner",
+   "text": "I'm with Wayne.",
+   "cites": []
+  },
+  {
+   "i": 25,
+   "kind": "phase",
+   "leanings": [
+    -74,
+    9,
+    5,
+    -47,
+    1,
+    46,
+    24,
+    47,
+    16,
+    47,
+    22,
+    46
+   ],
+   "shifts": [],
+   "label": "Vote",
+   "votes": {
+    "1": "C",
+    "2": "B",
+    "3": "B",
+    "4": "C",
+    "5": "B",
+    "6": "B",
+    "7": "B",
+    "8": "B",
+    "9": "B",
+    "10": "B",
+    "11": "B",
+    "12": "B"
+   }
+  }
+ ]
+}

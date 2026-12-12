@@ -1,0 +1,799 @@
+{
+ "venue": "Storm Lake, Iowa",
+ "seed": 42,
+ "pool_size": 12514,
+ "juries_drawn": 10000,
+ "jury_size": 12,
+ "pool_share": {
+  "hispanic": 0.1852,
+  "rural": 0.505,
+  "female": 0.5028,
+  "republican": 0.467,
+  "age65": 0.2557,
+  "gun": 0.5581,
+  "college": 0.2236,
+  "meatpacking": 0.0801
+ },
+ "per_jury": {
+  "hispanic": {
+   "mean": 2.25,
+   "pct_zero": 8.2,
+   "hist": [
+    {
+     "n": 0,
+     "juries": 818
+    },
+    {
+     "n": 1,
+     "juries": 2310
+    },
+    {
+     "n": 2,
+     "juries": 2906
+    },
+    {
+     "n": 3,
+     "juries": 2255
+    },
+    {
+     "n": 4,
+     "juries": 1139
+    },
+    {
+     "n": 5,
+     "juries": 426
+    },
+    {
+     "n": 6,
+     "juries": 122
+    },
+    {
+     "n": 7,
+     "juries": 18
+    },
+    {
+     "n": 8,
+     "juries": 4
+    },
+    {
+     "n": 9,
+     "juries": 2
+    },
+    {
+     "n": 10,
+     "juries": 0
+    },
+    {
+     "n": 11,
+     "juries": 0
+    },
+    {
+     "n": 12,
+     "juries": 0
+    }
+   ]
+  },
+  "rural": {
+   "mean": 6.04,
+   "pct_zero": 0.0,
+   "hist": [
+    {
+     "n": 0,
+     "juries": 1
+    },
+    {
+     "n": 1,
+     "juries": 34
+    },
+    {
+     "n": 2,
+     "juries": 154
+    },
+    {
+     "n": 3,
+     "juries": 501
+    },
+    {
+     "n": 4,
+     "juries": 1203
+    },
+    {
+     "n": 5,
+     "juries": 1912
+    },
+    {
+     "n": 6,
+     "juries": 2230
+    },
+    {
+     "n": 7,
+     "juries": 1924
+    },
+    {
+     "n": 8,
+     "juries": 1233
+    },
+    {
+     "n": 9,
+     "juries": 608
+    },
+    {
+     "n": 10,
+     "juries": 163
+    },
+    {
+     "n": 11,
+     "juries": 36
+    },
+    {
+     "n": 12,
+     "juries": 1
+    }
+   ]
+  },
+  "female": {
+   "mean": 6.05,
+   "pct_zero": 0.0,
+   "hist": [
+    {
+     "n": 0,
+     "juries": 4
+    },
+    {
+     "n": 1,
+     "juries": 18
+    },
+    {
+     "n": 2,
+     "juries": 156
+    },
+    {
+     "n": 3,
+     "juries": 520
+    },
+    {
+     "n": 4,
+     "juries": 1122
+    },
+    {
+     "n": 5,
+     "juries": 1912
+    },
+    {
+     "n": 6,
+     "juries": 2277
+    },
+    {
+     "n": 7,
+     "juries": 2014
+    },
+    {
+     "n": 8,
+     "juries": 1218
+    },
+    {
+     "n": 9,
+     "juries": 555
+    },
+    {
+     "n": 10,
+     "juries": 174
+    },
+    {
+     "n": 11,
+     "juries": 29
+    },
+    {
+     "n": 12,
+     "juries": 1
+    }
+   ]
+  },
+  "republican": {
+   "mean": 5.59,
+   "pct_zero": 0.1,
+   "hist": [
+    {
+     "n": 0,
+     "juries": 8
+    },
+    {
+     "n": 1,
+     "juries": 47
+    },
+    {
+     "n": 2,
+     "juries": 268
+    },
+    {
+     "n": 3,
+     "juries": 775
+    },
+    {
+     "n": 4,
+     "juries": 1565
+    },
+    {
+     "n": 5,
+     "juries": 2144
+    },
+    {
+     "n": 6,
+     "juries": 2213
+    },
+    {
+     "n": 7,
+     "juries": 1677
+    },
+    {
+     "n": 8,
+     "juries": 868
+    },
+    {
+     "n": 9,
+     "juries": 331
+    },
+    {
+     "n": 10,
+     "juries": 91
+    },
+    {
+     "n": 11,
+     "juries": 11
+    },
+    {
+     "n": 12,
+     "juries": 2
+    }
+   ]
+  },
+  "age65": {
+   "mean": 3.05,
+   "pct_zero": 3.0,
+   "hist": [
+    {
+     "n": 0,
+     "juries": 299
+    },
+    {
+     "n": 1,
+     "juries": 1227
+    },
+    {
+     "n": 2,
+     "juries": 2261
+    },
+    {
+     "n": 3,
+     "juries": 2569
+    },
+    {
+     "n": 4,
+     "juries": 1974
+    },
+    {
+     "n": 5,
+     "juries": 1052
+    },
+    {
+     "n": 6,
+     "juries": 465
+    },
+    {
+     "n": 7,
+     "juries": 131
+    },
+    {
+     "n": 8,
+     "juries": 20
+    },
+    {
+     "n": 9,
+     "juries": 2
+    },
+    {
+     "n": 10,
+     "juries": 0
+    },
+    {
+     "n": 11,
+     "juries": 0
+    },
+    {
+     "n": 12,
+     "juries": 0
+    }
+   ]
+  },
+  "gun": {
+   "mean": 6.7,
+   "pct_zero": 0.0,
+   "hist": [
+    {
+     "n": 0,
+     "juries": 1
+    },
+    {
+     "n": 1,
+     "juries": 6
+    },
+    {
+     "n": 2,
+     "juries": 59
+    },
+    {
+     "n": 3,
+     "juries": 246
+    },
+    {
+     "n": 4,
+     "juries": 662
+    },
+    {
+     "n": 5,
+     "juries": 1412
+    },
+    {
+     "n": 6,
+     "juries": 2111
+    },
+    {
+     "n": 7,
+     "juries": 2305
+    },
+    {
+     "n": 8,
+     "juries": 1761
+    },
+    {
+     "n": 9,
+     "juries": 978
+    },
+    {
+     "n": 10,
+     "juries": 361
+    },
+    {
+     "n": 11,
+     "juries": 88
+    },
+    {
+     "n": 12,
+     "juries": 10
+    }
+   ]
+  },
+  "college": {
+   "mean": 2.66,
+   "pct_zero": 4.9,
+   "hist": [
+    {
+     "n": 0,
+     "juries": 492
+    },
+    {
+     "n": 1,
+     "juries": 1660
+    },
+    {
+     "n": 2,
+     "juries": 2729
+    },
+    {
+     "n": 3,
+     "juries": 2454
+    },
+    {
+     "n": 4,
+     "juries": 1596
+    },
+    {
+     "n": 5,
+     "juries": 743
+    },
+    {
+     "n": 6,
+     "juries": 250
+    },
+    {
+     "n": 7,
+     "juries": 71
+    },
+    {
+     "n": 8,
+     "juries": 3
+    },
+    {
+     "n": 9,
+     "juries": 2
+    },
+    {
+     "n": 10,
+     "juries": 0
+    },
+    {
+     "n": 11,
+     "juries": 0
+    },
+    {
+     "n": 12,
+     "juries": 0
+    }
+   ]
+  },
+  "meatpacking": {
+   "mean": 0.95,
+   "pct_zero": 37.3,
+   "hist": [
+    {
+     "n": 0,
+     "juries": 3732
+    },
+    {
+     "n": 1,
+     "juries": 3799
+    },
+    {
+     "n": 2,
+     "juries": 1798
+    },
+    {
+     "n": 3,
+     "juries": 560
+    },
+    {
+     "n": 4,
+     "juries": 92
+    },
+    {
+     "n": 5,
+     "juries": 16
+    },
+    {
+     "n": 6,
+     "juries": 3
+    },
+    {
+     "n": 7,
+     "juries": 0
+    },
+    {
+     "n": 8,
+     "juries": 0
+    },
+    {
+     "n": 9,
+     "juries": 0
+    },
+    {
+     "n": 10,
+     "juries": 0
+    },
+    {
+     "n": 11,
+     "juries": 0
+    },
+    {
+     "n": 12,
+     "juries": 0
+    }
+   ]
+  }
+ },
+ "typical_jury_index": 6608,
+ "jurors": [
+  {
+   "seat": 1,
+   "resident_id": "BV-09488",
+   "name": "Kathy Wagner",
+   "age": 82,
+   "sex": "female",
+   "ethnicity": "white_nh",
+   "community": "rural",
+   "occupation": "Retired",
+   "works_in_meatpacking": false,
+   "educ": "some_college",
+   "party": "republican",
+   "ideology": "moderate",
+   "religion": "protestant",
+   "gun_in_home": "yes",
+   "lives_alone": false,
+   "children_in_household": false,
+   "born_in_state": true,
+   "veteran": false,
+   "home_language": "English only",
+   "afraid_at_night": "no",
+   "police_force_ok": "yes",
+   "immigration_level": "reduce",
+   "gut_leaning": -60,
+   "bio": "Iowa-born, lives in the country, retired, married."
+  },
+  {
+   "seat": 2,
+   "resident_id": "BV-07393",
+   "name": "Brenda Schroeder",
+   "age": 72,
+   "sex": "female",
+   "ethnicity": "white_nh",
+   "community": "rural",
+   "occupation": "Retired",
+   "works_in_meatpacking": false,
+   "educ": "associate",
+   "party": "republican",
+   "ideology": "conservative",
+   "religion": "protestant",
+   "gun_in_home": "yes",
+   "lives_alone": false,
+   "children_in_household": false,
+   "born_in_state": true,
+   "veteran": false,
+   "home_language": "English only",
+   "afraid_at_night": "no",
+   "police_force_ok": "yes",
+   "immigration_level": "reduce",
+   "gut_leaning": -57,
+   "bio": "Iowa-born, lives in the country, retired, married."
+  },
+  {
+   "seat": 3,
+   "resident_id": "BV-00897",
+   "name": "Doug Vogel",
+   "age": 62,
+   "sex": "male",
+   "ethnicity": "white_nh",
+   "community": "rural",
+   "occupation": "Truck driver",
+   "works_in_meatpacking": false,
+   "educ": "high_school",
+   "party": "democrat",
+   "ideology": "liberal",
+   "religion": "none",
+   "gun_in_home": "yes",
+   "lives_alone": false,
+   "children_in_household": false,
+   "born_in_state": true,
+   "veteran": false,
+   "home_language": "English only",
+   "afraid_at_night": "yes",
+   "police_force_ok": "yes",
+   "immigration_level": "increase",
+   "gut_leaning": -24,
+   "bio": "Iowa-born, lives in the country, works as a truck driver, married."
+  },
+  {
+   "seat": 4,
+   "resident_id": "BV-06965",
+   "name": "Wayne Hansen",
+   "age": 48,
+   "sex": "male",
+   "ethnicity": "white_nh",
+   "community": "rural",
+   "occupation": "Packer",
+   "works_in_meatpacking": false,
+   "educ": "high_school",
+   "party": "republican",
+   "ideology": "conservative",
+   "religion": "catholic",
+   "gun_in_home": "yes",
+   "lives_alone": true,
+   "children_in_household": false,
+   "born_in_state": true,
+   "veteran": false,
+   "home_language": "English only",
+   "afraid_at_night": "no",
+   "police_force_ok": "yes",
+   "immigration_level": "reduce",
+   "gut_leaning": -27,
+   "bio": "Iowa-born, lives in the country, works as a packer, lives alone."
+  },
+  {
+   "seat": 5,
+   "resident_id": "BV-10225",
+   "name": "Nate Olson",
+   "age": 32,
+   "sex": "male",
+   "ethnicity": "white_nh",
+   "community": "rural",
+   "occupation": "High school teacher",
+   "works_in_meatpacking": false,
+   "educ": "bachelor",
+   "party": "republican",
+   "ideology": "conservative",
+   "religion": "protestant",
+   "gun_in_home": "no",
+   "lives_alone": true,
+   "children_in_household": false,
+   "born_in_state": true,
+   "veteran": true,
+   "home_language": "English only",
+   "afraid_at_night": "no",
+   "police_force_ok": "yes",
+   "immigration_level": "reduce",
+   "gut_leaning": -25,
+   "bio": "Iowa-born, lives in the country, works as a high school teacher, lives alone, veteran."
+  },
+  {
+   "seat": 6,
+   "resident_id": "BV-06527",
+   "name": "Óscar Rojas",
+   "age": 18,
+   "sex": "male",
+   "ethnicity": "hispanic",
+   "community": "rural",
+   "occupation": "Warehouse worker",
+   "works_in_meatpacking": true,
+   "educ": "high_school",
+   "party": "independent",
+   "ideology": "liberal",
+   "religion": "none",
+   "gun_in_home": "no",
+   "lives_alone": false,
+   "children_in_household": true,
+   "born_in_state": false,
+   "veteran": false,
+   "home_language": "Spanish",
+   "afraid_at_night": "no",
+   "police_force_ok": "yes",
+   "immigration_level": "same",
+   "gut_leaning": 46,
+   "bio": "Born in Cuba, lives in the country, works at the plant, lives with family."
+  },
+  {
+   "seat": 7,
+   "resident_id": "BV-04565",
+   "name": "Grace Johnson",
+   "age": 75,
+   "sex": "female",
+   "ethnicity": "other_nh",
+   "community": "town",
+   "occupation": "Retired",
+   "works_in_meatpacking": false,
+   "educ": "graduate",
+   "party": "independent",
+   "ideology": "moderate",
+   "religion": "other",
+   "gun_in_home": "no",
+   "lives_alone": true,
+   "children_in_household": false,
+   "born_in_state": false,
+   "veteran": false,
+   "home_language": "English only",
+   "afraid_at_night": "no",
+   "police_force_ok": "no",
+   "immigration_level": "reduce",
+   "gut_leaning": 21,
+   "bio": "Born in Germany, lives in Storm Lake, retired, lives alone."
+  },
+  {
+   "seat": 8,
+   "resident_id": "BV-01657",
+   "name": "Miguel Castillo",
+   "age": 49,
+   "sex": "male",
+   "ethnicity": "hispanic",
+   "community": "town",
+   "occupation": "Warehouse worker",
+   "works_in_meatpacking": false,
+   "educ": "9th_12th_no_diploma",
+   "party": "independent",
+   "ideology": "liberal",
+   "religion": "protestant",
+   "gun_in_home": "no",
+   "lives_alone": false,
+   "children_in_household": false,
+   "born_in_state": true,
+   "veteran": false,
+   "home_language": "Spanish",
+   "afraid_at_night": "no",
+   "police_force_ok": "yes",
+   "immigration_level": "reduce",
+   "gut_leaning": 33,
+   "bio": "Iowa-born, lives in Storm Lake, works as a warehouse worker, married."
+  },
+  {
+   "seat": 9,
+   "resident_id": "BV-05743",
+   "name": "Taylor Kruse",
+   "age": 43,
+   "sex": "female",
+   "ethnicity": "white_nh",
+   "community": "town",
+   "occupation": "Hospital technician",
+   "works_in_meatpacking": false,
+   "educ": "bachelor",
+   "party": "independent",
+   "ideology": "moderate",
+   "religion": "none",
+   "gun_in_home": "yes",
+   "lives_alone": true,
+   "children_in_household": false,
+   "born_in_state": false,
+   "veteran": false,
+   "home_language": "Spanish",
+   "afraid_at_night": "yes",
+   "police_force_ok": "yes",
+   "immigration_level": "same",
+   "gut_leaning": -9,
+   "bio": "Born in England, lives in Storm Lake, works as a hospital technician, lives alone."
+  },
+  {
+   "seat": 10,
+   "resident_id": "BV-04159",
+   "name": "Marcus Williams",
+   "age": 42,
+   "sex": "male",
+   "ethnicity": "black_nh",
+   "community": "town",
+   "occupation": "Production supervisor",
+   "works_in_meatpacking": false,
+   "educ": "less_than_9th",
+   "party": "independent",
+   "ideology": "liberal",
+   "religion": "other",
+   "gun_in_home": "no",
+   "lives_alone": false,
+   "children_in_household": false,
+   "born_in_state": false,
+   "veteran": true,
+   "home_language": "English only",
+   "afraid_at_night": "yes",
+   "police_force_ok": "yes",
+   "immigration_level": "same",
+   "gut_leaning": 31,
+   "bio": "Born in Germany, lives in Storm Lake, works as a production supervisor, married, veteran."
+  },
+  {
+   "seat": 11,
+   "resident_id": "BV-08043",
+   "name": "Karla Navarro",
+   "age": 26,
+   "sex": "female",
+   "ethnicity": "hispanic",
+   "community": "town",
+   "occupation": "Nursing assistant",
+   "works_in_meatpacking": false,
+   "educ": "some_college",
+   "party": "republican",
+   "ideology": "liberal",
+   "religion": "protestant",
+   "gun_in_home": "yes",
+   "lives_alone": false,
+   "children_in_household": true,
+   "born_in_state": false,
+   "veteran": false,
+   "home_language": "Spanish",
+   "afraid_at_night": "no",
+   "police_force_ok": "no",
+   "immigration_level": "reduce",
+   "gut_leaning": 13,
+   "bio": "Born in Mexico, lives in Storm Lake, works as a nursing assistant, kids at home."
+  },
+  {
+   "seat": 12,
+   "resident_id": "BV-04930",
+   "name": "Ashley Meyer",
+   "age": 22,
+   "sex": "female",
+   "ethnicity": "white_nh",
+   "community": "town",
+   "occupation": "Server",
+   "works_in_meatpacking": false,
+   "educ": "some_college",
+   "party": "democrat",
+   "ideology": "liberal",
+   "religion": "none",
+   "gun_in_home": "no",
+   "lives_alone": false,
+   "children_in_household": false,
+   "born_in_state": true,
+   "veteran": false,
+   "home_language": "English only",
+   "afraid_at_night": "yes",
+   "police_force_ok": "yes",
+   "immigration_level": "same",
+   "gut_leaning": 39,
+   "bio": "Iowa-born, lives in Storm Lake, works as a server."
+  }
+ ],
+ "note": "Names and bios are generated placeholders; gut_leaning is a heuristic seed, not an agent output."
+}

@@ -1,0 +1,93 @@
+import { useEffect, useRef } from "react";
+import type { Source } from "./data";
+
+/** Position on the leaning track: −100 (not guilty) at 0%, +100 (guilty) at 100%. */
+export const pos = (leaning: number) => `${(leaning + 100) / 2}%`;
+
+export function LeanTrack({ value, showEnds = false }: { value: number; showEnds?: boolean }) {
+  return (
+    <div className="lean">
+      <div
+        className="lean-track"
+        role="meter"
+        aria-valuemin={-100}
+        aria-valuemax={100}
+        aria-valuenow={value}
+        aria-label={`Leaning ${value > 0 ? "guilty" : value < 0 ? "not guilty" : "undecided"}, ${Math.abs(value)} of 100`}
+      >
+        <span className="lean-dot" style={{ left: pos(value) }} />
+      </div>
+      {showEnds && (
+        <div className="lean-ends">
+          <span>Not guilty</span>
+          <span>Guilty</span>
+        </div>
+      )}
+    </div>
+  );
+}
+
+/** Marks anything that is hand-written sample data rather than engine output. Disappears once source is "engine". */
+export function SampleTag({ source, children }: { source: Source; children?: React.ReactNode }) {
+  if (source !== "sample") return null;
+  return <span className="sample-tag">{children ?? "Sample run: placeholder until the engine writes real runs"}</span>;
+}
+
+export function Delta({ d }: { d: number }) {
+  if (!d) return null;
+  return <span className={`delta ${d > 0 ? "g" : "ng"}`}>{d > 0 ? `+${d}` : `−${Math.abs(d)}`}</span>;
+}
+
+/** The night's snow. The page's only ambient motion; off when reduced motion is requested. */
+export function Snowfall() {
+  const ref = useRef<HTMLCanvasElement>(null);
+  useEffect(() => {
+    const canvas = ref.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let w = 0;
+    let h = 0;
+    const resize = () => {
+      const dpr = window.devicePixelRatio || 1;
+      w = canvas.clientWidth;
+      h = canvas.clientHeight;
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    resize();
+    window.addEventListener("resize", resize);
+    const flakes = Array.from({ length: 160 }, () => ({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      r: 0.6 + Math.random() * 2,
+      vy: 0.4 + Math.random() * 1.1,
+      vx: 1.2 + Math.random() * 1.8, // the wind out of the northwest
+    }));
+    let raf = 0;
+    const draw = () => {
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = "rgba(243, 245, 244, 0.75)";
+      for (const f of flakes) {
+        if (!reduce) {
+          f.x += f.vx;
+          f.y += f.vy;
+          if (f.y > h) f.y = -4;
+          if (f.x > w) f.x = -4;
+        }
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      if (!reduce) raf = requestAnimationFrame(draw);
+    };
+    draw();
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("resize", resize);
+    };
+  }, []);
+  return <canvas ref={ref} className="snowfall" aria-hidden="true" style={{ width: "100%", height: "100%" }} />;
+}
