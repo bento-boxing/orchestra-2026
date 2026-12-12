@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Source } from "./data";
 
 /** Position on the leaning track: −100 (not guilty) at 0%, +100 (guilty) at 100%. */
@@ -135,4 +135,22 @@ export function Snowfall() {
     };
   }, []);
   return <canvas ref={ref} className="snowfall" aria-hidden="true" style={{ width: "100%", height: "100%" }} />;
+}
+
+/**
+ * True once the element has been at least `threshold` in view; stays true. Reduced-motion readers get true at once,
+ * so anything keyed on it shows its finished state without animating.
+ */
+export function useSeen<T extends Element>(threshold = 0.35) {
+  const ref = useRef<T>(null);
+  const [seen, setSeen] = useState(
+    () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+  );
+  useEffect(() => {
+    if (seen || !ref.current) return;
+    const io = new IntersectionObserver(([e]) => e.isIntersecting && setSeen(true), { threshold });
+    io.observe(ref.current);
+    return () => io.disconnect();
+  }, [seen, threshold]);
+  return [ref, seen] as const;
 }

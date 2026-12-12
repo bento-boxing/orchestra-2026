@@ -1,5 +1,6 @@
 import { THE_QUESTION, TIMELINE, VERDICT_OPTIONS } from "../caseFile";
 import { Shot } from "../ui";
+import { NightKnockFilm } from "./NightKnockFilm";
 
 /** The beats worth showing in the pitch; the full night is in the case file. */
 const BEATS = ["1:52", "2:11:04", "2:11:47", "2:31"];
@@ -16,15 +17,10 @@ export function CaseChapter() {
         <p className="kicker">State of Iowa v. Dale Hendricks. A fictional case in a real place.</p>
         <h2 className="headline">The Night Knock</h2>
 
-        <Shot
-          className="visual-wide"
-          ratio="21 / 9"
-          src="/gen/case-farmhouse.jpg"
-          alt="The Hendricks farmhouse at 2 a.m. in a blizzard, one window lit"
-        />
+        <NightKnockFilm />
 
         <div className="case-grid">
-          <ol className="timeline" aria-label="The night of 17 January 2026">
+          <ol className="timeline film-beats" aria-label="The night of 17 January 2026">
             {TIMELINE.filter((e) => BEATS.includes(e.time)).map((e) => (
               <li key={e.time} className={e.time === "2:11:47" ? "shot" : ""}>
                 <time>{e.time}</time>

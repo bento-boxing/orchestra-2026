@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=816" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1920px;
+        height: 816px;
+        overflow: hidden;
+        background: #0f1b27;
+      }
+      #root {
+        position: relative;
+        width: 100%;
+        height: 100%;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="21.8" data-width="1920" data-height="816">
+      <div
+        id="road"
+        data-composition-id="road"
+        data-composition-src="compositions/road.html"
+        data-start="0"
+        data-duration="12"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="816"
+      ></div>
+      <div
+        id="door"
+        data-composition-id="door"
+        data-composition-src="compositions/door.html"
+        data-start="12"
+        data-duration="4.4"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="816"
+      ></div>
+      <div
+        id="after"
+        data-composition-id="after"
+        data-composition-src="compositions/after.html"
+        data-start="16.4"
+        data-duration="5.4"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="816"
+      ></div>
+      <div
+        id="clock"
+        data-composition-id="clock"
+        data-composition-src="compositions/clock.html"
+        data-start="0"
+        data-duration="21.8"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="816"
+      ></div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>
