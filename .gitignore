@@ -67,3 +67,6 @@ data/storm_lake/results/mock/
 
 # --- Live jury feed for the Studio (scripts/live_jury.sh) ---
 web/public/live/
+
+# ANES survey microdata: registration required, redistribution not allowed
+data/anes/
