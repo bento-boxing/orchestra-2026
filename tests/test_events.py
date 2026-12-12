@@ -10,6 +10,7 @@ import pytest
 
 from engine.case import load_case
 from engine.events import (
+    JudgeInstruction,
     JuryDrawn,
     MeasurementTaken,
     PhaseStarted,
@@ -206,6 +207,16 @@ def test_statements_rounds_and_stop_match_record(case, residents, settings):
         before, after = history[e.round - 1], history[e.round]
         assert e.verdict_changes == sum(before[k] != after[k] for k in after)
 
+    judge = [e for e in events if isinstance(e, JudgeInstruction)]
+    assert record.judge_instruction_round is not None  # this seed's jury deadlocks
+    assert [(e.after_round, e.tally) for e in judge] == [
+        (record.judge_instruction_round, tally(list(history[record.judge_instruction_round].values())))
+    ]
+    # Right after that round's RoundEnded, before the next round starts.
+    i = events.index(judge[0])
+    assert isinstance(events[i - 1], RoundEnded) and events[i - 1].round == judge[0].after_round
+    assert isinstance(events[i + 1], RoundStarted) and events[i + 1].round == judge[0].after_round + 1
+
     stop = events[-1]
     assert (stop.stop_reason, stop.rounds_used, stop.final_verdict) == (
         record.stop_reason, record.rounds_used, record.final_verdict
@@ -277,7 +288,7 @@ def test_async_callback_is_awaited_before_return(case, residents, settings, capl
 def test_to_dict_is_json_ready(case, residents, settings):
     import json
 
-    _, events = collect(case, residents, settings)
+    record, events = collect(case, residents, settings)
     kinds = set()
     for e in events:
         d = e.to_dict()
@@ -285,4 +296,5 @@ def test_to_dict_is_json_ready(case, residents, settings):
         assert d["run_id"] == "ev-test"
         json.dumps(d)
     assert kinds == {"jury_drawn", "phase_started", "measurement", "round_started", "statement", "round_ended",
-                     "stopped"}
+                     "judge_instruction", "stopped"}
+    assert record.judge_instruction_round is not None

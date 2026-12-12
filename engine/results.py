@@ -1,4 +1,4 @@
-"""Typed, validated results records (RESULTS_SCHEMA.md v1.2).
+"""Typed, validated results records (RESULTS_SCHEMA.md v1.3; v1.2 files still read).
 
 One line of `runs.jsonl` = one finished jury run = one `RunRecord`.
 
@@ -24,20 +24,28 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from engine.rules import (
+    GIVE_INSTRUCTION,
     ROLE_SPEAKER_GUILTY,
     ROLE_SPEAKER_NOT_GUILTY,
     ROLE_SWING,
+    STOP,
     STOP_MAX_ROUNDS,
     STOP_STALEMATE,
     STOP_UNANIMOUS,
     VERDICT_CODES,
+    RoundVerdicts,
+    deliberation_step,
     final_verdict,
     is_stalemate,
     is_unanimous,
     parse_rule,
 )
+from engine.settings import DeliberationSettings
 
-SCHEMA_VERSION = "1.2"
+SCHEMA_VERSION = "1.3"
+# Versions read_runs and check_run accept. 1.3 only adds optional run-level fields
+# (the judge's instruction), so a 1.2 record is a valid 1.3 record without them.
+SCHEMA_VERSIONS = ("1.2", SCHEMA_VERSION)
 
 PHASES = ("gut", "evidence", "argument", "deliberation")
 SPEAKER_ROLES = (ROLE_SPEAKER_GUILTY, ROLE_SPEAKER_NOT_GUILTY, ROLE_SWING)
@@ -122,6 +130,11 @@ class RunRecord(_Record):
     speaker_rule: SpeakerRule
     max_rounds: int
     stalemate_rounds: int
+    # 1.3: the judge's verdict-urging instruction. `judge_instruction` = enabled for this
+    # run (written only when true); the other two only when it is enabled / was given.
+    judge_instruction: bool = False
+    instruction_by_round: int | None = None
+    judge_instruction_round: int | None = None
     rounds_used: int
     stop_reason: StopReason
     final_verdict: FinalVerdict
@@ -138,9 +151,11 @@ class RunRecord(_Record):
         """Compact one-line JSON. Unset optional keys are omitted, never written as null.
 
         No required field is nullable, so `exclude_none` can only drop optional keys.
-        Empty lists (e.g. `refs: []`) are kept.
+        Empty lists (e.g. `refs: []`) are kept. `judge_instruction` is written only when
+        true, so a run without the instruction has exactly the 1.2 keys.
         """
-        return self.model_dump_json(exclude_none=True)
+        exclude = None if self.judge_instruction else {"judge_instruction"}
+        return self.model_dump_json(exclude_none=True, exclude=exclude)
 
     @classmethod
     def from_json_line(cls, line: str) -> RunRecord:
@@ -271,8 +286,12 @@ def _measurement_problems(run: RunRecord) -> dict[tuple[int, int], list[str]]:
 def _run_problems(run: RunRecord) -> list[str]:
     """Problems that belong to the run, not to a single measurement."""
     problems: list[str] = []
-    if run.schema_version != SCHEMA_VERSION:
-        problems.append(f"schema_version {run.schema_version!r}, expected {SCHEMA_VERSION!r}")
+    if run.schema_version not in SCHEMA_VERSIONS:
+        problems.append(f"schema_version {run.schema_version!r}, expected one of {SCHEMA_VERSIONS}")
+    elif run.schema_version != SCHEMA_VERSION and (
+        run.judge_instruction or run.instruction_by_round is not None or run.judge_instruction_round is not None
+    ):
+        problems.append(f"judge's instruction fields need schema_version {SCHEMA_VERSION!r}")
 
     rule_ok = True
     try:
@@ -320,9 +339,12 @@ def _run_problems(run: RunRecord) -> list[str]:
 
     # Stalemate: no juror's verdict changed for the last `stalemate_rounds` rounds
     # (round 0 = before deliberation). Priority: unanimous > stalemate > max_rounds.
+    # With the judge's instruction the whole stop sequence is replayed instead.
     k = run.stalemate_rounds
     if k < 0:
         problems.append(f"stalemate_rounds {k} is negative")
+    elif run.judge_instruction:
+        problems.extend(_instruction_problems(run))
     elif run.rounds_used >= 0:
         history = verdict_history(run)
         stalled = [r for r in range(1, run.rounds_used + 1) if is_stalemate(r, history, k)]
@@ -338,6 +360,14 @@ def _run_problems(run: RunRecord) -> list[str]:
             )
         if run.stop_reason == STOP_MAX_ROUNDS and run.rounds_used in stalled:
             problems.append(f"stop_reason max_rounds but stalemate also held after round {run.rounds_used}")
+
+    if not run.judge_instruction:
+        for name, value in (
+            ("instruction_by_round", run.instruction_by_round),
+            ("judge_instruction_round", run.judge_instruction_round),
+        ):
+            if value is not None:
+                problems.append(f"{name} set but judge_instruction is false")
 
     votes = last_verdicts(run)
     if run.stop_reason == STOP_UNANIMOUS and not is_unanimous(votes):
@@ -367,6 +397,76 @@ def _run_problems(run: RunRecord) -> list[str]:
         if not 1 <= t.round <= run.rounds_used:
             problems.append(f"turn {t.turn_id}: round {t.round} outside 1..rounds_used ({run.rounds_used})")
     return problems
+
+
+def _replay(
+    history: list[RoundVerdicts], settings: DeliberationSettings, rounds_used: int
+) -> tuple[int | None, int | None, str | None]:
+    """`rules.deliberation_step` over recorded verdicts: (instruction round, stop round,
+    stop reason); stop round and reason are None if the rules don't stop by `rounds_used`."""
+    instruction: int | None = None
+    for r in range(1, rounds_used + 1):
+        step = deliberation_step(r, history, settings, instruction)
+        if step.action == STOP:
+            return instruction, r, step.stop_reason
+        if step.action == GIVE_INSTRUCTION:
+            instruction = r
+    return instruction, None, None
+
+
+def _instruction_problems(run: RunRecord) -> list[str]:
+    """Judge's instruction fields, and the stop sequence replayed with them (1.3).
+
+    The instruction must be justified (a stalemate, or no verdict by
+    `instruction_by_round`), given at the first round it was due, at most once, and
+    the run must stop exactly where `rules.deliberation_step` stops it (stalemate
+    counted from the instruction). `stop_when_unanimous` is not recorded, so a run
+    that matches the rules with it on or off is accepted.
+    """
+    jir, ibr = run.judge_instruction_round, run.instruction_by_round
+    if ibr is None:
+        return ["judge_instruction is true but instruction_by_round is missing"]
+    if jir is not None and not 1 <= jir < run.rounds_used:
+        return [f"judge_instruction_round {jir} outside 1..rounds_used-1 ({run.rounds_used - 1})"]
+    if run.rounds_used < 1:
+        return []
+    try:
+        variants = [
+            DeliberationSettings(
+                jury_size=run.jury_size,
+                decision_rule=run.decision_rule,
+                max_rounds=run.max_rounds,
+                stalemate_rounds=run.stalemate_rounds,
+                stop_when_unanimous=unanimous_stops,
+                judge_instruction=True,
+                instruction_by_round=ibr,
+            )
+            for unanimous_stops in (True, False)
+        ]
+    except ValueError as exc:
+        return [f"cannot check the judge's instruction: {exc}"]
+    history = verdict_history(run)
+    replays = [_replay(history, s, run.rounds_used) for s in variants]
+    if (jir, run.rounds_used, run.stop_reason) in replays:
+        return []
+
+    problems: list[str] = []
+    want_jir, stop_round, reason = replays[0]
+    if want_jir != jir:
+        got = f"judge_instruction_round {jir}" if jir is not None else "no judge_instruction_round"
+        want = f"after round {want_jir}" if want_jir is not None else "not at all"
+        problems.append(f"{got} but the rules give the judge's instruction {want} (instruction_by_round {ibr})")
+    if stop_round is None:
+        problems.append(
+            f"stop_reason {run.stop_reason} after round {run.rounds_used} but the rules keep deliberating"
+        )
+    elif stop_round < run.rounds_used:
+        problems.append(
+            f"the rules stop ({reason}) after round {stop_round} but deliberation went on to round {run.rounds_used}"
+        )
+    elif reason != run.stop_reason:
+        problems.append(f"stop_reason {run.stop_reason} but the rules give {reason} after round {run.rounds_used}")
+    return problems or [f"stop sequence does not match the rules: expected {replays[0]}"]
 
 
 def check_run(run: RunRecord) -> list[str]:
@@ -419,7 +519,7 @@ def read_runs(path: str | Path) -> list[RunRecord]:
     """Read every run in a JSONL file. Blank lines are skipped.
 
     Raises ValueError naming the file and line number for bad JSON, a record that does
-    not match the models, or a schema_version other than SCHEMA_VERSION.
+    not match the models, or a schema_version not in SCHEMA_VERSIONS (1.2 or 1.3).
     """
     path = Path(path)
     runs: list[RunRecord] = []
@@ -432,8 +532,8 @@ def read_runs(path: str | Path) -> list[RunRecord]:
             except json.JSONDecodeError as exc:
                 raise ValueError(f"{path}:{lineno}: invalid JSON: {exc}") from exc
             version = data.get("schema_version") if isinstance(data, dict) else None
-            if version != SCHEMA_VERSION:
-                raise ValueError(f"{path}:{lineno}: schema_version {version!r}, expected {SCHEMA_VERSION!r}")
+            if version not in SCHEMA_VERSIONS:
+                raise ValueError(f"{path}:{lineno}: schema_version {version!r}, expected one of {SCHEMA_VERSIONS}")
             try:
                 runs.append(RunRecord.model_validate(data))
             except ValidationError as exc:
@@ -454,6 +554,7 @@ def derived_deltas(juror: JurorRecord) -> list[tuple[str, int]]:
 
 __all__ = [
     "SCHEMA_VERSION",
+    "SCHEMA_VERSIONS",
     "Measurement",
     "JurorRecord",
     "TurnRecord",

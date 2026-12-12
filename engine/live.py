@@ -21,6 +21,7 @@ from pathlib import Path
 from typing import IO
 
 from engine.events import (
+    JudgeInstruction,
     JuryDrawn,
     JuryEvent,
     MeasurementTaken,
@@ -202,6 +203,13 @@ def format_event(event: JuryEvent, style: Style = Style()) -> list[str]:
         changes = f"  ({event.verdict_changes} verdict change{'s' if event.verdict_changes != 1 else ''})"
         return [head + f"tally {_tally(event.tally, style)}" + style.dim(changes)]
 
+    if isinstance(event, JudgeInstruction):
+        text = (
+            f"⚖ judge's instruction after round {event.after_round} ({_tally(event.tally, style)}): "
+            "the jury is sent back to keep deliberating"
+        )
+        return [prefix + style.bold(text)]
+
     if isinstance(event, RunStopped):
         text = (
             f"STOP {event.stop_reason} after round {event.rounds_used} — "
@@ -216,7 +224,7 @@ def wanted(event: JuryEvent, mode: str) -> bool:
     """Is `event` shown in live mode `mode` ("all" or "deliberation")."""
     if mode == "all":
         return True
-    if isinstance(event, (RoundStarted, SpeakerStatement, RoundEnded, RunStopped)):
+    if isinstance(event, (RoundStarted, SpeakerStatement, RoundEnded, JudgeInstruction, RunStopped)):
         return True
     return isinstance(event, MeasurementTaken) and event.phase == "deliberation"
 

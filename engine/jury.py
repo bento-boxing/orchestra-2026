@@ -1,4 +1,4 @@
-"""Run one synthetic jury end to end and return its RunRecord (RESULTS_SCHEMA.md v1.2).
+"""Run one synthetic jury end to end and return its RunRecord (RESULTS_SCHEMA.md v1.3).
 
 Flow (see the schema's "Simulation flow"):
 
@@ -14,7 +14,11 @@ Flow (see the schema's "Simulation flow"):
    speak one after another (each hears the previous), then everyone else listens,
    together. A juror's `role` records what they did in round 1. Stops early once the
    jury is unanimous or stalemated (no verdict change for `stalemate_rounds` rounds),
-   else at `max_rounds` (`rules.stop_reason_after_round`).
+   else at `max_rounds`. With `judge_instruction` on, a jury with no verdict that is
+   stalemated (or still has no verdict after `instruction_by_round`) first gets the
+   judge's verdict-urging instruction, once, and keeps deliberating; every later
+   deliberation prompt carries it, and stalemate counts again from there
+   (`rules.deliberation_step`).
 6. Final verdict from each juror's last verdict and the decision rule.
 
 Everything random comes from `random.Random(options.seed)`, so the same seed with the
@@ -43,6 +47,7 @@ from engine.case import Case
 from engine.events import (
     Emitter,
     EventCallback,
+    JudgeInstruction,
     JuryDrawn,
     MeasurementTaken,
     PhaseStarted,
@@ -82,7 +87,7 @@ from engine.results import (
 )
 from engine.settings import DeliberationSettings
 
-PROMPT_VERSION = "v3"
+PROMPT_VERSION = "v4"
 
 MEASUREMENT_MAX_TOKENS = 400
 STATEMENT_MAX_TOKENS = 600
@@ -154,6 +159,7 @@ class _Run:
         # call fails still rotates out instead of being picked again and again.
         self.times_picked: dict[str, int] = {}
         self.picked_last_round: frozenset[str] = frozenset()
+        self.instruction_round: int | None = None  # round after which the judge instructed
 
     # ------------------------------------------------------------------ calls
 
@@ -386,6 +392,7 @@ class _Run:
                 sp.seat,
                 previous=_position(sp),
                 persuadability=sp.persona.persuadability,
+                judge_instruction_after=self.instruction_round,
             )
             turn_id = f"t-{len(self.turns) + 1:02d}"
             res = await self._call(
@@ -452,6 +459,7 @@ class _Run:
                         speaker_seats,
                         previous=_position(j),
                         persuadability=j.persona.persuadability,
+                        judge_instruction_after=self.instruction_round,
                     ),
                     JurorMeasurement,
                     max_tokens=MEASUREMENT_MAX_TOKENS,
@@ -603,7 +611,8 @@ async def run_jury(
     await run.trial()
     await run.arguments(order)
 
-    # 6. Deliberation: speakers rotate each round; stop on unanimity, stalemate or max_rounds.
+    # 6. Deliberation: speakers rotate each round; stop on unanimity, stalemate or max_rounds,
+    #    with the judge's instruction (at most once) before a deadlocked jury is stopped.
     by_id = {j.rid: j for j in run.jurors}
     history: list[tuple[str, ...]] = [tuple(run.latest_verdicts())]  # round 0: before deliberation
     rounds_used = 0
@@ -637,8 +646,13 @@ async def run_jury(
                     verdict_changes=sum(a != b for a, b in zip(history[-2], history[-1])),
                 )
             )
-        stop_reason = rules.stop_reason_after_round(round_, history, settings)
-        if stop_reason is not None:
+        step = rules.deliberation_step(round_, history, settings, run.instruction_round)
+        if step.action == rules.GIVE_INSTRUCTION:
+            run.instruction_round = round_
+            if events is not None:
+                events.emit(JudgeInstruction(run_id=options.run_id, after_round=round_, tally=tally(history[-1])))
+        elif step.action == rules.STOP:
+            stop_reason = step.stop_reason
             break
     assert stop_reason is not None  # max_rounds >= 1 guarantees a reason on the last round
 
@@ -672,6 +686,9 @@ async def run_jury(
         speaker_rule=SpeakerRule(**settings.speaker_rule()),
         max_rounds=settings.max_rounds,
         stalemate_rounds=settings.stalemate_rounds,
+        judge_instruction=settings.judge_instruction,
+        instruction_by_round=settings.instruction_by_round if settings.judge_instruction else None,
+        judge_instruction_round=run.instruction_round,
         rounds_used=rounds_used,
         stop_reason=stop_reason,
         final_verdict=verdict,

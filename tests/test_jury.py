@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import asyncio
+import dataclasses
+import json
 import re
 from collections import Counter
 from pathlib import Path
@@ -128,9 +130,10 @@ def test_full_run_structure(case, residents, settings):
     by_id = {x.resident_id: x for x in residents}
 
     assert check_run(r) == []
-    assert r.schema_version == "1.2"
+    assert r.schema_version == "1.3"
     assert r.mock is True
-    assert r.prompt_version == PROMPT_VERSION == "v3"
+    assert r.prompt_version == PROMPT_VERSION == "v4"
+    assert (r.judge_instruction, r.instruction_by_round) == (True, settings.instruction_by_round) == (True, 6)
     assert r.case_id == case.case_id
     assert r.speaker_rule.model_dump() == settings.speaker_rule()
     assert r.speaker_rule.rotate is True
@@ -235,12 +238,18 @@ def test_unanimous_beats_stalemate_at_round_1(case, residents):
     assert check_run(r) == []
 
 
+def seven_five(seat: int):
+    return ("A", 60) if seat <= 7 else ("C", -60)
+
+
 def test_stalemate_7_5(case, residents, settings):
-    """The real-run failure: 7 A / 5 C every round. Stops at round 3 as a stalemate."""
-    r = run(case, residents, ScriptedBackend(lambda seat: ("A", 60) if seat <= 7 else ("C", -60)), settings)
-    assert settings.stalemate_rounds == 3
+    """The real-run failure: 7 A / 5 C every round. Stalled after round 3, so the judge
+    gives the instruction; stalled for 3 more rounds after it, so a stalemate at round 6."""
+    r = run(case, residents, ScriptedBackend(seven_five), settings)
+    assert settings.stalemate_rounds == 3 and settings.judge_instruction
+    assert r.judge_instruction_round == 3
     assert r.stop_reason == "stalemate"
-    assert r.rounds_used == 3
+    assert r.rounds_used == 6
     assert r.final_verdict == "hung"
     assert check_run(r) == []
     # Different jurors speak each round, and the C minority is heard every time.
@@ -252,6 +261,61 @@ def test_stalemate_7_5(case, residents, settings):
     for seats in by_round.values():
         assert len(seats) == len(set(seats)) == 5
         assert sum(s > 7 for s in seats) >= 2
+
+
+def test_stalemate_7_5_without_judge_instruction(case, residents, settings):
+    """judge_instruction off: today's behaviour, and the record has no 1.3 keys."""
+    s = dataclasses.replace(settings, judge_instruction=False)
+    r = run(case, residents, ScriptedBackend(seven_five), s)
+    assert (r.stop_reason, r.rounds_used, r.judge_instruction_round) == ("stalemate", 3, None)
+    assert check_run(r) == []
+    data = json.loads(r.to_json_line())
+    assert not {"judge_instruction", "instruction_by_round", "judge_instruction_round"} & set(data)
+
+
+def converges_after(instruction_round: int):
+    """7 A / 5 C until the judge's instruction, then everyone moves to B."""
+    def position(seat: int, round_: int):
+        return ("B", 20) if round_ > instruction_round else seven_five(seat)
+    return position
+
+
+def test_judge_instruction_then_unanimous(case, residents, settings):
+    r = run(case, residents, ScriptedBackend(converges_after(3), by_round=True), settings)
+    assert (r.judge_instruction_round, r.stop_reason, r.rounds_used, r.final_verdict) == (3, "unanimous", 4, "B")
+    assert check_run(r) == []
+
+
+def test_judge_instruction_by_round_when_verdicts_keep_changing(case, residents, settings):
+    r = run(case, residents, ScriptedBackend(flipping, by_round=True), settings)
+    assert (r.judge_instruction_round, r.stop_reason, r.rounds_used) == (6, "max_rounds", 9)
+    assert check_run(r) == []
+
+
+class PromptRecorder(ScriptedBackend):
+    def __init__(self, position, **kw) -> None:
+        super().__init__(position, **kw)
+        self.delib: list[tuple[int, str]] = []  # (round, user prompt)
+
+    async def structured(self, system, user, output_model, *, max_tokens=800, seed_key=""):
+        if ":deliberation:" in seed_key:
+            self.delib.append((int(ROUND_RE.search(seed_key).group(1)), user))
+        return await super().structured(system, user, output_model, max_tokens=max_tokens, seed_key=seed_key)
+
+
+def test_prompts_carry_the_instruction_only_after_it(case, residents, settings):
+    from engine.prompts import JUDGE_INSTRUCTION, judge_instruction_text
+
+    backend = PromptRecorder(seven_five)
+    r = run(case, residents, backend, settings)
+    assert r.judge_instruction_round == 3
+    assert len(backend.delib) == 12 * r.rounds_used
+    for round_, user in backend.delib:
+        if round_ <= 3:
+            assert JUDGE_INSTRUCTION not in user and "judge's further instruction" not in user
+        else:
+            assert user.endswith(judge_instruction_text(3))
+            assert "after round 3" in user
 
 
 def test_stalemate_disabled_runs_to_max(case, residents, settings):
@@ -433,8 +497,13 @@ def test_persuadability_line_matches_juror(case, residents, settings):
                 prompts.append((int(SEAT_RE.search(system[-1].text).group(1)), user))
             return await super().structured(system, user, output_model, max_tokens=max_tokens, seed_key=seed_key)
 
+    from engine.prompts import judge_instruction_text
+
     r = run(case, residents, NoteBackend(), settings)
     by_seat = {j.seat: j.persuadability for j in r.jurors}
     assert len(prompts) == 12 * 15 + 12 * r.rounds_used
+    tail = "\n\n" + judge_instruction_text(r.judge_instruction_round) if r.judge_instruction_round else None
     for seat, user in prompts:
+        if tail and user.endswith(tail):  # after the judge's instruction it closes the prompt
+            user = user.removesuffix(tail)
         assert user.endswith(persuadability_note(by_seat[seat])), seat

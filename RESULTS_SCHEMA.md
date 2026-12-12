@@ -6,6 +6,8 @@
 > **v1.1:** jurors hear the trial (facts, evidence, witnesses, legal rules) before the arguments, with its own `evidence` measurement; each argument is measured in its own call; deliberation runs up to `max_rounds` (default 6) and stops early once the jury is unanimous; personality (`persuadability`, `assertiveness`) is derived from `residents.csv`. Adds `max_rounds`, `stop_reason`, `assertiveness` and the `evidence` phase.
 >
 > **v1.2:** speakers rotate each round, chosen from the current standings so every position is heard and different jurors get the floor; deliberation also stops early on a stalemate (no juror's verdict changed for `stalemate_rounds` rounds). Adds `stalemate_rounds`, `speaker_rule.rotate` and `stop_reason: "stalemate"`; `role` now means the juror's role in round 1; `influenced_by` must be someone who spoke in that same round. Jurors give their reason before their verdict and numbers (`prompt_version` `v2`).
+>
+> **v1.3:** a deadlocked jury is not stopped the first time: as in a real trial, the judge gives a supplemental verdict-urging ("Allen-type") instruction once and sends the jury back (stalemate, or still no verdict after `instruction_by_round`); stalemate then counts again from the instruction. `max_rounds` is 9 in `config/storm_lake.toml`. Adds the optional `judge_instruction`, `instruction_by_round` and `judge_instruction_round`; all three are absent when the instruction is off, so a 1.2 file is read as 1.3 without them (`prompt_version` `v4`).
 
 ## In one minute
 
@@ -25,10 +27,11 @@
    - plus `swing` extra speakers: the least-heard jurors (fewest turns, then didn't speak last round), and among them the lowest confidence, then leaning closest to 0
    - speakers talk in order of assertiveness; everyone else listens that round
    - a juror's `role` records their round-1 part (`speaker_guilty` for A/B, `speaker_not_guilty` for C, `swing`, `listener`); who spoke later is in `turns`
-5. **Deliberation (up to `max_rounds`, default 6):** each speaker makes one statement (a `turn`), hearing the earlier speakers of that round, and updates their own leaning in the same call. Each listener re-scores once per round and names who moved them (`influenced_by`). After each round, deliberation stops early if every juror's latest verdict is the same (`stop_reason: "unanimous"`), or if no juror's verdict has changed for `stalemate_rounds` rounds in a row (`"stalemate"`, default 3; the verdicts after the arguments count as round 0). Otherwise it continues until `max_rounds` (`"max_rounds"`). If more than one applies, unanimous wins, then stalemate.
+5. **Deliberation (up to `max_rounds`, 9 in `config/storm_lake.toml`):** each speaker makes one statement (a `turn`), hearing the earlier speakers of that round, and updates their own leaning in the same call. Each listener re-scores once per round and names who moved them (`influenced_by`). After each round, deliberation stops early if every juror's latest verdict is the same (`stop_reason: "unanimous"`), or if no juror's verdict has changed for `stalemate_rounds` rounds in a row (`"stalemate"`, default 3; the verdicts after the arguments count as round 0). Otherwise it continues until `max_rounds` (`"max_rounds"`). If more than one applies, unanimous wins, then stalemate.
+   - **The judge's instruction** (`judge_instruction` on): the first time a jury with no verdict would stop on a stalemate, or is still without a verdict after round `instruction_by_round` (default 6), the judge instead gives a supplemental verdict-urging instruction, modelled on the ABA/Allen-type charge and addressed to every juror alike (deliberate with a view to agreeing if you can without violence to your own judgment; re-examine your views, but don't give up an honest conviction just because of the others or to return a verdict; otherwise the case may be tried again). The jury goes back; every later deliberation prompt ends with the instruction. Given at most once, recorded as `judge_instruction_round`. After it, a stalemate needs `stalemate_rounds` unchanged rounds counted from the instruction round (its verdicts are the new round 0), and `max_rounds` is still the hard stop. Stop reasons are unchanged. "No verdict" means the `decision_rule` gives `hung` (for `unanimous`: not every juror agrees).
 6. **Final vote:** the last deliberation measurement is the vote. Code applies `decision_rule` to get `final_verdict`.
 
-Calls per jury: 12 (gut) + 12 (trial) + 12 × 15 (one per argument) + up to 6 × 12 (deliberation: each juror speaks or listens once a round) = **at most 276**, fewer when the jury stops early (unanimous or stalemate). The trial and argument calls share a cached prompt prefix; check `cost_usd` after real runs.
+Calls per jury: 12 (gut) + 12 (trial) + 12 × 15 (one per argument) + up to 9 × 12 (deliberation: each juror speaks or listens once a round) = **at most 312**, fewer when the jury stops early (unanimous or stalemate). The trial and argument calls share a cached prompt prefix; check `cost_usd` after real runs.
 
 **Personality (code, not LLM):** `persuadability` and `assertiveness` (0–100) come from `engine/persona.py`: transparent rules on `residents.csv` columns (ideology, party, trust in people, occupation, education, English ability) plus stable per-resident noise, so the same resident has the same personality in every run. Race/ethnicity, origin, ancestry, birthplace, home language and sex never affect either score. These are heuristics, not validated measures.
 
@@ -48,13 +51,15 @@ Calls per jury: 12 (gut) + 12 (trial) + 12 × 15 (one per argument) + up to 6 ×
 
 ```json
 {
-  "schema_version": "1.2",
+  "schema_version": "1.3",
   "run_id": "run-007", "seed": 7, "case_id": "night_knock", "mock": false,
   "jury_size": 12, "decision_rule": "unanimous",
   "argument_order": ["D3", "P2", "P5"], "arguments_removed": [], "wildcards": [],
   "speaker_rule": {"threshold": 60, "per_side": 2, "swing": 1, "rotate": true},
-  "max_rounds": 6, "stalemate_rounds": 3, "rounds_used": 4, "stop_reason": "stalemate", "final_verdict": "hung",
-  "model_juror": "…", "prompt_version": "v2",
+  "max_rounds": 9, "stalemate_rounds": 3,
+  "judge_instruction": true, "instruction_by_round": 6, "judge_instruction_round": 3,
+  "rounds_used": 6, "stop_reason": "stalemate", "final_verdict": "hung",
+  "model_juror": "…", "prompt_version": "v4",
   "tokens_in": 0, "tokens_out": 0, "cost_usd": 0.0, "duration_s": 0.0,
   "jurors": [
     {
@@ -97,10 +102,13 @@ Calls per jury: 12 (gut) + 12 (trial) + 12 × 15 (one per argument) + up to 6 ×
 | `arguments_removed` | list | config | Arguments left out in this run | "Remove one argument" tests (CASE_FILE §10) |
 | `wildcards` | list | config | Wildcard facts admitted, e.g. `["X1"]` | "What if this came in" tests |
 | `speaker_rule` | obj | config | `threshold` (kept for reference, not used by rotation), `per_side`, `swing`, `rotate` (`true` = speakers re-picked every round) | Changing it changes who speaks: compare only runs with the same rule |
-| `max_rounds` | int | config | Round limit for this run (default 6, `config/storm_lake.toml` `[deliberation]`) | Compare only runs with the same limit |
-| `stalemate_rounds` | int | config | End early if no juror's verdict changed for this many rounds (default 3; 0 = off) | Compare only runs with the same setting |
+| `max_rounds` | int | config | Round limit for this run (9 in `config/storm_lake.toml` `[deliberation]`; 6 if the config doesn't set it) | Compare only runs with the same limit |
+| `stalemate_rounds` | int | config | End early if no juror's verdict changed for this many rounds (default 3; 0 = off). With the judge's instruction, counted again from the instruction | Compare only runs with the same setting |
+| `judge_instruction` | bool | config | Optional (1.3). `true` if the judge's verdict-urging instruction was switched on for this run; absent = `false` (1.2 behaviour: stop on the first stalemate) | Hung rates with and without the instruction are not comparable |
+| `instruction_by_round` | int | config | Optional (1.3), only with `judge_instruction`. The instruction is given after this round at the latest if there is no verdict yet (default 6; always < `max_rounds`) | Needed to check when the instruction was due |
+| `judge_instruction_round` | int | **code** | Optional (1.3). The round after which the judge gave the instruction; absent if it was never given | How many juries needed it, and whether they then agreed |
 | `rounds_used` | int | code | Deliberation rounds actually run (≤ `max_rounds`) | 0 = no deliberation; fewer than `max_rounds` means the jury stopped early |
-| `stop_reason` | str | **code** | `unanimous` (every juror's latest verdict matched after a round), `stalemate` (no verdict changed for `stalemate_rounds` rounds) or `max_rounds` | Separates early agreement from running out of rounds |
+| `stop_reason` | str | **code** | `unanimous` (every juror's latest verdict matched after a round), `stalemate` (no verdict changed for `stalemate_rounds` rounds; after the judge's instruction, counted from it) or `max_rounds` | Separates early agreement from running out of rounds |
 | `final_verdict` | str | **code** | `A`/`B`/`C`/`hung` from final votes + rule | Feeds the verdict chart; never let the LLM declare it |
 | `model_juror`, `prompt_version` | str | code | What produced the run | Don't mix runs from different prompts |
 | `tokens_in`, `tokens_out`, `cost_usd`, `duration_s` | num | code | Run cost | Cost tracking (PROJECT_BRIEF §4.7) and the pitch's "£ per mock jury" |
@@ -173,4 +181,6 @@ Use these to show where a `hung` jury ended up (e.g. "hung, 11–1 for B"). They
 - `influenced_by` is a juror who has a turn in the same round (and not the juror themself)
 - `final_verdict` matches `decision_rule` applied to each juror's last verdict
 - `rounds_used` ≤ `max_rounds`; `stop_reason` is `unanimous` only if every juror's last verdict is the same, `stalemate` only if no verdict changed over the last `stalemate_rounds` rounds, `max_rounds` only if `rounds_used` = `max_rounds`
+- the judge's instruction (1.3): `instruction_by_round` and `judge_instruction_round` only with `judge_instruction`, and only with `schema_version` 1.3; 1 ≤ `judge_instruction_round` < `rounds_used`; the instruction was due (no verdict, and a stalemate or round `instruction_by_round`) and given at the first round it was due, once; deliberation went past a stalemate only at that round; afterwards it stopped exactly where the rules say (stalemate counted from the instruction). Checked by replaying the stop rules on the recorded verdicts
+- readers accept `schema_version` 1.2 and 1.3
 - on failure: keep the row, set `"valid": false` and `"error"`

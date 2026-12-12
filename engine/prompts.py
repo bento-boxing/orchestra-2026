@@ -10,7 +10,9 @@ Layout of every juror call (caching depends on it):
 
 Update calls (argument, speaker, listener) end with the juror's own previous position
 and a short per-call line chosen by their persuadability band; both go at the very end of
-the user prompt so everything before them is shared between jurors.
+the user prompt so everything before them is shared between jurors. Deliberation calls
+after the judge's verdict-urging instruction (`judge_instruction_after`) add that
+instruction after them, as the last paragraph; the system blocks never change.
 
 Nothing case-specific is hard-coded: court, charge, verdict options and their elements all
 come from the Case, so the base blocks are byte-stable per case and work for any case file.
@@ -57,6 +59,8 @@ __all__ = [
     "speaker_prompt",
     "listener_prompt",
     "persuadability_note",
+    "JUDGE_INSTRUCTION",
+    "judge_instruction_text",
 ]
 
 # ---------------------------------------------------------------------------
@@ -438,6 +442,40 @@ def argument_prompt(case: Case, heard: Sequence[str], *, previous: Position, per
     )
 
 
+# The judge's supplemental ("Allen-type") instruction to a deadlocked jury, after the
+# ABA standard wording: addressed to every juror, majority and minority alike, and
+# balanced (re-examine your views, but keep an honest conviction). Case-agnostic.
+JUDGE_INSTRUCTION = (
+    "You have not yet reached a verdict. It is your duty as jurors to consult with one "
+    "another and to deliberate with a view to reaching an agreement, if you can do so "
+    "without violence to your individual judgment. Each of you must decide the case for "
+    "yourself, but only after an impartial consideration of the evidence with your fellow "
+    "jurors. In the course of your deliberations, do not hesitate to re-examine your own "
+    "views and change your opinion if you are convinced it is wrong. But do not give up "
+    "your honest conviction about the weight or effect of the evidence solely because of "
+    "the opinion of your fellow jurors, or for the mere purpose of returning a verdict. "
+    "This applies to each of you equally, whatever your present view and however many "
+    "jurors share it. If you cannot agree, the case may have to be tried again before "
+    "another jury."
+)
+
+
+def judge_instruction_text(after_round: int) -> str:
+    """The closing paragraph of every deliberation prompt after the judge's instruction."""
+    return (
+        f"The judge's further instruction: after round {after_round}, because the jury had "
+        "not reached a verdict, the judge called the jury back into the courtroom, gave "
+        "this instruction to all jurors, and sent the jury back to keep deliberating:\n"
+        f'"{JUDGE_INSTRUCTION}"'
+    )
+
+
+def _with_instruction(text: str, judge_instruction_after: int | None) -> str:
+    if judge_instruction_after is None:
+        return text
+    return text + "\n\n" + judge_instruction_text(judge_instruction_after)
+
+
 def _deliberation_context(
     round_: int, standings: Sequence[Standing], recent: Sequence[SpokenTurn], seat: int
 ) -> str:
@@ -475,8 +513,11 @@ def speaker_prompt(
     *,
     previous: Position,
     persuadability: int,
+    judge_instruction_after: int | None = None,
 ) -> str:
-    return (
+    """`judge_instruction_after`: the round after which the judge gave the instruction
+    (None = not given yet); the instruction then closes the prompt."""
+    return _with_instruction(
         _deliberation_context(round_, standings, recent, seat)
         + f"\n\nIt is your turn to speak, Juror {seat}. Say what you honestly think to the "
         "room, in natural spoken language, as the person you are: 40 to 110 words. Respond "
@@ -484,7 +525,8 @@ def speaker_prompt(
         "Talk about the evidence itself, not its ids; put the ids you relied on in refs. "
         "Then report your position after speaking. First give your reason, then your verdict "
         "and leaning, then your confidence.\n\n"
-        + _previous_text(previous, "this round", "the discussion so far", persuadability)
+        + _previous_text(previous, "this round", "the discussion so far", persuadability),
+        judge_instruction_after,
     )
 
 
@@ -497,14 +539,17 @@ def listener_prompt(
     *,
     previous: Position,
     persuadability: int,
+    judge_instruction_after: int | None = None,
 ) -> str:
+    """`judge_instruction_after` as for `speaker_prompt`."""
     who = ", ".join(f"Juror {s}" for s in speaker_seats) or "nobody"
-    return (
+    return _with_instruction(
         _deliberation_context(round_, standings, recent, seat)
         + f"\n\nYou are Juror {seat}. This round you listened; the jurors who spoke were: {who}.\n\n"
         "Report your position now. First give your reason, then your verdict and leaning. "
         "If what one of those speakers said actually changed your position this round, put "
         "their seat number in influenced_by_seat; otherwise set it to null. If there is "
         "something you still want to know, put it in question and its id in q_target.\n\n"
-        + _previous_text(previous, "this round", "what you heard this round", persuadability)
+        + _previous_text(previous, "this round", "what you heard this round", persuadability),
+        judge_instruction_after,
     )

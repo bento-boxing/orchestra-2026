@@ -4,8 +4,13 @@ from collections import Counter
 import pytest
 
 from engine.rules import (
+    CONTINUE,
+    GIVE_INSTRUCTION,
+    STOP,
     SpeakerPick,
+    Step,
     assign_roles,
+    deliberation_step,
     final_verdict,
     is_stalemate,
     is_unanimous,
@@ -141,6 +146,100 @@ def test_stalemate_with_mapping_history():
     a = {"j1": "A", "j2": "C"}
     assert is_stalemate(2, [a, dict(a), dict(reversed(list(a.items())))], 2)
     assert not is_stalemate(2, [a, a, {"j1": "C", "j2": "C"}], 2)
+
+
+# deliberation_step (the judge's instruction)
+
+JUDGE = DeliberationSettings(max_rounds=9, stalemate_rounds=3, judge_instruction=True, instruction_by_round=6)
+SPLIT_B = ["A"] * 7 + ["C"] * 4 + ["B"]  # a different split, to make a verdict change
+
+
+def steps(history, settings=JUDGE):
+    """Run deliberation_step round by round, as run_jury does: (instruction round, stop round, reason)."""
+    instruction = None
+    for r in range(1, len(history)):
+        step = deliberation_step(r, history, settings, instruction)
+        if step.action == GIVE_INSTRUCTION:
+            instruction = r
+        elif step.action == STOP:
+            return instruction, r, step.stop_reason
+    return instruction, None, None
+
+
+def test_step_stalemate_gives_instruction_then_continues():
+    history = [SPLIT] * 4
+    assert deliberation_step(3, history, JUDGE, None) == Step(GIVE_INSTRUCTION)
+    assert deliberation_step(3, history, JUDGE, None).stop_reason is None
+    # Unchanged since the instruction, but not yet for stalemate_rounds rounds after it.
+    assert deliberation_step(4, [SPLIT] * 5, JUDGE, 3) == Step(CONTINUE)
+
+
+def test_step_post_instruction_stalemate_needs_stalemate_rounds_after_it():
+    history = [SPLIT] * 10
+    assert deliberation_step(5, history, JUDGE, 3) == Step(CONTINUE)
+    assert deliberation_step(6, history, JUDGE, 3) == Step(STOP, "stalemate")
+    assert steps([SPLIT] * 10) == (3, 6, "stalemate")
+    # A change after the instruction restarts the count.
+    history = [SPLIT] * 4 + [SPLIT_B] * 6
+    assert steps(history) == (3, 7, "stalemate")
+
+
+def test_step_instruction_by_round_without_stalemate():
+    history = changing(9)  # never stalls
+    assert deliberation_step(5, history, JUDGE, None) == Step(CONTINUE)
+    assert deliberation_step(6, history, JUDGE, None) == Step(GIVE_INSTRUCTION)
+    assert steps(history) == (6, 9, "max_rounds")
+
+
+def test_step_unanimity_wins():
+    assert deliberation_step(3, [SPLIT, ["B"] * 12, ["B"] * 12, ["B"] * 12], JUDGE, None) == Step(STOP, "unanimous")
+    assert deliberation_step(6, changing(5) + [["C"] * 12], JUDGE, None) == Step(STOP, "unanimous")
+    # After the instruction too.
+    assert steps([SPLIT] * 4 + [["C"] * 12]) == (3, 4, "unanimous")
+
+
+def test_step_max_rounds_is_a_hard_stop():
+    s = DeliberationSettings(max_rounds=7, stalemate_rounds=3, judge_instruction=True, instruction_by_round=6)
+    assert steps(changing(7), s) == (6, 7, "max_rounds")
+    # Stalemate after round 5 -> instruction; another would need round 8, past max_rounds.
+    history = changing(2) + [changing(2)[2]] * 5
+    assert steps(history, s) == (5, 7, "max_rounds")
+    # Never an instruction at the last round, even if the caller skipped it before.
+    assert deliberation_step(7, [SPLIT] * 8, s, None) == Step(STOP, "stalemate")
+
+
+def test_step_instruction_only_once():
+    with pytest.raises(ValueError):
+        deliberation_step(3, [SPLIT] * 4, JUDGE, 3)
+    with pytest.raises(ValueError):
+        deliberation_step(3, [SPLIT] * 4, JUDGE, 0)
+    # Given already: a stalemate counted from the instruction stops, no second instruction.
+    assert deliberation_step(9, [SPLIT] * 10, JUDGE, 6) == Step(STOP, "stalemate")
+
+
+def test_step_disabled_is_the_old_stop_logic():
+    old = DeliberationSettings(max_rounds=9, stalemate_rounds=3)
+    histories = [[SPLIT] * 10, changing(9), [SPLIT] * 3 + [["C"] * 12], changing(2) + [SPLIT] * 8]
+    for history in histories:
+        for r in range(1, len(history)):
+            reason = stop_reason_after_round(r, history, old)
+            expected = Step(STOP, reason) if reason else Step(CONTINUE)
+            assert deliberation_step(r, history, old, None) == expected
+    assert steps([SPLIT] * 10, old) == (None, 3, "stalemate")
+
+
+def test_step_no_instruction_when_the_rule_gives_a_verdict():
+    s = DeliberationSettings(decision_rule="majority_10", max_rounds=9, judge_instruction=True,
+                             instruction_by_round=6)
+    ten_two = ["B"] * 10 + ["C"] * 2
+    assert steps([ten_two] * 10, s) == (None, 3, "stalemate")
+    seven_five = ["A"] * 7 + ["C"] * 5  # hung under majority_10
+    assert steps([seven_five] * 10, s) == (3, 6, "stalemate")
+
+
+def test_step_stalemate_off_uses_instruction_by_round():
+    s = DeliberationSettings(max_rounds=9, stalemate_rounds=0, judge_instruction=True, instruction_by_round=6)
+    assert steps([SPLIT] * 10, s) == (6, 9, "max_rounds")
 
 
 def test_stop_reason_needs_full_history():
@@ -361,7 +460,8 @@ def test_load_settings_real_config(monkeypatch):
     monkeypatch.delenv("JURY_CONFIG", raising=False)
     s = load_settings()
     assert s.jury_size == 12
-    assert s.max_rounds == 6
+    assert s.max_rounds == 9
+    assert (s.judge_instruction, s.instruction_by_round) == (True, 6)
     assert s.stop_when_unanimous is True
     assert s.decision_rule == "unanimous"
     assert s.stalemate_rounds == 3
@@ -386,6 +486,20 @@ def test_load_settings_stalemate_default(tmp_path):
     cfg = tmp_path / "venue.toml"
     cfg.write_text("[deliberation]\nmax_rounds = 4\n")
     assert load_settings(cfg).stalemate_rounds == 3
+    assert load_settings(cfg).judge_instruction is False  # off unless the config turns it on
+
+
+def test_settings_defaults_unchanged():
+    s = DeliberationSettings()
+    assert (s.max_rounds, s.stalemate_rounds, s.judge_instruction) == (6, 3, False)
+
+
+@pytest.mark.parametrize("by_round, max_rounds", [(6, 6), (7, 6), (0, 6), (1, 1)])
+def test_settings_validate_instruction_by_round(by_round, max_rounds):
+    with pytest.raises(ValueError, match="instruction_by_round"):
+        DeliberationSettings(max_rounds=max_rounds, judge_instruction=True, instruction_by_round=by_round)
+    # Only checked when the instruction is on.
+    DeliberationSettings(max_rounds=max_rounds, judge_instruction=False, instruction_by_round=by_round)
 
 
 @pytest.mark.parametrize(

@@ -10,6 +10,7 @@ import pytest
 
 from engine import run as run_mod
 from engine.events import (
+    JudgeInstruction,
     JuryDrawn,
     MeasurementTaken,
     PhaseStarted,
@@ -129,6 +130,15 @@ def test_round_ended_and_stop():
     )
 
 
+def test_judge_instruction_line():
+    ev = JudgeInstruction(run_id=RID, after_round=4, tally={"A": 1, "B": 6, "C": 5})
+    assert one(ev) == (
+        f"[{RID}] ⚖ judge's instruction after round 4 (A 1 · B 6 · C 5): "
+        "the jury is sent back to keep deliberating"
+    )
+    assert wanted(ev, "all") and wanted(ev, "deliberation")
+
+
 def test_colour_only_when_asked():
     coloured = Style(colour=True, width=100)
     ev = measurement(verdict="B", prev_verdict="C", verdict_changed=True, leaning_delta=5, prev_leaning=-25)
@@ -191,6 +201,15 @@ def test_cli_live_with_fake_backend(tmp_path, capsys):
     assert [json.loads(line)["run_id"] for line in out.read_text().splitlines()] == [r.run_id for r in records]
     kinds = {json.loads(line)["kind"] for line in events.read_text().splitlines()}
     assert {"jury_drawn", "measurement", "statement", "round_ended", "stopped"} <= kinds
+    # --max-rounds 2 moves the config's judge's instruction to round 1.
+    assert all(r.instruction_by_round == 1 for r in records)
+    for r in records:
+        if r.judge_instruction_round is not None:
+            assert f"[{r.run_id}] ⚖ judge's instruction after round 1 (" in printed
+    judge = [json.loads(line) for line in events.read_text().splitlines() if '"judge_instruction"' in line]
+    assert [(e["run_id"], e["after_round"]) for e in judge] == [
+        (r.run_id, 1) for r in records if r.judge_instruction_round is not None
+    ]
 
 
 def test_cli_live_deliberation_one_run(tmp_path, capsys):

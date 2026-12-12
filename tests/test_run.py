@@ -243,6 +243,21 @@ def test_summary_numbers():
     assert "FAILED       r-0005: RuntimeError: x" in text
 
 
+def test_summary_judge_line():
+    instructed = {"judge_instruction": True, "instruction_by_round": 4, "judge_instruction_round": 2}
+    records = [
+        make_run("r-0001", 1, "A").model_copy(update=instructed),
+        make_run("r-0002", 2, "hung").model_copy(update=instructed),
+        make_run("r-0003", 3, "B").model_copy(update={**instructed, "judge_instruction_round": None}),
+        make_run("r-0004", 4, "C"),
+    ]
+    s = run_mod.summarize(records, problem_counts=[0] * 4)
+    assert (s.judge_enabled, s.instructed, s.instructed_verdict) == (3, 2, 1)
+    assert "judge:       2 instructed, 1 then reached a verdict" in run_mod.format_summary(s)
+    # No line when no run had the instruction switched on.
+    assert "judge:" not in run_mod.format_summary(run_mod.summarize(records[3:], problem_counts=[0]))
+
+
 def test_summary_of_nothing():
     s = run_mod.summarize([], failures=[("r-0001", "boom")])
     assert s.completed == 0 and s.failed == 1 and s.avg_rounds == 0 and s.verdict_pct("A") == 0
@@ -284,6 +299,31 @@ def test_main_passes_settings_override(tmp_path, monkeypatch):
     ((max_rounds, backend_name, case_id, n_residents),) = seen
     assert (max_rounds, backend_name, case_id) == (2, "fake", "night_knock")
     assert n_residents > 1000
+
+
+@pytest.mark.parametrize("argv, expected", [
+    ([], (9, True, 6)),  # the config
+    (["--max-rounds", "7"], (7, True, 6)),
+    (["--max-rounds", "3"], (3, True, 2)),  # instruction_by_round must stay < max_rounds
+    (["--max-rounds", "1"], (1, False, 6)),  # no round left after an instruction
+    (["--no-judge-instruction"], (9, False, 6)),
+    (["--no-judge-instruction", "--max-rounds", "3"], (3, False, 6)),
+])
+def test_main_judge_instruction_settings(tmp_path, monkeypatch, capsys, argv, expected):
+    seen = []
+
+    async def run_jury(case, residents, backend, settings, options):
+        seen.append((settings.max_rounds, settings.judge_instruction, settings.instruction_by_round))
+        return make_run(options.run_id, options.seed)
+
+    install_stub(monkeypatch, run_jury)
+    run_mod.main(["--backend", "fake", "--out", str(tmp_path / "r.jsonl"), *argv])
+    assert seen == [expected]
+    printed = capsys.readouterr().out
+    if expected[1]:
+        assert f"judge's instruction on stalemate or after round {expected[2]}" in printed
+    else:
+        assert "no judge's instruction" in printed
 
 
 def test_main_refuses_duplicates_with_system_exit(tmp_path, monkeypatch):

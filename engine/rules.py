@@ -134,6 +134,83 @@ def stop_reason_after_round(
     return None
 
 
+CONTINUE = "continue"
+GIVE_INSTRUCTION = "give_instruction"
+STOP = "stop"
+
+
+@dataclass(frozen=True)
+class Step:
+    """What happens after a round: `action` is CONTINUE, GIVE_INSTRUCTION (the judge's
+    verdict-urging instruction, then deliberation continues) or STOP (with `stop_reason`)."""
+
+    action: str
+    stop_reason: str | None = None
+
+
+def _has_verdict(verdicts: Sequence[str], settings: DeliberationSettings) -> bool:
+    """True if the decision rule already gives a verdict (not hung). For the unanimous
+    rule this is "every juror agrees". Unreadable verdicts count as no verdict."""
+    try:
+        return final_verdict(verdicts, settings.decision_rule, settings.jury_size) != HUNG
+    except ValueError:
+        return False
+
+
+def deliberation_step(
+    round_: int,
+    verdict_history: Sequence[RoundVerdicts],
+    settings: DeliberationSettings,
+    instruction_round: int | None,
+) -> Step:
+    """What happens after `round_` (1-based), with the judge's instruction.
+
+    `verdict_history` as for `stop_reason_after_round`; `instruction_round` is the round
+    after which the judge gave the instruction (None = not yet, else 1..round_-1).
+
+    With `settings.judge_instruction` off this is exactly `stop_reason_after_round`.
+    With it on:
+
+    - "unanimous" (with `stop_when_unanimous`) always stops first.
+    - Before the instruction: if the jury has no verdict under the decision rule and
+      either a stalemate holds (`is_stalemate`) or `round_ >= instruction_by_round`,
+      the judge gives the instruction (GIVE_INSTRUCTION) instead of stopping. Otherwise
+      the old rules apply (stalemate, then max_rounds), which only matter for a jury
+      that already has a verdict but is not unanimous, or a call past the limits.
+    - After the instruction: the verdicts after `instruction_round` are the new round 0,
+      so "stalemate" needs `stalemate_rounds` unchanged rounds after the instruction;
+      "max_rounds" stops at `max_rounds` as always.
+
+    Stop priority stays "unanimous" > "stalemate" > "max_rounds", and the instruction is
+    given at most once (the caller passes the round it was given back in).
+    """
+    if not settings.judge_instruction:
+        reason = stop_reason_after_round(round_, verdict_history, settings)
+        return Step(STOP, reason) if reason is not None else Step(CONTINUE)
+    _check_history(round_, verdict_history)
+    latest = _values(verdict_history[round_])
+    if settings.stop_when_unanimous and is_unanimous(latest):
+        return Step(STOP, STOP_UNANIMOUS)
+
+    k = settings.stalemate_rounds
+    if instruction_round is None:
+        stalled = is_stalemate(round_, verdict_history, k)
+        if not _has_verdict(latest, settings) and round_ < settings.max_rounds and (
+            stalled or round_ >= settings.instruction_by_round
+        ):
+            return Step(GIVE_INSTRUCTION)
+    else:
+        if not 1 <= instruction_round < round_:
+            raise ValueError(f"instruction_round must be 1..{round_ - 1}, got {instruction_round}")
+        stalled = is_stalemate(round_ - instruction_round, verdict_history[instruction_round:], k)
+
+    if stalled:
+        return Step(STOP, STOP_STALEMATE)
+    if round_ >= settings.max_rounds:
+        return Step(STOP, STOP_MAX_ROUNDS)
+    return Step(CONTINUE)
+
+
 # ---------------------------------------------------------------------------
 # Speaker rotation
 # ---------------------------------------------------------------------------
