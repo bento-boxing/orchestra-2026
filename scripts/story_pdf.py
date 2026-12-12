@@ -62,6 +62,19 @@ def blank_row(im: Image.Image, target: int, span: int) -> int:
     return target
 
 
+def close(a, b, tol=12) -> bool:
+    return all(abs(x - y) <= tol for x, y in zip(a, b))
+
+
+def trim(im: Image.Image) -> Image.Image:
+    """Cut the strip of page background a chapter screenshot can carry at its bottom edge."""
+    bg = im.getpixel((2, 2))
+    y = im.height - 1
+    while y > im.height // 2 and not close(im.getpixel((2, y)), bg):
+        y -= 1
+    return im.crop((0, 0, im.width, y + 1))
+
+
 def pieces(im: Image.Image) -> list[Image.Image]:
     if im.height * (PAGE_W / im.width) <= PAGE_H / MAX_SHRINK:
         return [im]
@@ -77,13 +90,13 @@ def pieces(im: Image.Image) -> list[Image.Image]:
 def on_page(im: Image.Image) -> Image.Image:
     s = min(PAGE_W / im.width, PAGE_H / im.height)
     im = im.resize((round(im.width * s), round(im.height * s)), Image.LANCZOS)
-    page = Image.new("RGB", (PAGE_W, PAGE_H), im.getpixel((im.width - 2, im.height - 2)))
+    page = Image.new("RGB", (PAGE_W, PAGE_H), im.getpixel((2, 2)))  # the chapter's own background
     page.paste(im, ((PAGE_W - im.width) // 2, (PAGE_H - im.height) // 2))
     return page
 
 
 def write_pdf(files: list[Path]) -> None:
-    pages = [on_page(p) for f in files for p in pieces(Image.open(f).convert("RGB"))]
+    pages = [on_page(p) for f in files for p in pieces(trim(Image.open(f).convert("RGB")))]
     pages[0].save(OUT, save_all=True, append_images=pages[1:], resolution=150, quality=88)
     print("wrote", OUT, len(pages), "pages, all", f"{PAGE_W}x{PAGE_H}")
 
