@@ -31,9 +31,35 @@ uv run python -m pipeline.validate   config/storm_lake.toml
 
 No API keys needed. Seeded, so the same output every time.
 
+## Run it for another county
+
+Everything specific to a place is in the venue config (`config/*.toml`); the pipeline and the engine read it from there. [`config/examples/gainesville_ga.toml`](config/examples/gainesville_ga.toml) (Hall County, Georgia) is a worked example.
+
+1. **Write a config.** Copy `config/storm_lake.toml` (or the example) and set `[venue]`: `name = "<Town>, <State>"`, `county_name`, and the FIPS codes `state_fips`, `county_fips`, `place_fips` (the town) and `state_abbr` (lower case, as in the Census PUMS file names). Codes: <https://www.census.gov/library/reference/code-lists/ansi.html>. From these the config derives the data folder (`data/<town>/`), the area ids (`<town>`, `rural_<county>`), the resident id prefix (county initials), the state name and the Census region. Any of them can be set explicitly (see the comments in `config/storm_lake.toml`).
+2. **Fetch and build** (no API keys; Census, BLS, the county election results file and the GSS are public):
+
+   ```bash
+   uv run python -m pipeline.fetch      config/<venue>.toml
+   uv run python -m pipeline.snapshot   config/<venue>.toml
+   uv run python -m pipeline.population config/<venue>.toml
+   uv run python -m pipeline.validate   config/<venue>.toml
+   ```
+
+   Read `data/<venue>/processed/validation.md`: the pool should match the Census jury-pool totals and the county's 2024 vote. The raw downloads are tens of MB: add `data/<venue>/` to `.gitignore` unless the team wants it committed.
+3. **Point the engine at it.** In `.env` set `JURY_CONFIG=config/<venue>.toml` and leave `CASE_JSON`, `RESIDENTS_CSV` and `RESULTS_JSONL` blank: they then default to the config's `[case] path`, `data/<venue>/processed/residents.csv` and `data/<venue>/results/runs.jsonl`. (If they still name Storm Lake's files, `engine.run` stops with an error rather than mixing venues.) Persona text then says "You live in the town of <Town>" / "in rural <County>, outside <Town>" and "born in <State>".
+
+**Automatic:** Census tables (town, county, state), PUMS microdata for the PUMA(s) covering the county, the county's presidential results, BLS QCEW, GSS attitudes; raking to the town and rest-of-county totals; party calibration to the county's latest vote; area names; persona place text.
+
+**Written by hand:**
+
+- **The case** (`[case] path`). `data/storm_lake/case/night_knock.json` encodes *Iowa* law: the charge and lesser offence, the verdict options and their elements, `legal_rules` (self-defense, no duty to retreat at home, presumptions), the court name and the story's place names. A venue in another state needs its own case file with that state's offence definitions and jury instructions, checked by a lawyer. The judge's verdict-urging ("Allen-type") instruction is the ABA standard wording (`JUDGE_INSTRUCTION` in `engine/prompts.py`); some states restrict such instructions, so check it, or set `judge_instruction = false` in `[deliberation]`.
+- **The local-industry flag** (`[economy]`): `key_industry_codes` (ACS PUMS `INDP` codes), a short `key_industry_label`, the persona phrase `key_industry_workplace` and, for the snapshot, the QCEW `key_industry_naics` code. Leave the codes out if no single employer dominates. The column keeps its Storm Lake name, `works_in_meatpacking`, so `graph/` and `web/` keep working.
+- **`town_community`** if the town is not a small city (10,000–49,999 people): `urban_suburban` or `rural`. It picks the GSS community type used by the attitude model.
+- **The website** (`web/`): the Story text, chapters, map and portraits are written for Storm Lake, and `pipeline.demo_export` / `pipeline.results_export` write into `web/public/data/` for the current venue only.
+
 ## Simulation engine (in progress, `engine/`)
 
-Reads the case (`data/storm_lake/case/night_knock.json`, kept in sync with CASE_FILE.md by the tests) and the residents, and writes runs in the format in [RESULTS_SCHEMA.md](RESULTS_SCHEMA.md). Deliberation settings are in the `[deliberation]` section of `config/storm_lake.toml`; set `JURY_CONFIG` to use another config file.
+Reads the case (the config's `[case] path`: `data/storm_lake/case/night_knock.json`, kept in sync with CASE_FILE.md by the tests) and the residents, and writes runs in the format in [RESULTS_SCHEMA.md](RESULTS_SCHEMA.md). Deliberation settings are in the `[deliberation]` section of `config/storm_lake.toml`; set `JURY_CONFIG` to use another config file.
 
 ```bash
 uv sync
@@ -123,7 +149,7 @@ uv run python -m analysis.playbook --compare data/storm_lake/results/noD2.jsonl 
 1. **Facts (code):** `playbook_facts.json`: verdicts and hang rate (with where hung juries ended up), the judge's instruction (schema 1.3), the trial's effect, each argument's mean shift with a 95% interval that resamples whole juries ("clear" only if it excludes 0; "backfire" if it clearly helps the other side), argument × attitude-group contrasts (groups of 20+ jurors), jurors' open questions, evidence cited by jurors who moved, the most persuasive deliberation moments with the speaker's words, and the holdouts in hung juries. `--compare` adds the verdict difference for an experiment file (e.g. runs made with `--remove D2`).
 2. **Playbook (one API call):** Claude Opus 5.5 (`ANALYSIS_MODEL`), adaptive thinking, effort high, structured output, with a server-side fallback if the model declines. It writes `playbook.json`; `playbook.md` is rendered from it in code. Every claim must quote a number from the facts; numbers it can't find in the facts, unknown argument ids and quotes that don't match a persuasive moment are listed under "Automatic checks".
 
-Outputs go to `data/storm_lake/results/playbook/` (`--out-dir` to change; `--runs` defaults to `$RESULTS_JSONL`). Credentials as for the engine: `ant auth login`, or `ANTHROPIC_API_KEY` in `.env`. The prompt is about 28K tokens for 20 juries, so one playbook costs roughly $0.30–0.60 (Opus 5.5: $4/M input, $20/M output, thinking included); the script prints the actual tokens and cost.
+Outputs go to `data/<venue>/results/playbook/`, i.e. `data/storm_lake/results/playbook/` (`--out-dir` to change; `--runs` defaults to `$RESULTS_JSONL`, else the venue's `results/runs.jsonl`). Credentials as for the engine: `ant auth login`, or `ANTHROPIC_API_KEY` in `.env`. The prompt is about 28K tokens for 20 juries, so one playbook costs roughly $0.30–0.60 (Opus 5.5: $4/M input, $20/M output, thinking included); the script prints the actual tokens and cost.
 
 **Read it with care:** the jurors are simulated from synthetic residents, 20 juries give wide intervals, the case is fictional with simplified law, and segment contrasts are leads (many are tested, so some are chance). It is a preparation aid, not a prediction or legal advice.
 

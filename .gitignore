@@ -70,3 +70,6 @@ web/public/live/
 
 # ANES survey microdata: registration required, redistribution not allowed
 data/anes/
+
+# --- Example venues (config/examples/): fetched and built data is not committed ---
+data/gainesville/

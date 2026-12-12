@@ -34,7 +34,7 @@ ACS_TABLES = {
     "B01001": "Sex by age (total population)",
     "B03002": "Hispanic or Latino origin by race",
     "B05001": "Nativity and citizenship status",
-    "B05002": "Place of birth (born in Iowa / other state / abroad): locals vs. newcomers",
+    "B05002": "Place of birth (born in the state / other state / abroad): locals vs. newcomers",
     "B05003": "Sex by age by citizenship: who is jury-eligible",
     "B05003H": "Same, White alone not Hispanic",
     "B05003I": "Same, Hispanic or Latino",
@@ -46,7 +46,7 @@ ACS_TABLES = {
     "B21001": "Veteran status",
     "B11001": "Household type (incl. living alone)",
     "C16001": "Language spoken at home",
-    "C24030": "Industry by sex (manufacturing / meatpacking share)",
+    "C24030": "Industry by sex (manufacturing / key-industry share)",
     "C24010": "Occupation by sex",
     "B15003": "Educational attainment (25+)",
     "B19013": "Median household income",
@@ -244,7 +244,7 @@ def fetch_elections(v: Venue, out: Path, m: Manifest, refresh: bool) -> None:
 
 
 def fetch_qcew(v: Venue, out: Path, m: Manifest, refresh: bool) -> None:
-    """BLS QCEW: employment by industry in the county (shows the plant economy)."""
+    """BLS QCEW: employment by industry in the county and state (the local economy)."""
     for area in (v.county_geoid, f"{v.state_fips}000"):
         url = f"https://data.bls.gov/cew/data/api/{v.qcew_year}/a/area/{area}.csv"
         f = out / f"qcew_{v.qcew_year}_{area}.csv"

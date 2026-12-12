@@ -61,7 +61,7 @@ def main() -> None:
            "| Check | Census / external | Synthetic | Note |", "|---|---|---|---|",
            f"| Veterans, % of county jury pool | {pct(vet_acs)} | {pct(res.veteran.mean())} "
            "| ACS B21001 (civilian 18+) over CVAP |",
-           f"| Born in Iowa, % of county pool | {pct(e(cty, 'B05002003') / e(cty, 'B05002001'))} "
+           f"| Born in {v.state_name}, % of county pool | {pct(e(cty, 'B05002003') / e(cty, 'B05002001'))} "
            f"(all ages, all residents) | {pct(res.born_in_state.mean())} "
            "| Different universe: ACS figure includes children and non-citizens |",
            f"| Naturalized citizens, % of pool | "
@@ -102,8 +102,8 @@ def main() -> None:
         "Lives alone": res.lives_alone,
         "Age 65+": res.age >= 65,
         "Lives alone AND 65+ AND rural (Dale's profile)": res.lives_alone & (res.age >= 65)
-        & (res.area_id == "rural_buena_vista"),
-        "Works in meatpacking": res.works_in_meatpacking,
+        & (res.area_id == v.rural_area_id),
+        f"Works in {v.key_industry.label or 'the key industry'}": res.works_in_meatpacking,
         "Hispanic, born in the US, age 18-29 (Mateo's profile)": (res.ethnicity == "hispanic")
         & res.born_in_us & (res.age <= 29),
         "Veteran": res.veteran,

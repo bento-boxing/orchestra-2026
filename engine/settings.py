@@ -1,7 +1,7 @@
 """Deliberation settings, read from the venue config (TOML).
 
 The config path comes from the `JURY_CONFIG` env var, defaulting to
-`config/storm_lake.toml` in the repo root.
+`config/storm_lake.toml` in the repo root (`pipeline.config.config_path`).
 """
 
 from __future__ import annotations
@@ -12,10 +12,9 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from engine.rules import parse_rule
+from pipeline.config import CONFIG_ENV_VAR, DEFAULT_CONFIG, config_path  # noqa: F401 (re-exported)
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-DEFAULT_CONFIG = "config/storm_lake.toml"
-CONFIG_ENV_VAR = "JURY_CONFIG"
 
 
 @dataclass(frozen=True)
@@ -74,10 +73,7 @@ class DeliberationSettings:
 
 
 def _resolve_path(path: str | os.PathLike[str] | None) -> Path:
-    raw = Path(path if path is not None else os.environ.get(CONFIG_ENV_VAR, DEFAULT_CONFIG))
-    if raw.is_absolute() or raw.exists():
-        return raw
-    return REPO_ROOT / raw  # relative paths also work when run from outside the repo root
+    return config_path(path)  # relative paths also work when run from outside the repo root
 
 
 def load_settings(path: str | os.PathLike[str] | None = None) -> DeliberationSettings:

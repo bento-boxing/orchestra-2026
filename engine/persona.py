@@ -8,8 +8,10 @@ Each resident gets:
 - `persona_text`: a second-person, plain-facts description used as the juror's system
   prompt. It describes the person only, never the case (see CASE_FILE.md §11).
 
-The residents path comes from the argument, else the `RESIDENTS_CSV` env var, else
-`data/storm_lake/processed/residents.csv` in the repo root.
+The residents path comes from the argument, else the `RESIDENTS_CSV` env var, else the
+venue's `data/<venue>/processed/residents.csv` (venue config: `JURY_CONFIG`, default
+`config/storm_lake.toml`). Place names in the persona text (town, county, state) and the
+key-industry workplace come from the same venue config.
 """
 
 from __future__ import annotations
@@ -22,8 +24,10 @@ from pathlib import Path
 
 import pandas as pd
 
+from pipeline.config import Venue
+from pipeline.config import current as current_venue
+
 REPO_ROOT = Path(__file__).resolve().parent.parent
-DEFAULT_RESIDENTS = "data/storm_lake/processed/residents.csv"
 RESIDENTS_ENV_VAR = "RESIDENTS_CSV"
 
 # ---------------------------------------------------------------------------
@@ -154,8 +158,13 @@ class Persona:
 # ---------------------------------------------------------------------------
 
 
+def default_residents_path() -> Path:
+    """$RESIDENTS_CSV, else the current venue's residents.csv."""
+    return Path(os.environ.get(RESIDENTS_ENV_VAR, "").strip() or current_venue().residents_csv)
+
+
 def _resolve_path(path: str | os.PathLike[str] | None) -> Path:
-    raw = Path(path if path is not None else os.environ.get(RESIDENTS_ENV_VAR, DEFAULT_RESIDENTS))
+    raw = Path(path) if path is not None else default_residents_path()
     if raw.is_absolute() or raw.exists():
         return raw
     return REPO_ROOT / raw  # relative paths also work when run from outside the repo root
@@ -195,7 +204,7 @@ def _resident_from_row(row: dict[str, str]) -> Resident:
 
 
 def load_residents(path: str | os.PathLike[str] | None = None) -> list[Resident]:
-    """Load all residents from `path`, else $RESIDENTS_CSV, else the Storm Lake pool."""
+    """Load all residents from `path`, else $RESIDENTS_CSV, else the venue's pool."""
     df = pd.read_csv(_resolve_path(path), dtype=str, keep_default_na=False)
     return [_resident_from_row(row) for row in df.to_dict("records")]
 
@@ -440,7 +449,7 @@ def _identity(r: Resident) -> str:
     if ancestry:
         who += f" of {ancestry} heritage"
     if r.born_in_state:
-        born = "born in Iowa"
+        born = f"born in {current_venue().state_name}"
     elif r.born_in_us:
         born = f"born in {_place(r.birthplace)}"
     elif r.year_of_entry_us is not None:
@@ -466,12 +475,15 @@ def _language(r: Resident) -> str:
     return f"At home you speak {lang}; you speak English {ability}."
 
 
+def _where_you_live(r: Resident, venue: Venue) -> str:
+    """"You live in the town of Storm Lake" / "You live in rural Buena Vista County, outside Storm Lake"."""
+    if r.area_id == venue.town_area_id:
+        return f"You live in the town of {venue.town}"
+    return f"You live in rural {venue.county_name}, outside {venue.town}"
+
+
 def _home(r: Resident) -> str:
-    where = (
-        "You live in the town of Storm Lake"
-        if r.area_id == "storm_lake"
-        else "You live in rural Buena Vista County, outside Storm Lake"
-    )
+    where = _where_you_live(r, current_venue())
     if r.in_group_quarters:
         return f"{where}, in group housing such as a college dormitory. {_marital(r)}"
     parts = [f"{where}."]
@@ -587,8 +599,9 @@ def _job_sentence(r: Resident, verb: str) -> str:
     """'You work as a cook, in food services and drinking places.' (verb: 'work' / 'last worked')."""
     occupation = occupation_phrase(r.occupation)
     industry = industry_phrase(r.industry)
-    if r.works_in_meatpacking:
-        where = "at the meatpacking plant"
+    workplace = current_venue().key_industry.workplace
+    if r.works_in_meatpacking and workplace:  # the venue's key industry (config [economy])
+        where = workplace
     elif industry:
         where = f"in {industry}"
     else:

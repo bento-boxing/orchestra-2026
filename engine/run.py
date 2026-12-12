@@ -46,12 +46,13 @@ from pathlib import Path
 
 from engine.live import LIVE_MODES, LiveView
 from engine.results import RunRecord, append_run, check_run, mark_invalid
+from pipeline.config import current as current_venue
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 
-DEFAULT_RESULTS = "data/storm_lake/results/runs.jsonl"
+# Without RESULTS_JSONL / CASE_JSON, paths come from the venue config (JURY_CONFIG):
+# data/<venue>/results/runs.jsonl and the config's [case] path.
 RESULTS_ENV_VAR = "RESULTS_JSONL"
-DEFAULT_CASE = "data/storm_lake/case/night_knock.json"
 CASE_ENV_VAR = "CASE_JSON"
 JURY_CONCURRENCY_ENV_VAR = "JURY_CONCURRENCY"
 DEFAULT_JURY_CONCURRENCY = 10
@@ -325,7 +326,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--wildcard", nargs="+", default=[], metavar="X", help="wildcard facts to admit, e.g. X6")
     p.add_argument(
         "--out",
-        help=f"results file (default env {RESULTS_ENV_VAR} or {DEFAULT_RESULTS})",
+        help=f"results file (default env {RESULTS_ENV_VAR} or data/<venue>/results/runs.jsonl)",
     )
     p.add_argument(
         "--jury-concurrency",
@@ -362,7 +363,7 @@ def main(argv: Sequence[str] | None = None) -> list[RunRecord]:
 
     from engine.case import load_case
     from engine.llm import make_backend
-    from engine.persona import load_residents
+    from engine.persona import RESIDENTS_ENV_VAR, load_residents
     from engine.settings import load_settings
 
     parser = build_parser()
@@ -379,7 +380,9 @@ def main(argv: Sequence[str] | None = None) -> list[RunRecord]:
     if args.out:
         out_path = Path(args.out)
     else:
-        out_path = _resolve_repo_path(os.environ.get(RESULTS_ENV_VAR, "").strip() or DEFAULT_RESULTS)
+        out_path = _resolve_repo_path(
+            os.environ.get(RESULTS_ENV_VAR, "").strip() or current_venue().results_dir / "runs.jsonl"
+        )
     if args.live_jsonl and Path(args.live_jsonl).resolve() == out_path.resolve():
         parser.error("--live-jsonl must be a different file from the results file")
 
@@ -414,7 +417,7 @@ def main(argv: Sequence[str] | None = None) -> list[RunRecord]:
         except ValueError as exc:
             parser.error(f"--max-rounds: {exc}")
 
-    case = load_case(_resolve_repo_path(os.environ.get(CASE_ENV_VAR, "").strip() or DEFAULT_CASE))
+    case = load_case(_resolve_repo_path(os.environ.get(CASE_ENV_VAR, "").strip() or current_venue().case_json))
     argument_ids = {a.id for a in case.arguments}
     wildcard_ids = {w.id for w in case.wildcards}
     unknown = sorted(set(args.remove) - argument_ids)
@@ -429,6 +432,13 @@ def main(argv: Sequence[str] | None = None) -> list[RunRecord]:
     except ValueError as exc:
         parser.error(str(exc))
     residents = load_residents()
+    venue = current_venue()
+    stray = sorted({r.area_id for r in residents} - {venue.town_area_id, venue.rural_area_id})
+    if stray:  # e.g. RESIDENTS_CSV still points at another venue's pool
+        parser.error(
+            f"residents' area ids {stray} are not {venue.name}'s ({venue.town_area_id}, {venue.rural_area_id}); "
+            f"check {RESIDENTS_ENV_VAR} and JURY_CONFIG"
+        )
 
     last = args.seed + args.n - 1
     print(

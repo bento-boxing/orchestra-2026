@@ -92,7 +92,7 @@ Lookup tables also carry a `residents` count column.
 | `class_of_worker` | str | Private / government / self-employed… |
 | `industry_code`, `industry` | str | e.g. `1180` `MFG-Animal Slaughtering And Processing` |
 | `occupation_code`, `occupation` | str | e.g. `4220` `CLN-Janitors And Building Cleaners` |
-| `works_in_meatpacking` | bool | Industry 1180. **1,002 residents.** |
+| `works_in_meatpacking` | bool | Works in the venue's key local industry (config `[economy] key_industry_codes`; Storm Lake: industry 1180, meatpacking). The name is kept for every venue. **1,002 residents.** |
 | `works_in_agriculture` | bool | Industry sector AGR |
 | `personal_income` | int | USD, survey-year dollars (not inflation-adjusted) |
 | `veteran` | bool | Served on active duty in the past |

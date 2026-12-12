@@ -1,5 +1,5 @@
-# Venue config. To run the engine for another town, copy this file and change the codes.
-# Codes: https://www.census.gov/library/reference/code-lists/ansi.html
+# Venue config. To run the engine for another county, copy this file and change the codes
+# (README: "Run it for another county"). Codes: https://www.census.gov/library/reference/code-lists/ansi.html
 
 [venue]
 name = "Storm Lake, Iowa"
@@ -8,6 +8,16 @@ state_fips = "19"
 state_abbr = "ia"
 county_fips = "021"   # Buena Vista County: jury pool is drawn county-wide
 place_fips = "75630"  # Storm Lake city
+# Derived from the lines above unless set here (pipeline/config.py):
+#   id = "storm_lake"                  data folder: data/<id>/
+#   town = "Storm Lake", state_name = "Iowa", place_type = "city"
+#   town_area_id = "storm_lake", rural_area_id = "rural_buena_vista"
+#   town_community = "small_city_town" (GSS community type of the town: urban_suburban, small_city_town, rural)
+
+[case]
+# The case packet, relative to the repo root. It encodes Iowa law (offence definitions,
+# jury instructions, the verdict-urging instruction): a venue in another state needs its own.
+path = "data/storm_lake/case/night_knock.json"
 
 [census]
 acs_release = "acs2024_5yr"  # ACS 2020-2024 5-year estimates
@@ -15,12 +25,19 @@ pums_year = 2024             # ACS PUMS 5-year microdata
 # PUMA = smallest geography with microdata. Looked up from the Census
 # tract-to-PUMA relationship files at fetch time; listed here for reference:
 # 2020 PUMA 01900 (10 NW Iowa counties incl. Buena Vista), 2010 PUMA 01900.
+puma_description = "10 NW Iowa counties"  # for the snapshot note; default: "<n> <state> counties"
 
 [elections]
 years = [2016, 2020, 2024]
 
 [economy]
 qcew_year = 2024
+# The county's key local employer, flagged per resident as `works_in_meatpacking` (the
+# column keeps this name for every venue). Leave key_industry_codes empty for none.
+key_industry_codes = ["1180"]                       # ACS PUMS INDP: animal slaughtering and processing
+key_industry_label = "meatpacking"                  # short label: "laborer (meatpacking)"
+key_industry_workplace = "at the meatpacking plant" # persona text: "You work as ..., at the meatpacking plant."
+key_industry_naics = "3116"                         # BLS QCEW code, for the venue snapshot
 
 [attitudes]
 gss_years = [2022, 2024]

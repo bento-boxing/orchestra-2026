@@ -40,6 +40,7 @@ from dataclasses import asdict, dataclass
 from typing import Any, ClassVar, Union
 
 from engine.persona import NOT_IN_LABOR_FORCE, RETIREMENT_AGE, UNEMPLOYED, Resident, occupation_phrase
+from pipeline.config import current as current_venue
 
 log = logging.getLogger(__name__)
 
@@ -196,16 +197,18 @@ def _short_job(r: Resident) -> str:
     job = job or "employed"
     if len(job) > 32:
         job = job[:31].rstrip() + "…"
-    if r.works_in_meatpacking:
-        job += " (meatpacking)"
+    label = current_venue().key_industry.label
+    if r.works_in_meatpacking and label:  # the venue's key industry (config [economy])
+        job += f" ({label})"
     return job
 
 
 def describe_resident(r: Resident) -> str:
-    """'54M, white, farmer, rural': age+sex, ethnicity, job, town/rural."""
+    """'54M, white, farmer, rural': age+sex, ethnicity, job, town (venue config) or rural."""
     sex = {"female": "F", "male": "M"}.get(r.sex, "")
     eth = _ETHNICITY.get(r.ethnicity, "other")
-    place = "Storm Lake" if r.area_id == "storm_lake" else "rural"
+    venue = current_venue()
+    place = venue.town if r.area_id == venue.town_area_id else "rural"
     return f"{r.age}{sex}, {eth}, {_short_job(r)}, {place}"
 
 
