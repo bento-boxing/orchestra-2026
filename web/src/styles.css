@@ -199,6 +199,8 @@ button { font: inherit; color: inherit; }
 .seat .lean { margin-top: auto; padding-top: 0.75rem; }
 .seat h3 { font-size: var(--t-m); font-weight: 600; line-height: 1.2; }
 .seat .who { font-size: var(--t-s); color: var(--slate); margin-top: 0.15rem; }
+.traits { list-style: none; margin: 0.6rem 0 0; padding: 0.6rem 0 0; border-top: 1px solid var(--rule); font-size: var(--t-s); line-height: 1.35; color: var(--night); }
+.traits li + li { margin-top: 0.2rem; }
 .seat .scene { margin-bottom: 0.75rem; max-width: 8rem; }
 .seat-no { font-size: var(--t-s); color: var(--slate); }
 
@@ -217,14 +219,17 @@ button { font: inherit; color: inherit; }
 .seat-row.taken .lean-dot, .lean-dot.you { border-color: var(--lamp); }
 .seat-row.taken .lean-dot:not(.ng):not(.mid) { background: var(--lamp); }
 .lean-ends { display: flex; justify-content: space-between; font-size: var(--t-s); color: var(--slate); margin-top: 0.25rem; }
+.lean-key { display: flex; justify-content: flex-end; margin-top: 2.5rem; }
+.lean-key-scale { flex: 0 0 20rem; }
+.lean-key-scale .lean-track { height: 18px; }
+.lean-key-labels { display: flex; justify-content: space-between; font-size: var(--t-s); color: var(--night); margin-top: 0.35rem; }
+.lean-key-labels span:nth-child(2) { color: var(--slate); }
+.lean-key + .jurybox { margin-top: 1.25rem; }
+@media (max-width: 760px) {
+  .lean-key { flex-direction: column; align-items: stretch; }
+  .lean-key-scale { flex-basis: auto; }
+}
 
-.hist { margin-top: 3rem; max-width: 40rem; }
-.hist-bars { display: flex; align-items: flex-end; gap: 4px; height: 7rem; }
-.hist-bars div { flex: 1; background: var(--frost); position: relative; }
-.hist-bars div.zero { background: var(--night); }
-.hist-bars div.this { background: var(--snow); box-shadow: inset 0 0 0 2px var(--night); }
-.hist-axis { display: flex; gap: 4px; font-size: var(--t-s); color: var(--slate); margin-top: 0.3rem; }
-.hist-axis span { flex: 1; text-align: center; }
 .legend { display: flex; flex-wrap: wrap; gap: 1.25rem; font-size: var(--t-s); color: var(--slate); margin-top: 0.75rem; }
 .legend i { display: inline-block; width: 0.8rem; height: 0.8rem; margin-right: 0.4rem; vertical-align: -1px; }
 .legend i.outline { background: var(--snow); box-shadow: inset 0 0 0 2px var(--night); }
@@ -248,30 +253,13 @@ button { font: inherit; color: inherit; }
 .chip { font-size: var(--t-s); padding: 0 0.4rem; border: 1px solid var(--frost); border-radius: 3px; color: var(--slate); line-height: 1.4; font-style: normal; }
 .t-line.you .chip { border-color: var(--lamp); color: var(--night); }
 
-.delib-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 3rem; margin-top: 2.5rem; align-items: start; }
-@media (max-width: 1000px) { .delib-grid { grid-template-columns: 1fr; } }
-
-/* dumbbell: gut → final. Open ring where they walked in, filled dot where they ended. */
-.dumbbell { display: grid; gap: 0.45rem; }
-.db-row { display: grid; grid-template-columns: 9.5rem 1fr; gap: 0.75rem; align-items: center; font-size: var(--t-s); }
-.db-row .nm { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.db-track { position: relative; height: 1.25rem; }
-.db-track::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: var(--rule); }
-.db-line { position: absolute; top: 50%; height: 1px; background: var(--slate); }
-.db-dot { position: absolute; top: 50%; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; }
-.db-dot.start { background: var(--snow); border: 1.5px dashed var(--slate); }
-.db-dot.end { background: var(--night); border: 1.5px solid var(--night); }
-.db-dot.end.ng { background: var(--snow); }
-.db-axis { display: grid; grid-template-columns: 9.5rem 1fr; gap: 0.75rem; font-size: var(--t-s); color: var(--slate); }
-.db-axis div { display: flex; justify-content: space-between; }
-
 /* ---------- metrics ---------- */
-.big-numbers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; margin-top: 2.5rem; border-top: 1px solid var(--slate); padding-top: 1.5rem; }
+.big-numbers { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem; margin-top: 2.5rem; border-top: 1px solid var(--slate); padding-top: 1.5rem; }
 @media (max-width: 900px) { .big-numbers { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .big-numbers b { display: block; font-size: var(--t-xl); font-weight: 600; letter-spacing: -0.02em; line-height: 1; }
 .big-numbers span { display: block; color: var(--frost); font-size: var(--t-s); margin-top: 0.4rem; }
 .metrics-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 4rem; margin-top: 3rem; }
-@media (max-width: 1000px) { .metrics-grid { grid-template-columns: 1fr; } }
+@media (max-width: 1000px) { .metrics-grid { grid-template-columns: minmax(0, 1fr); } }
 .night .panel-title { color: var(--snow); }
 .night .panel-sub { color: var(--frost); }
 .outcome-bar { display: flex; height: 2.25rem; gap: 2px; }
@@ -284,6 +272,7 @@ button { font: inherit; color: inherit; }
 
 .impact { display: grid; gap: 0.3rem; }
 .impact-row { display: grid; grid-template-columns: 16rem 1fr; gap: 0.75rem; align-items: center; font-size: var(--t-s); }
+
 .impact-row .nm { color: var(--frost); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .impact-row .nm b { color: var(--snow); margin-right: 0.35rem; }
 .impact-track { position: relative; height: 1.3rem; }
@@ -293,14 +282,32 @@ button { font: inherit; color: inherit; }
 .impact-track i.town { top: 11px; opacity: 0.5; }
 .impact-axis { display: grid; grid-template-columns: 16rem 1fr; gap: 0.75rem; font-size: var(--t-s); color: var(--frost); margin-top: 0.3rem; }
 .impact-axis div { display: flex; justify-content: space-between; }
-
-/* ---------- final call: the lawyer's move, so it gets the light ---------- */
-.cta {
-  display: inline-flex; align-items: center; gap: 0.6rem; margin-top: 2.5rem;
-  background: var(--lamp); color: var(--night); text-decoration: none; font-weight: 600;
-  padding: 0.85rem 1.5rem; border-radius: 3px; font-size: var(--t-m); border: 0; cursor: pointer;
+@media (max-width: 560px) {
+  .impact { grid-template-columns: minmax(0, 1fr); }
+  .impact-row, .impact-axis { grid-template-columns: 9rem minmax(0, 1fr); }
+  .impact-axis div { gap: 0.5rem; text-align: right; }
+  .impact-axis div span:first-child { text-align: left; }
 }
-.cta:hover { background: #f5b65e; }
+
+/* ---------- how it's built: four stages, left to right ---------- */
+.tech-steps { list-style: none; margin: 3rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--slate); }
+.tech-steps li { padding: 1.5rem 1.5rem 0 0; }
+.tech-steps li + li { padding-left: 1.5rem; border-left: 1px solid var(--slate); }
+.tech-n { display: block; font-size: var(--t-s); color: var(--frost); }
+.tech-steps h3 { font-size: var(--t-m); font-weight: 400; color: var(--frost); margin-top: 0.25rem; }
+.tech-steps b { display: block; font-size: var(--t-l); font-weight: 600; line-height: 1.2; margin-top: 0.75rem; }
+.tech-steps p { font-size: var(--t-s); color: var(--frost); margin-top: 0.75rem; line-height: 1.5; }
+#tech .source-note { margin-top: 2.5rem; }
+@media (max-width: 1000px) {
+  .tech-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tech-steps li:nth-child(3) { padding-left: 0; border-left: 0; }
+  .tech-steps li:nth-child(n + 3) { border-top: 1px solid var(--slate); margin-top: 1.5rem; }
+}
+@media (max-width: 560px) {
+  .tech-steps { grid-template-columns: minmax(0, 1fr); }
+  .tech-steps li, .tech-steps li + li { padding-left: 0; border-left: 0; }
+  .tech-steps li + li { border-top: 1px solid var(--slate); margin-top: 1.5rem; }
+}
 
 /* ---------- studio ---------- */
 .studio { min-height: 100vh; background: var(--snow); padding: 4.5rem 1.5rem 2rem; }
@@ -390,8 +397,6 @@ textarea.say:focus-visible { outline-offset: 0; }
 .ph.compact { align-items: center; justify-content: center; }
 .ph.compact figcaption { padding: 0.25rem; text-align: center; }
 .visual-wide { margin-top: 2.5rem; }
-.your-turn { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 4rem; align-items: center; }
-@media (max-width: 900px) { .your-turn { grid-template-columns: 1fr; gap: 2.5rem; } .your-turn .ph { aspect-ratio: 16 / 9 !important; } }
 .scene { display: block; width: 100%; object-fit: cover; background: var(--frost); }
 .night .scene { background: #1b2a38; }
 .compare .scene { margin-top: 1rem; }
@@ -456,23 +461,6 @@ textarea.say:focus-visible { outline-offset: 0; }
 @media (min-width: 720px) {
   .chapter:has(.film video) .case-grid { display: block; }
   .chapter:has(.film video) .people { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
-}
-
-/* Deliberation replay: lines arrive one at a time while the jurors' dots slide to where that line left them. */
-.replay .t-line { opacity: 0.18; transition: opacity 500ms ease; }
-.replay .t-line.shown { opacity: 0.55; }
-.replay .t-line.active, .replay.final .t-line { opacity: 1; }
-.replay .db-dot.end, .replay .db-line { transition: left 1100ms cubic-bezier(0.2, 0.7, 0.2, 1), width 1100ms cubic-bezier(0.2, 0.7, 0.2, 1), background-color 300ms ease; }
-.replay .db-row .nm { transition: font-weight 200ms ease; }
-.replay .db-row.moved .nm { font-weight: 700; }
-.replay-verdict { opacity: 0; transition: opacity 600ms ease; }
-.replay-verdict.shown { opacity: 1; }
-.replay-ctl { margin-top: 1.25rem; font: inherit; font-size: var(--t-s); color: var(--night); background: none; border: 1px solid var(--frost); padding: 0.35rem 0.9rem; cursor: pointer; }
-.replay-ctl:hover, .replay-ctl:focus-visible { border-color: var(--night); }
-/* Stacked on narrow screens the lines and the dots are never on screen together: keep every line readable. */
-@media (max-width: 1000px) { .replay .t-line, .replay .t-line.shown { opacity: 1; } }
-@media (prefers-reduced-motion: reduce) {
-  .replay .t-line, .replay .db-dot.end, .replay .db-line, .replay-verdict { transition: none; }
 }
 
 /* Storm Lake, built as you arrive: Iowa lights up on the US map, then the state draws in and the pin drops;

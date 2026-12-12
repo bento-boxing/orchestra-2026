@@ -128,6 +128,9 @@ METRICS = {
 
 
 def main() -> None:
+    metrics = DATA / "metrics.json"
+    if metrics.exists() and json.loads(metrics.read_text()).get("source") == "engine":
+        raise SystemExit("web/public/data holds real engine results; pipeline.results_export writes them. Not overwriting.")
     jury = json.loads((DATA / "jury.json").read_text())
     lean = {j["seat"]: j["gut_leaning"] for j in jury["jurors"]}
     names = {j["seat"]: j["name"] for j in jury["jurors"]}

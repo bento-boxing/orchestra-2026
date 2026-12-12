@@ -1,139 +1,191 @@
 {
- "source": "sample",
- "juries_simulated": 1000,
- "parallel_workers": 64,
- "wall_clock_minutes": 22,
- "deliberation_turns": 38417,
- "juror_agents": 12000,
- "arguments_scripted": 15,
- "arguments_surfaced_by_jurors": 212,
- "cost_usd_total": 410,
+ "source": "engine",
+ "runs_sha256": "b5e2fd4e6b8f98a432251f3df5b0eaa4bcfb1018e3d44c555eedf88cd71f744b",
+ "featured_run": "demo-0001",
+ "model": "claude-haiku-5-5",
+ "juries_simulated": 20,
+ "juror_agents": 240,
+ "deliberation_turns": 475,
+ "cost_usd_total": 1.33,
+ "minutes_per_jury": 4.2,
+ "graph": {
+  "nodes": 17936,
+  "relationships": 43632
+ },
  "outcomes": [
   {
    "id": "hung",
    "label": "Hung jury",
-   "pct": 41
+   "n": 16,
+   "pct": 80
   },
   {
    "id": "B",
    "label": "Involuntary manslaughter",
-   "pct": 37
-  },
-  {
-   "id": "C",
-   "label": "Not guilty",
-   "pct": 17
-  },
-  {
-   "id": "A",
-   "label": "Murder 2nd degree",
-   "pct": 5
+   "n": 4,
+   "pct": 20
   }
  ],
+ "trial_effect": {
+  "mean": 30.28,
+  "ci_low": 26.7,
+  "ci_high": 33.49,
+  "n": 240,
+  "juries": 20
+ },
  "argument_impact": [
   {
-   "id": "P1",
-   "all": 9.8,
-   "rural": 6.1,
-   "town": 13.4
-  },
-  {
-   "id": "P2",
-   "all": 8.1,
-   "rural": 7.9,
-   "town": 8.3
-  },
-  {
-   "id": "P3",
-   "all": 6.0,
-   "rural": 4.2,
-   "town": 7.8
-  },
-  {
    "id": "P5",
-   "all": 5.2,
-   "rural": 3.9,
-   "town": 6.5
+   "all": 10.3,
+   "ci_low": 6.12,
+   "ci_high": 14.85,
+   "clear": true,
+   "rural": 8.9,
+   "town": 11.9
   },
   {
    "id": "P7",
-   "all": 4.0,
-   "rural": 0.8,
-   "town": 7.2
-  },
-  {
-   "id": "P6",
-   "all": 3.4,
-   "rural": 1.9,
-   "town": 4.9
+   "all": 7.3,
+   "ci_low": 2.27,
+   "ci_high": 11.97,
+   "clear": true,
+   "rural": 6.8,
+   "town": 7.8
   },
   {
    "id": "P4",
-   "all": 1.2,
-   "rural": -4.6,
-   "town": 7.0
+   "all": 6.3,
+   "ci_low": -0.23,
+   "ci_high": 11.86,
+   "clear": false,
+   "rural": 7.5,
+   "town": 5.0
   },
   {
-   "id": "D6",
-   "all": -2.7,
-   "rural": -3.5,
-   "town": -1.9
+   "id": "P2",
+   "all": 5.8,
+   "ci_low": 1.51,
+   "ci_high": 10.56,
+   "clear": true,
+   "rural": 3.5,
+   "town": 8.3
   },
   {
    "id": "D7",
-   "all": -3.1,
-   "rural": -5.0,
-   "town": -1.2
+   "all": 4.5,
+   "ci_low": -2.96,
+   "ci_high": 11.58,
+   "clear": false,
+   "rural": 6.4,
+   "town": 2.5
+  },
+  {
+   "id": "P3",
+   "all": 3.9,
+   "ci_low": 0.2,
+   "ci_high": 8.27,
+   "clear": true,
+   "rural": 4.7,
+   "town": 3.1
+  },
+  {
+   "id": "P1",
+   "all": 3.4,
+   "ci_low": -1.78,
+   "ci_high": 8.92,
+   "clear": false,
+   "rural": 6.6,
+   "town": -0.1
+  },
+  {
+   "id": "P6",
+   "all": 2.0,
+   "ci_low": -2.27,
+   "ci_high": 6.77,
+   "clear": false,
+   "rural": 2.3,
+   "town": 1.7
+  },
+  {
+   "id": "D6",
+   "all": 1.1,
+   "ci_low": -3.99,
+   "ci_high": 5.9,
+   "clear": false,
+   "rural": 4.3,
+   "town": -2.3
   },
   {
    "id": "D4",
-   "all": -4.9,
-   "rural": -8.2,
-   "town": -1.6
-  },
-  {
-   "id": "D5",
-   "all": -5.5,
-   "rural": -7.1,
-   "town": -3.9
-  },
-  {
-   "id": "D3",
-   "all": -5.8,
-   "rural": -6.9,
-   "town": -4.7
-  },
-  {
-   "id": "D2",
-   "all": -6.4,
-   "rural": -8.8,
-   "town": -4.0
+   "all": -1.1,
+   "ci_low": -4.85,
+   "ci_high": 3.12,
+   "clear": false,
+   "rural": -1.7,
+   "town": -0.3
   },
   {
    "id": "D8",
-   "all": -6.8,
-   "rural": -10.3,
-   "town": -3.3
+   "all": -2.5,
+   "ci_low": -8.11,
+   "ci_high": 2.63,
+   "clear": false,
+   "rural": -6.2,
+   "town": 1.5
   },
   {
    "id": "D1",
-   "all": -9.1,
-   "rural": -11.0,
-   "town": -7.2
+   "all": -5.4,
+   "ci_low": -10.38,
+   "ci_high": -0.39,
+   "clear": true,
+   "rural": -4.5,
+   "town": -6.3
+  },
+  {
+   "id": "D3",
+   "all": -9.7,
+   "ci_low": -15.33,
+   "ci_high": -3.69,
+   "clear": true,
+   "rural": -8.2,
+   "town": -11.3
+  },
+  {
+   "id": "D5",
+   "all": -10.6,
+   "ci_low": -16.86,
+   "ci_high": -4.36,
+   "clear": true,
+   "rural": -10.8,
+   "town": -10.4
+  },
+  {
+   "id": "D2",
+   "all": -17.8,
+   "ci_low": -22.81,
+   "ci_high": -12.28,
+   "clear": true,
+   "rural": -21.6,
+   "town": -13.7
   }
  ],
  "findings": [
   {
-   "title": "P2 crosses the line",
-   "body": "The stranded-kid argument moves rural jurors over 60 almost as much as town jurors. It is the prosecution's only argument that does."
+   "title": "206 of 240 jurors land on manslaughter",
+   "body": "At the final vote 86% chose involuntary manslaughter. Every jury that reached a verdict chose it."
   },
   {
-   "title": "P4 backfires out of town",
-   "body": "“He said he would do it” pulls rural jurors toward the defense. They hear coffee talk, not intent."
+   "title": "16 of 20 juries hung",
+   "body": "10 of them were one or two votes short of a verdict."
   },
   {
-   "title": "Manslaughter is the landing zone",
-   "body": "Juries that reach a verdict settle on involuntary manslaughter more than twice as often as on murder."
+   "title": "The trial moves jurors 30 points toward guilty",
+   "body": "Hearing the evidence moved jurors 27 to 33 points on average, more than any single argument."
+  },
+  {
+   "title": "“Help was coming” moves jurors most",
+   "body": "+10 points on average (6 to 15). The defense's strongest, “The doorknob”, moves them 18 points the other way."
   }
  ]
 }

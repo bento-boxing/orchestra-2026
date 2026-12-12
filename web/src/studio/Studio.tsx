@@ -102,7 +102,7 @@ export function Studio({ data }: { data: AppData }) {
           </p>
           <h1>Jury room replay</h1>
           <p>
-            Run {run.run_id}, jury {jury.typical_jury_index + 1} of {jury.juries_drawn.toLocaleString("en-US")}.{" "}
+            Real run {run.run_id}, one of the juries the engine deliberated.{" "}
             <SampleTag source={run.source}>Sample transcript</SampleTag>
           </p>
         </div>

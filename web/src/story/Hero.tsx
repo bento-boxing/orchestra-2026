@@ -1,6 +1,6 @@
 import { fmt, type AppData } from "../data";
-import { SampleTag } from "../ui";
 
+const usd = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
 const COLS = 50;
 const CELL = 8;
 const SQUARE = 5;
@@ -33,8 +33,8 @@ export function Hero({ data }: { data: AppData }) {
       <div className="chapter-inner">
         <h1 className="hero-title">Give your case a trial run.</h1>
         <p className="hero-lede">
-          Test your argument on a thousand juries, seated from the county's real jury pool, before the one that counts.
-          See who it moves.
+          Test your argument on juries seated from the county's real jury pool, before the one that counts. See who it
+          moves.
         </p>
 
         <div className="scale">
@@ -52,13 +52,14 @@ export function Hero({ data }: { data: AppData }) {
             <JuryField count={Math.min(juries, 1000)} label={`${fmt.format(juries)} squares: one per jury`} />
             <p>
               <b>{fmt.format(juries)} juries</b>
-              <span>An afternoon to run them all</span>
-              <span>A fraction of the cost</span>
+              <span>About {Math.round(m.minutes_per_jury)} minutes a jury</span>
+              <span>{usd.format(m.cost_usd_total)} for all {fmt.format(juries)}</span>
             </p>
           </div>
         </div>
         <p className="source-note">
-          <SampleTag source={m.source}>Sample figures</SampleTag> Each square is one jury of twelve. Mock trial costs:{" "}
+          Each square is one jury of twelve. Trial Run figures are from our {fmt.format(juries)} real runs of the Night
+          Knock case. Mock trial costs:{" "}
           <a href="https://thedailyrecord.com/2004/11/30/dress-rehearsal/">The Daily Record</a>,{" "}
           <a href="https://imslegal.com/articles/what-does-a-mock-trial-cost">IMS Legal Strategies</a>.
         </p>

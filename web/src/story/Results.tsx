@@ -10,8 +10,11 @@ const OUTCOME_STYLE: Record<string, React.CSSProperties> = {
   hung: { background: "transparent", color: "var(--frost)", boxShadow: "inset 0 0 0 1px var(--slate)" },
 };
 
+const usd = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
+
 export function Results({ data }: { data: AppData }) {
   const m = data.metrics;
+  const hung = m.outcomes.find((o) => o.id === "hung")?.n ?? 0;
   const max = Math.max(...m.argument_impact.flatMap((a) => [Math.abs(a.rural), Math.abs(a.town)]));
   const scale = (v: number) => (Math.abs(v) / max) * 50;
   const bar = (v: number, cls: string) => (
@@ -27,8 +30,10 @@ export function Results({ data }: { data: AppData }) {
   return (
     <section id="results" className="chapter night">
       <div className="chapter-inner">
-        <p className="kicker">Across every run</p>
-        <h2 className="headline">{fmt.format(m.juries_simulated)} juries in an afternoon.</h2>
+        <p className="kicker">Across all {fmt.format(m.juries_simulated)} juries</p>
+        <h2 className="headline">
+          {hung} of {fmt.format(m.juries_simulated)} juries couldn't agree.
+        </h2>
         <p style={{ marginTop: "1rem" }}>
           <SampleTag source={m.source}>Sample metrics</SampleTag>
         </p>
@@ -45,6 +50,10 @@ export function Results({ data }: { data: AppData }) {
           <div>
             <b>{fmt.format(m.deliberation_turns)}</b>
             <span>lines of deliberation</span>
+          </div>
+          <div>
+            <b>{usd.format(m.cost_usd_total)}</b>
+            <span>to run them all</span>
           </div>
         </div>
 
@@ -69,7 +78,10 @@ export function Results({ data }: { data: AppData }) {
             </div>
             <div className="findings">
               {m.findings.map((f) => (
-                <h3 key={f.title}>{f.title}</h3>
+                <div key={f.title}>
+                  <h3>{f.title}</h3>
+                  <p>{f.body}</p>
+                </div>
               ))}
             </div>
           </div>
@@ -101,6 +113,11 @@ export function Results({ data }: { data: AppData }) {
                 </div>
               </div>
             </div>
+            <p className="source-note">
+              Average change in leaning right after each argument, in points out of 100. Jurors rate each argument
+              fresh, so single scores are noisy, and with this many groups some differences are chance: treat them as
+              leads.
+            </p>
           </div>
         </div>
       </div>

@@ -65,14 +65,18 @@ OCCUPATION_PLAIN = {
     "HLS-Nursing Assistants": "Nursing assistant",
     "EDU-Elementary And Middle School Teachers": "Teacher",
     "MED-Registered Nurses": "Nurse",
+    "PRD-Dental And Ophthalmic Laboratory Technicians And Medical Appliance Technicians": "Dental lab technician",
+    "SAL-First-Line Supervisors Of Retail Sales Workers": "Store supervisor",
+    "MGR-Other Managers": "Manager",
+    "CMS-Clergy": "Pastor",
 }
 
 
 def plain_occupation(row: pd.Series) -> str:
     occ = row["occupation"]
+    if row["employment_status"] == "Not in labor force" and (pd.isna(occ) or row["age"] >= 62):
+        return "Retired" if row["age"] >= 62 else "Not working"
     if pd.isna(occ):
-        if row["employment_status"] == "Not in labor force":
-            return "Retired" if row["age"] >= 62 else "Not working"
         return "Between jobs"
     if occ in OCCUPATION_PLAIN:
         return OCCUPATION_PLAIN[occ]
@@ -128,7 +132,8 @@ def bio(row: pd.Series) -> str:
         work = "works at the plant"
     else:
         work = row["occupation_plain"].lower()
-        work = f"{'retired' if work == 'retired' else 'works as a ' + work}"
+        if work not in ("retired", "not working", "between jobs"):
+            work = f"works as {'an' if work[0] in 'aeiou' else 'a'} {work}"
     if row["lives_alone"]:
         home = "lives alone"
     elif row["children_in_household"]:

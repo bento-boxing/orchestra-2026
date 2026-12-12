@@ -1,6 +1,6 @@
-// Types for the JSON files in public/data, written by pipeline/demo_export.py
-// (real data) and pipeline/sample_run.py (sample deliberation and metrics until
-// the simulation engine writes its own with source: "engine").
+// Types for the JSON files in public/data. pipeline/demo_export.py writes the
+// town and the jury pool; pipeline/results_export.py writes the real engine runs
+// (metrics.json, the featured run, and its jurors in jury.json).
 
 import { useEffect, useState } from "react";
 
@@ -39,7 +39,7 @@ export type JuryData = {
   jury_size: number;
   pool_share: Record<string, number>;
   per_jury: Record<string, { mean: number; pct_zero: number; hist: HistBin[] }>;
-  typical_jury_index: number;
+  run_id?: string;
   jurors: Juror[];
 };
 
@@ -69,6 +69,7 @@ export type Source = "sample" | "engine";
 export type RunEvent = {
   i: number;
   kind: "phase" | "argument" | "turn";
+  round?: number;
   leanings: number[]; // 12 seats, −100 not guilty … +100 guilty of murder 2
   shifts?: { seat: number; delta: number }[];
   label?: string;
@@ -86,6 +87,7 @@ export type Run = {
   run_id: string;
   source: Source;
   case_id: string;
+  model?: string;
   argument_order: string[];
   outcome: { verdict: string; split: string };
   events: RunEvent[];
@@ -93,16 +95,17 @@ export type Run = {
 
 export type Metrics = {
   source: Source;
+  featured_run: string;
+  model?: string;
   juries_simulated: number;
-  parallel_workers: number;
-  wall_clock_minutes: number;
-  deliberation_turns: number;
   juror_agents: number;
-  arguments_scripted: number;
-  arguments_surfaced_by_jurors: number;
+  deliberation_turns: number;
   cost_usd_total: number;
-  outcomes: { id: string; label: string; pct: number }[];
-  argument_impact: { id: string; all: number; rural: number; town: number }[];
+  minutes_per_jury: number;
+  graph?: { nodes: number; relationships: number };
+  outcomes: { id: string; label: string; n?: number; pct: number }[];
+  trial_effect?: { mean: number; ci_low: number; ci_high: number };
+  argument_impact: { id: string; all: number; ci_low?: number; ci_high?: number; clear?: boolean; rural: number; town: number }[];
   findings: { title: string; body: string }[];
 };
 
@@ -117,13 +120,11 @@ async function getJson<T>(path: string): Promise<T> {
 export function useAppData(): { data?: AppData; error?: string } {
   const [state, setState] = useState<{ data?: AppData; error?: string }>({});
   useEffect(() => {
-    Promise.all([
-      getJson<TownData>("town.json"),
-      getJson<JuryData>("jury.json"),
-      getJson<Run>("runs/sample-0001.json"),
-      getJson<Metrics>("metrics.json"),
-    ])
-      .then(([town, jury, run, metrics]) => setState({ data: { town, jury, run, metrics } }))
+    Promise.all([getJson<TownData>("town.json"), getJson<JuryData>("jury.json"), getJson<Metrics>("metrics.json")])
+      .then(([town, jury, metrics]) =>
+        getJson<Run>(`runs/${metrics.featured_run}.json`).then((run) => ({ town, jury, run, metrics })),
+      )
+      .then((data) => setState({ data }))
       .catch((e: Error) => setState({ error: e.message }));
   }, []);
   return state;

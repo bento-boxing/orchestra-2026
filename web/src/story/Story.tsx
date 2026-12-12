@@ -4,18 +4,16 @@ import { Hero } from "./Hero";
 import { Town } from "./Town";
 import { CaseChapter } from "./CaseChapter";
 import { Jury } from "./Jury";
-import { Deliberation } from "./Deliberation";
 import { Results } from "./Results";
-import { YourTurn } from "./YourTurn";
+import { Tech } from "./Tech";
 
 const CHAPTERS = [
   { id: "idea", label: "The idea", tone: "snow" },
   { id: "town", label: "Storm Lake", tone: "snow" },
   { id: "case", label: "The case", tone: "night" },
   { id: "jury", label: "The jury", tone: "snow" },
-  { id: "deliberation", label: "Deliberation", tone: "snow" },
   { id: "results", label: "Results", tone: "night" },
-  { id: "your-turn", label: "Your turn", tone: "night" },
+  { id: "tech", label: "How it's built", tone: "night" },
 ] as const;
 
 /** Story mode: the pitch. PageDown / PageUp (what presentation clickers send) and ← → jump chapter by chapter. */
@@ -71,9 +69,8 @@ export function Story({ data }: { data: AppData }) {
         <Town data={data} />
         <CaseChapter />
         <Jury data={data} />
-        <Deliberation data={data} />
         <Results data={data} />
-        <YourTurn />
+        <Tech data={data} />
       </main>
     </>
   );

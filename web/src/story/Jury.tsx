@@ -1,36 +1,54 @@
 import { fmt, type AppData, type Juror } from "../data";
 import { LeanTrack, Shot } from "../ui";
 
+const PARTY: Record<string, string> = { republican: "Republican", democrat: "Democrat", independent: "Independent" };
+const IMMIGRATION: Record<string, string> = {
+  reduce: "Wants less immigration",
+  same: "Immigration as it is",
+  increase: "Wants more immigration",
+};
+
+/** The survey answers that bear on this case, in plain words. */
+function traits(j: Juror): string[] {
+  return [
+    `${PARTY[j.party] ?? j.party}, ${j.ideology}`,
+    j.gun_in_home === "yes" ? "Gun at home" : "No gun at home",
+    j.afraid_at_night === "yes" ? "Afraid out at night" : "Not afraid at night",
+    IMMIGRATION[j.immigration_level] ?? j.immigration_level,
+  ];
+}
+
 function Seat({ j }: { j: Juror }) {
   return (
     <div className="seat">
-      <Shot ratio="1 / 1" src={`/gen/juror-${j.seat}.jpg`} alt={`Portrait of ${j.name}`} />
+      <Shot ratio="1 / 1" src={`/gen/juror-${j.resident_id}.jpg`} alt={`Portrait of ${j.name}`} />
       <h3>{j.name}</h3>
       <p className="who">
         {j.age}, {j.occupation.toLowerCase() === "retired" ? "retired" : j.occupation}
       </p>
+      <ul className="traits">
+        {traits(j).map((t) => (
+          <li key={t}>{t}</li>
+        ))}
+      </ul>
       <LeanTrack value={j.gut_leaning} />
     </div>
   );
 }
 
 export function Jury({ data }: { data: AppData }) {
-  const { jury } = data;
+  const { jury, metrics } = data;
   const js = jury.jurors;
   const count = (f: (j: Juror) => boolean) => js.filter(f).length;
-  const hisp = jury.per_jury.hispanic;
-  const thisJury = count((j) => j.ethnicity === "hispanic");
-  const maxBin = Math.max(...hisp.hist.map((b) => b.juries));
-  const shownBins = hisp.hist.filter((b) => b.n <= 8);
 
   return (
     <section id="jury" className="chapter snow">
       <div className="chapter-inner">
         <div className="jury-head">
           <div>
-            <p className="kicker">The most typical of {fmt.format(jury.juries_drawn)} juries we seated</p>
-            <h2 className="headline">Twelve people from Buena Vista County.</h2>
-            <p className="lede">Synthetic residents, built from census data and calibrated to the county.</p>
+            <p className="kicker">One of the {fmt.format(metrics.juries_simulated)} juries we ran</p>
+            <h2 className="headline">Twelve AI personas from Buena Vista County.</h2>
+            <p className="lede">Built from census data and calibrated to the county.</p>
           </div>
           <div className="jury-stats">
             <div>
@@ -38,7 +56,7 @@ export function Jury({ data }: { data: AppData }) {
               <span>live in the country</span>
             </div>
             <div>
-              <b>{thisJury}</b>
+              <b>{count((j) => j.ethnicity === "hispanic")}</b>
               <span>Hispanic</span>
             </div>
             <div>
@@ -52,36 +70,27 @@ export function Jury({ data }: { data: AppData }) {
           </div>
         </div>
 
+        <div className="lean-key">
+          <div className="lean-key-scale" aria-hidden="true">
+            <div className="lean-track">
+              <span className="lean-dot ng" style={{ left: "20%" }} />
+              <span className="lean-dot g" style={{ left: "80%" }} />
+            </div>
+            <div className="lean-key-labels">
+              <span>Not guilty</span>
+              <span>Undecided</span>
+              <span>Guilty</span>
+            </div>
+          </div>
+        </div>
+
         <div className="jurybox">
           <p className="row-label">Live in the country</p>
           {js.filter((j) => j.community === "rural").map((j) => <Seat key={j.seat} j={j} />)}
           <p className="row-label">Live in Storm Lake</p>
           {js.filter((j) => j.community === "town").map((j) => <Seat key={j.seat} j={j} />)}
         </div>
-        <p className="source-note">Each line: where the juror leans before deliberating, not guilty to guilty.</p>
-
-        <div className="hist">
-          <h3 className="panel-title">Hispanic jurors per jury, {fmt.format(jury.juries_drawn)} draws</h3>
-          <div className="hist-bars" role="img" aria-label={shownBins.map((b) => `${b.n} Hispanic jurors: ${b.juries} juries`).join(", ")}>
-            {shownBins.map((b) => (
-              <div
-                key={b.n}
-                className={b.n === 0 ? "zero" : b.n === thisJury ? "this" : ""}
-                style={{ height: `${(b.juries / maxBin) * 100}%` }}
-                title={`${b.n}: ${fmt.format(b.juries)} juries`}
-              />
-            ))}
-          </div>
-          <div className="hist-axis">
-            {shownBins.map((b) => (
-              <span key={b.n}>{b.n}</span>
-            ))}
-          </div>
-          <div className="legend">
-            <span><i style={{ background: "var(--night)" }} />No Hispanic juror: {hisp.pct_zero}% of juries</span>
-            <span><i className="outline" />This jury</span>
-          </div>
-        </div>
+        <p className="source-note">Names and photos are illustrations. Ages, jobs, views and leanings are each juror's own; views come from the General Social Survey model, calibrated to the county.</p>
       </div>
     </section>
   );
