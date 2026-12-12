@@ -1,0 +1,140 @@
+<template>
+  <style>
+    @font-face { font-family: "Newsreader"; font-weight: 400; src: url("assets/fonts/newsreader-latin-400-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Newsreader"; font-weight: 600; src: url("assets/fonts/newsreader-latin-600-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Courier Prime"; font-weight: 400; src: url("assets/fonts/courier-prime-latin-400-normal.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; background: #0f1b27; overflow: hidden; }
+    #road-world { position: absolute; left: 0; top: 0; width: 1920px; height: 816px; }
+    #road-world svg { position: absolute; left: 0; top: 0; }
+    .rd-field { fill: #13212e; stroke: #233646; stroke-width: 2; }
+    .rd-gravel { fill: #2b3b4a; }
+    .rd-lane { fill: #22313f; }
+    .rd-house { fill: #0f1b27; stroke: #ffffff; stroke-width: 3; }
+    .rd-house.dark { stroke: #8a97a3; }
+    .rd-ridge { stroke: #8a97a3; stroke-width: 2; }
+    .rd-win { fill: none; stroke: #8a97a3; stroke-width: 2; }
+    .rd-lit { fill: #ffffff; }
+    .rd-car { fill: #1c2a37; stroke: #ffffff; stroke-width: 2.5; }
+    .rd-haz { fill: #ffffff; }
+    .rd-trail { fill: none; stroke: #ffffff; stroke-width: 6; stroke-linecap: round; stroke-dasharray: 0 18; }
+    .rd-snow line { stroke: rgba(255, 255, 255, 0.3); stroke-width: 2; stroke-linecap: round; }
+    .rd-label { position: absolute; font-family: "Newsreader"; font-weight: 400; font-size: 34px; color: #8a97a3; white-space: nowrap; }
+    .rd-label b { color: #ffffff; font-weight: 400; }
+    #road-text { position: absolute; left: 150px; top: 384px; width: 640px; }
+    #road-text-who { font-family: "Newsreader"; font-size: 32px; color: #8a97a3; margin-bottom: 10px; }
+    #road-text-body { font-family: "Courier Prime"; font-size: 40px; line-height: 1.3; color: #ffffff; }
+    #road-line { position: absolute; left: 96px; top: 178px; font-family: "Newsreader"; font-weight: 400; font-size: 46px; color: #ffffff; }
+    #road-dip { position: absolute; inset: 0; background: #000; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="road" data-width="1920" data-height="816">
+    <div id="road-world">
+      <svg width="1920" height="816" viewBox="0 0 1920 816">
+        <rect class="rd-field" x="-4" y="-4" width="640" height="540" />
+        <rect class="rd-field" x="652" y="-4" width="540" height="540" />
+        <rect class="rd-field" x="1208" y="-4" width="720" height="540" />
+        <rect class="rd-field" x="-4" y="672" width="1100" height="160" />
+        <rect class="rd-field" x="1112" y="672" width="820" height="160" />
+        <rect class="rd-gravel" x="0" y="560" width="1920" height="64" />
+        <rect class="rd-lane" x="916" y="390" width="28" height="170" />
+        <rect class="rd-lane" x="1506" y="496" width="28" height="64" />
+        <!-- empty farmhouse: every window dark -->
+        <g id="rd-empty">
+          <rect class="rd-house dark" x="850" y="260" width="160" height="128" />
+          <line class="rd-ridge" x1="850" y1="324" x2="1010" y2="324" />
+          <rect class="rd-win" x="872" y="382" width="22" height="10" />
+          <rect class="rd-win" x="966" y="382" width="22" height="10" />
+        </g>
+        <!-- Hendricks farmhouse: one kitchen window lit -->
+        <g id="rd-hendricks">
+          <rect class="rd-house" x="1430" y="340" width="180" height="140" />
+          <line class="rd-ridge" x1="1430" y1="410" x2="1610" y2="410" />
+          <rect class="rd-win" x="1446" y="474" width="24" height="10" />
+          <rect class="rd-lit" x="1574" y="472" width="26" height="14" />
+          <rect class="rd-house" x="1496" y="480" width="48" height="18" />
+          <circle class="rd-win" cx="1520" cy="489" r="5" />
+        </g>
+        <!-- Mateo's car, nose in the ditch -->
+        <g transform="translate(250 650) rotate(18)">
+          <rect class="rd-car" x="-42" y="-20" width="84" height="40" rx="8" />
+          <rect class="rd-car" x="-14" y="-15" width="30" height="30" rx="4" />
+          <rect id="rd-haz-a" class="rd-haz" x="-44" y="-18" width="6" height="8" />
+          <rect id="rd-haz-b" class="rd-haz" x="-44" y="10" width="6" height="8" />
+        </g>
+        <defs>
+          <mask id="rd-trail-mask" maskUnits="userSpaceOnUse">
+            <path id="rd-trail-reveal" d="M 300 626 L 330 592 L 1520 592 L 1520 504" fill="none" stroke="#fff" stroke-width="16" />
+          </mask>
+        </defs>
+        <path class="rd-trail" d="M 300 626 L 330 592 L 1520 592 L 1520 504" mask="url(#rd-trail-mask)" />
+      </svg>
+      <div id="rd-lbl-miles" class="rd-label" style="left: 640px; top: 630px"><b>0.4 miles</b> on foot, 4°F</div>
+      <div id="rd-lbl-empty" class="rd-label" style="left: 1030px; top: 270px">Empty house, dark</div>
+      <div id="rd-lbl-lit" class="rd-label" style="left: 1630px; top: 456px">Kitchen<br />light on</div>
+    </div>
+    <svg id="rd-snow-layer" width="1920" height="816" viewBox="0 0 1920 816" style="position:absolute;left:0;top:0"><g id="rd-snow" class="rd-snow"></g></svg>
+    <div id="road-text">
+      <div id="road-text-who">Mateo's last text</div>
+      <div id="road-text-body">“stuck. phone dying. gonna find a house”</div>
+    </div>
+    <div id="road-line">Dale calls 911.</div>
+    <div id="rd-lbl-porch" class="rd-label" style="left: 1150px; top: 520px">Porch light out</div>
+    <div id="road-dip"></div>
+  </div>
+  <script>
+    (function () {
+      const D = 12;
+      // Snow: seeded streaks in two stacked tiles that drift down-right.
+      let s = 7;
+      const rnd = () => ((s = (s * 16807) % 2147483647) / 2147483647);
+      const ns = "http://www.w3.org/2000/svg";
+      const snow = document.getElementById("rd-snow");
+      for (let tile = 0; tile < 2; tile++) {
+        for (let i = 0; i < 150; i++) {
+          const x = rnd() * 2100 - 180, y = rnd() * 816 - tile * 816, l = 10 + rnd() * 10;
+          const ln = document.createElementNS(ns, "line");
+          ln.setAttribute("x1", x); ln.setAttribute("y1", y);
+          ln.setAttribute("x2", x + l * 0.45); ln.setAttribute("y2", y + l);
+          snow.appendChild(ln);
+        }
+      }
+      // Typed text: one span per character.
+      const body = document.getElementById("road-text-body");
+      body.innerHTML = [...body.textContent].map((c) => `<span class="rd-ch">${c}</span>`).join("");
+
+      const reveal = document.getElementById("rd-trail-reveal");
+      const len = reveal.getTotalLength();
+      reveal.setAttribute("stroke-dasharray", `${len} ${len}`);
+
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#rd-snow", { x: -60, y: 0 }, { x: 300, y: 816, duration: D, ease: "none" }, 0);
+
+      // Hazards blink every 0.6 s until the camera push.
+      for (let t = 0; t < 8.6; t += 0.6) {
+        tl.set(["#rd-haz-a", "#rd-haz-b"], { opacity: 1 }, t);
+        tl.set(["#rd-haz-a", "#rd-haz-b"], { opacity: 0.15 }, t + 0.35);
+      }
+
+      // 0-3.2: the text types in by the car.
+      tl.fromTo("#road-text-who", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 0.2);
+      tl.fromTo(".rd-ch", { opacity: 0 }, { opacity: 1, duration: 0.01, stagger: 0.035 }, 0.5);
+      tl.to("#road-text", { opacity: 0, filter: "blur(6px)", duration: 0.25, ease: "power3.in" }, 4.4);
+
+      // 3.2-8.4: the walk.
+      tl.fromTo(reveal, { attr: { "stroke-dashoffset": len } }, { attr: { "stroke-dashoffset": 0 }, duration: 5.2, ease: "none" }, 3.2);
+      tl.fromTo("#rd-lbl-miles", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.5, ease: "expo.out" }, 3.6);
+      tl.fromTo("#rd-lbl-empty", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.5, ease: "expo.out" }, 5.4);
+      tl.fromTo("#rd-lbl-lit", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.5, ease: "expo.out" }, 7.0);
+      tl.to(["#rd-lbl-miles", "#rd-lbl-empty", "#rd-lbl-lit"], { opacity: 0, duration: 0.25, ease: "power3.in" }, 8.5);
+
+      // 8.6-10.8: push into the Hendricks porch.
+      tl.fromTo("#road-world", { scale: 1, x: 0, y: 0, transformOrigin: "1520px 489px" }, { scale: 2.2, x: -420, y: -60, duration: 2.2, ease: "power2.inOut" }, 8.6);
+      tl.fromTo("#road-line", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.5, ease: "expo.out" }, 9.2);
+      tl.fromTo("#rd-lbl-porch", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.5, ease: "expo.out" }, 10.6);
+
+      // Dip cut into the door.
+      tl.fromTo("#road-dip", { opacity: 0 }, { opacity: 0.4, duration: 0.1, ease: "none" }, 11.85);
+
+      window.__timelines["road"] = tl;
+    })();
+  </script>
+</template>

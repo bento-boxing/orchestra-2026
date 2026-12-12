@@ -1,0 +1,46 @@
+<template>
+  <style>
+    @font-face { font-family: "Newsreader"; font-weight: 600; src: url("assets/fonts/newsreader-latin-600-normal.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; pointer-events: none; }
+    #clock-time { position: absolute; left: 96px; top: 60px; font-family: "Newsreader"; font-weight: 600; font-size: 96px; line-height: 1; letter-spacing: -0.01em; color: #ffffff; font-variant-numeric: tabular-nums; }
+    #clock-time small { font-size: 44px; font-weight: 600; color: #8a97a3; margin-left: 14px; letter-spacing: 0; }
+  </style>
+  <div id="root" data-composition-id="clock" data-width="1920" data-height="816">
+    <div id="clock-time">1:52<small>a.m.</small></div>
+  </div>
+  <script>
+    (function () {
+      const el = document.getElementById("clock-time");
+      let last = "";
+      // The clock is a function of film time: 1:52 at the car, rolls to 2:11 on the walk,
+      // then the 911 call (2:11:04), the shot (2:11:47) and the deputies (2:31).
+      function label(t) {
+        if (t < 3.2) return "1:52";
+        if (t < 8.4) {
+          const m = 112 + Math.floor(((t - 3.2) / 5.2) * 19);
+          return `${Math.floor(m / 60)}:${String(m % 60).padStart(2, "0")}`;
+        }
+        if (t < 12) return "2:11:04";
+        if (t < 16.4) return "2:11:47";
+        return "2:31";
+      }
+      const proxy = { t: 0 };
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo(
+        proxy,
+        { t: 0 },
+        {
+          t: 21.8,
+          duration: 21.8,
+          ease: "none",
+          onUpdate: () => {
+            const s = label(proxy.t);
+            if (s !== last) { el.innerHTML = `${s}<small>a.m.</small>`; last = s; }
+          },
+        },
+        0,
+      );
+      window.__timelines["clock"] = tl;
+    })();
+  </script>
+</template>

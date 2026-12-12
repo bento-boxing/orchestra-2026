@@ -387,14 +387,115 @@ textarea.say:focus-visible { outline-offset: 0; }
 .ph.compact { align-items: center; justify-content: center; }
 .ph.compact figcaption { padding: 0.25rem; text-align: center; }
 .visual-wide { margin-top: 2.5rem; }
-.town-photos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
-@media (max-width: 760px) { .town-photos { grid-template-columns: 1fr; } .town-photos .ph { aspect-ratio: 16 / 9 !important; } }
 .your-turn { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 4rem; align-items: center; }
 @media (max-width: 900px) { .your-turn { grid-template-columns: 1fr; gap: 2.5rem; } .your-turn .ph { aspect-ratio: 16 / 9 !important; } }
-.photo { margin: 0; }
-.photo img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
-.photo figcaption { font-size: var(--t-s); color: var(--slate); margin-top: 0.4rem; }
-@media (max-width: 760px) { .town-photos .photo img { aspect-ratio: 16 / 9; } }
 .scene { display: block; width: 100%; object-fit: cover; background: var(--frost); }
 .night .scene { background: #1b2a38; }
 .compare .scene { margin-top: 1rem; }
+
+/* Storm Lake: how it got here */
+.sub-head { font-size: var(--t-l); font-weight: 600; margin-top: 3.5rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); }
+.history { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 4rem; margin-top: 1.5rem; align-items: start; }
+@media (max-width: 900px) { .history { grid-template-columns: 1fr; gap: 2.5rem; } }
+.eras { list-style: none; margin: 0; padding: 0; }
+.eras li { display: grid; grid-template-columns: 5.5rem 1fr; gap: 1rem; padding: 0.9rem 0; border-bottom: 1px solid var(--rule); }
+.eras li:first-child { padding-top: 0; }
+.eras time { font-size: var(--t-l); font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1.2; }
+.eras span { line-height: 1.45; }
+.eras li.now { border-bottom: 0; }
+.eras li.now span { font-weight: 600; }
+.history-charts { display: grid; gap: 2.5rem; }
+.share-chart { display: block; width: 100%; height: auto; overflow: visible; }
+.share-chart .base { stroke: var(--rule); stroke-width: 1; }
+.share-chart .line { fill: none; stroke: var(--night); stroke-width: 2; stroke-linejoin: round; }
+.share-chart .dot { fill: var(--night); stroke: var(--snow); stroke-width: 2; }
+.share-chart .hit { fill: transparent; }
+.share-chart .val { font-size: 15px; font-weight: 600; text-anchor: middle; fill: var(--ink); }
+.share-chart .yr { font-size: 14px; text-anchor: middle; fill: var(--slate); }
+
+/* Storm Lake: where it is */
+.locator { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 2.5rem; align-items: center; margin: 2.5rem 0 0; }
+@media (max-width: 760px) { .locator { grid-template-columns: 1fr; gap: 1.5rem; } }
+.locator svg { display: block; width: 100%; height: auto; overflow: visible; }
+.locator .land { fill: var(--frost); }
+.locator .borders { fill: none; stroke: var(--snow); stroke-width: 1; stroke-linejoin: round; }
+.locator .iowa { fill: var(--night); }
+.locator .county { fill: var(--slate); }
+.locator .edge { fill: none; stroke: var(--slate); stroke-width: 1; }
+.locator .city { fill: var(--snow); stroke: var(--slate); stroke-width: 2; }
+.locator .pin { fill: var(--night); stroke: var(--snow); stroke-width: 3; }
+.locator .lbl { font-family: var(--serif); font-size: 16px; fill: var(--slate); paint-order: stroke; stroke: var(--snow); stroke-width: 4px; stroke-linejoin: round; }
+.locator .lbl.us { font-size: 34px; }
+.locator .lbl.strong { font-size: 20px; font-weight: 600; fill: var(--ink); }
+.locator .lbl.small { font-size: 14px; }
+.locator figcaption { grid-column: 1 / -1; font-size: var(--t-s); color: var(--slate); }
+@media (max-width: 760px) {
+  .locator .lbl { font-size: 24px; }
+  .locator .lbl.strong { font-size: 28px; }
+  .locator .lbl.small { font-size: 22px; }
+  .locator .lbl.us { font-size: 44px; }
+}
+
+.town-photo { margin: 2.5rem 0 0; }
+.town-photo img { display: block; width: 100%; aspect-ratio: 21 / 9; object-fit: cover; object-position: 50% 35%; background: var(--frost); }
+.town-photo figcaption { font-size: var(--t-s); color: var(--slate); margin-top: 0.5rem; }
+.town-photo figcaption a { color: inherit; }
+@media (max-width: 760px) { .town-photo img { aspect-ratio: 4 / 3; } }
+
+/* The Night Knock clip. On wide screens it carries the timeline, so the list stays for screen readers only. */
+.film { position: relative; margin-left: 0; margin-right: 0; }
+.film video, .film img { display: block; width: 100%; aspect-ratio: 1920 / 816; object-fit: cover; background: var(--night); }
+.film-replay { position: absolute; right: 1rem; bottom: 1rem; font: inherit; font-size: var(--t-s); color: var(--snow); background: rgba(15, 27, 39, 0.85); border: 1px solid var(--slate); padding: 0.4rem 0.9rem; cursor: pointer; }
+.film-replay:hover, .film-replay:focus-visible { border-color: var(--snow); }
+@media (min-width: 720px) {
+  .chapter:has(.film video) .film-beats { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+}
+@media (min-width: 720px) {
+  .chapter:has(.film video) .case-grid { display: block; }
+  .chapter:has(.film video) .people { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+}
+
+/* Deliberation replay: lines arrive one at a time while the jurors' dots slide to where that line left them. */
+.replay .t-line { opacity: 0.18; transition: opacity 500ms ease; }
+.replay .t-line.shown { opacity: 0.55; }
+.replay .t-line.active, .replay.final .t-line { opacity: 1; }
+.replay .db-dot.end, .replay .db-line { transition: left 1100ms cubic-bezier(0.2, 0.7, 0.2, 1), width 1100ms cubic-bezier(0.2, 0.7, 0.2, 1), background-color 300ms ease; }
+.replay .db-row .nm { transition: font-weight 200ms ease; }
+.replay .db-row.moved .nm { font-weight: 700; }
+.replay-verdict { opacity: 0; transition: opacity 600ms ease; }
+.replay-verdict.shown { opacity: 1; }
+.replay-ctl { margin-top: 1.25rem; font: inherit; font-size: var(--t-s); color: var(--night); background: none; border: 1px solid var(--frost); padding: 0.35rem 0.9rem; cursor: pointer; }
+.replay-ctl:hover, .replay-ctl:focus-visible { border-color: var(--night); }
+/* Stacked on narrow screens the lines and the dots are never on screen together: keep every line readable. */
+@media (max-width: 1000px) { .replay .t-line, .replay .t-line.shown { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .replay .t-line, .replay .db-dot.end, .replay .db-line, .replay-verdict { transition: none; }
+}
+
+/* Storm Lake, built as you arrive: Iowa lights up on the US map, then the state draws in and the pin drops;
+   the share line draws left to right with each census point landing as the line reaches it; bars grow in turn. */
+@media (prefers-reduced-motion: no-preference) {
+  .locator .iowa { transition: fill-opacity 600ms ease 200ms; }
+  .locator .pin { transition: transform 500ms cubic-bezier(0.3, 1.5, 0.5, 1); }
+  .locator svg:first-of-type .pin { transition-delay: 700ms; }
+  .locator svg:last-of-type .pin { transition-delay: 2300ms; }
+  .locator .edge { stroke-dasharray: 1; transition: stroke-dashoffset 1400ms cubic-bezier(0.4, 0, 0.2, 1) 900ms; }
+  .locator .county { transition: fill-opacity 500ms ease 2000ms; }
+  .locator .sl-labels, .locator figcaption { transition: opacity 500ms ease 2600ms; }
+  .locator:not(.in) .iowa, .locator:not(.in) .county { fill-opacity: 0; }
+  .locator:not(.in) .pin { transform: scale(0); }
+  .locator:not(.in) .edge { stroke-dashoffset: 1; }
+  .locator.in .edge { stroke-dashoffset: 0; }
+  .locator:not(.in) .sl-labels, .locator:not(.in) figcaption { opacity: 0; }
+
+  .share-chart .line { stroke-dasharray: 1; transition: stroke-dashoffset 2200ms linear 200ms; }
+  .share-chart .pt { transition: opacity 400ms ease; }
+  .grow:not(.in) .share-chart .line { stroke-dashoffset: 1; }
+  .grow.in .share-chart .line { stroke-dashoffset: 0; }
+  .grow:not(.in) .share-chart .pt { opacity: 0; }
+
+  .grow .bar-fill { transition: transform 900ms cubic-bezier(0.2, 0.7, 0.2, 1); transition-delay: calc(var(--i, 0) * 90ms + 300ms); transform-origin: left; }
+  .grow:not(.in) .bar-fill { transform: scaleX(0); }
+  .grow .bar-row .num { transition: opacity 400ms ease; transition-delay: calc(var(--i, 0) * 90ms + 800ms); }
+  .grow:not(.in) .bar-row .num { opacity: 0; }
+}

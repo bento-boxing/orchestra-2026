@@ -1,0 +1,114 @@
+<template>
+  <style>
+    @font-face { font-family: "Newsreader"; font-weight: 400; src: url("assets/fonts/newsreader-latin-400-normal.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; background: #0f1b27; overflow: hidden; }
+    #door-stage { position: absolute; inset: 0; }
+    #door-svg { position: absolute; left: 1180px; top: 96px; overflow: visible; }
+    .dr-frame { fill: none; stroke: #8a97a3; stroke-width: 4; }
+    .dr-leaf { fill: #13212e; stroke: #ffffff; stroke-width: 3; }
+    .dr-panel { fill: none; stroke: #8a97a3; stroke-width: 2; }
+    .dr-metal { fill: #ffffff; }
+    .dr-hole { fill: #04080c; stroke: #dde4ea; stroke-width: 2.5; stroke-linejoin: bevel; }
+    .dr-crack { fill: none; stroke: #8a97a3; stroke-width: 2; stroke-linecap: round; }
+    .dr-shard { fill: #dde4ea; }
+    #door-flash { position: absolute; inset: 0; background: #dde4ea; opacity: 0; }
+    #door-line { position: absolute; left: 96px; top: 178px; width: 1040px; font-family: "Newsreader"; font-size: 46px; line-height: 1.25; color: #ffffff; }
+    #door-sub { position: absolute; left: 96px; top: 270px; width: 820px; font-family: "Newsreader"; font-size: 34px; line-height: 1.35; color: #8a97a3; }
+    .dr-lbl { position: absolute; font-family: "Newsreader"; font-size: 30px; color: #8a97a3; white-space: nowrap; }
+    .dr-word { display: inline-block; white-space: pre; }
+  </style>
+  <div id="root" data-composition-id="door" data-width="1920" data-height="816">
+    <div id="door-stage">
+      <svg id="door-svg" width="420" height="660" viewBox="0 0 420 660">
+        <rect class="dr-frame" x="10" y="10" width="400" height="640" />
+        <rect class="dr-leaf" x="30" y="30" width="360" height="620" />
+        <rect class="dr-panel" x="66" y="70" width="128" height="230" />
+        <rect class="dr-panel" x="226" y="70" width="128" height="230" />
+        <rect class="dr-panel" x="66" y="350" width="128" height="250" />
+        <rect class="dr-panel" x="226" y="350" width="128" height="250" />
+        <!-- deadbolt, thrown -->
+        <circle class="dr-metal" cx="340" cy="290" r="11" />
+        <rect class="dr-metal" x="322" y="287" width="36" height="6" rx="2" />
+        <!-- knob -->
+        <circle class="dr-metal" cx="340" cy="352" r="14" />
+        <!-- the shot, at chest height: cracks, buckshot holes, splinters (built below, seeded) -->
+        <g id="dr-cracks"></g>
+        <g id="dr-holes"></g>
+        <g id="dr-shards"></g>
+      </svg>
+      <div id="door-lbl-bolt" class="dr-lbl" style="left: 1620px; top: 368px">Deadbolt on</div>
+      <div id="door-lbl-shot" class="dr-lbl" style="left: 1010px; top: 318px">Chest height</div>
+      <div id="door-line">One shot, through the closed, deadbolted door.</div>
+      <div id="door-sub">43 seconds into the 911 call.</div>
+    </div>
+    <div id="door-flash"></div>
+  </div>
+  <script>
+    (function () {
+      const line = document.getElementById("door-line");
+      line.innerHTML = line.textContent.split(" ").map((w) => `<span class="dr-word">${w} </span>`).join("");
+
+      // Seeded geometry: a 12-gauge buckshot pattern around one point, so every render matches.
+      let s = 1147;
+      const rnd = () => ((s = (s * 16807) % 2147483647) / 2147483647);
+      const ns = "http://www.w3.org/2000/svg";
+      const CX = 196, CY = 262; // chest height on the door
+      const el = (tag, attrs, parent) => {
+        const n = document.createElementNS(ns, tag);
+        for (const k in attrs) n.setAttribute(k, attrs[k]);
+        document.getElementById(parent).appendChild(n);
+        return n;
+      };
+      const ragged = (x, y, r) => {
+        const pts = [];
+        for (let i = 0; i < 8; i++) {
+          const a = (i / 8) * Math.PI * 2 + rnd() * 0.5;
+          const rr = r * (0.65 + rnd() * 0.6);
+          pts.push(`${(x + Math.cos(a) * rr).toFixed(1)},${(y + Math.sin(a) * rr).toFixed(1)}`);
+        }
+        return pts.join(" ");
+      };
+
+      for (let i = 0; i < 11; i++) {
+        const a = rnd() * Math.PI * 2, len = 70 + rnd() * 90;
+        const mx = CX + Math.cos(a + 0.3) * len * 0.5, my = CY + Math.sin(a + 0.3) * len * 0.5;
+        el("path", { class: "dr-crack", d: `M${CX},${CY} L${mx.toFixed(1)},${my.toFixed(1)} L${(CX + Math.cos(a) * len).toFixed(1)},${(CY + Math.sin(a) * len).toFixed(1)}`, pathLength: 1 }, "dr-cracks");
+      }
+      el("polygon", { class: "dr-hole", points: ragged(CX, CY, 28) }, "dr-holes");
+      for (let i = 0; i < 9; i++) {
+        const a = rnd() * Math.PI * 2, r = 32 + Math.sqrt(rnd()) * 44;
+        el("polygon", { class: "dr-hole", points: ragged(CX + Math.cos(a) * r, CY + Math.sin(a) * r, 10 + rnd() * 4) }, "dr-holes");
+      }
+      const shards = [];
+      for (let i = 0; i < 18; i++) {
+        const a = (i / 18) * Math.PI * 2 + rnd() * 0.3;
+        const n = el("rect", { class: "dr-shard", x: CX - 2, y: CY - 7, width: 4, height: 10 + rnd() * 10 }, "dr-shards");
+        shards.push({ n, a, d: 130 + rnd() * 170, rot: (rnd() - 0.5) * 540 });
+      }
+
+      const HIT = 0.9;
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#door-svg", { opacity: 0.6, scale: 1.04, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.5, ease: "expo.out" }, 0);
+
+      // The shot: two frames of light, the door jolts, the holes are there at once, cracks and splinters follow.
+      tl.fromTo("#door-flash", { opacity: 0 }, { opacity: 0.28, duration: 0.01 }, HIT);
+      tl.to("#door-flash", { opacity: 0, duration: 0.08, ease: "power2.out" }, HIT + 0.04);
+      tl.to("#door-svg", { keyframes: [{ x: -16, y: 7 }, { x: 12, y: -6 }, { x: -8, y: 4 }, { x: 4, y: -2 }, { x: 0, y: 0 }], duration: 0.36, ease: "none" }, HIT);
+      tl.fromTo("#dr-holes polygon", { scale: 0, svgOrigin: `${CX} ${CY}` }, { scale: 1, duration: 0.06, ease: "power4.out", stagger: 0.004 }, HIT);
+      tl.fromTo("#dr-cracks path", { attr: { "stroke-dasharray": "1 1", "stroke-dashoffset": 1 } }, { attr: { "stroke-dashoffset": 0 }, duration: 0.16, ease: "power3.out", stagger: 0.008 }, HIT + 0.02);
+      shards.forEach(({ n, a, d, rot }) => {
+        tl.fromTo(n, { x: 0, y: 0, rotation: 0, scale: 1, svgOrigin: `${CX} ${CY}` },
+          { x: Math.cos(a) * d, y: Math.sin(a) * d + 40, rotation: rot, scale: 2.2, duration: 0.7, ease: "power3.out" }, HIT);
+        tl.fromTo(n, { opacity: 0 }, { opacity: 1, duration: 0.01 }, HIT);
+        tl.to(n, { opacity: 0, duration: 0.35, ease: "power2.in" }, HIT + 0.3);
+      });
+
+      tl.fromTo("#door-lbl-shot", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, HIT + 0.6);
+      tl.fromTo("#door-line .dr-word", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, stagger: 0.07, ease: "power2.out" }, HIT + 0.45);
+      tl.fromTo("#door-lbl-bolt", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, HIT + 0.95);
+      tl.fromTo("#door-sub", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power2.out" }, HIT + 0.85);
+      tl.to("#door-stage", { opacity: 0, duration: 0.3, ease: "power3.in" }, 4.05);
+      window.__timelines["door"] = tl;
+    })();
+  </script>
+</template>
