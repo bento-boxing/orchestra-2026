@@ -21,7 +21,7 @@ import sys
 import numpy as np
 import pandas as pd
 
-from pipeline.config import ROOT, load
+from pipeline.config import ROOT, Venue, current, load
 
 WEB_DATA = ROOT / "web" / "public" / "data"
 N_JURIES = 10_000
@@ -132,13 +132,14 @@ def pick_name(row: pd.Series, used: set[str], rng: np.random.Generator) -> str:
     raise RuntimeError("ran out of names")
 
 
-def bio(row: pd.Series) -> str:
+def bio(row: pd.Series, venue: Venue | None = None) -> str:
+    venue = venue or current()
     where = "on a farm outside town" if row["lot_10_acres_plus"] else (
-        "in the country" if row["community"] == "rural" else "in Storm Lake")
-    roots = "Iowa-born" if row["born_in_state"] else (
+        "in the country" if row["community"] == "rural" else f"in {venue.town}")
+    roots = f"{venue.state_name}-born" if row["born_in_state"] else (
         "US-born" if row["born_in_us"] else f"born in {row['birthplace']}")
     if row["works_in_meatpacking"]:
-        work = "works at the plant"
+        work = "works at the plant"  # website bio; the Story text is written per venue
     else:
         work = row["occupation_plain"].lower()
         if work not in ("retired", "not working", "between jobs"):
@@ -225,7 +226,7 @@ def main(cfg_path: str) -> None:
             "police_force_ok": row.police_force_ok,
             "immigration_level": row.immigration_level,
             "gut_leaning": int(row.gut),
-            "bio": bio(row),
+            "bio": bio(row, venue),
         })
 
     def hist(values: np.ndarray) -> list[dict]:
@@ -264,10 +265,10 @@ def main(cfg_path: str) -> None:
         "economy": snap["county_economy_qcew"],
         "pums_region": snap["pums_region"],
         "funnel": [
-            {"label": "Storm Lake residents", "pct_hispanic": t["pct_hispanic_population"]},
-            {"label": "Storm Lake adults", "pct_hispanic": t["pct_hispanic_adults"]},
-            {"label": "Storm Lake jury-eligible", "pct_hispanic": t["pct_hispanic_jury_pool"]},
-            {"label": "Buena Vista County jury pool", "pct_hispanic": c["pct_hispanic_jury_pool"]},
+            {"label": f"{venue.town} residents", "pct_hispanic": t["pct_hispanic_population"]},
+            {"label": f"{venue.town} adults", "pct_hispanic": t["pct_hispanic_adults"]},
+            {"label": f"{venue.town} jury-eligible", "pct_hispanic": t["pct_hispanic_jury_pool"]},
+            {"label": f"{venue.county_name} jury pool", "pct_hispanic": c["pct_hispanic_jury_pool"]},
         ],
         "build": {
             "residents": meta["residents"],

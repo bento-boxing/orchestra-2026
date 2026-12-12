@@ -16,7 +16,21 @@ import pandas as pd
 
 from pipeline.config import load
 
-MEATPACKING_INDP = "1180"  # Census industry code: Animal slaughtering and processing
+
+
+def puma_note(v) -> str:
+    """'PUMA 01900 covers 10 NW Iowa counties; ...' ([census] puma_description, else counted)."""
+    pumas = json.loads((v.raw_dir / "pumas.json").read_text())["2020"]
+    desc = v.raw.get("census", {}).get("puma_description")
+    if not desc:
+        t = pd.read_csv(v.raw_dir / "tract_to_puma_2020.txt", dtype=str)
+        t.columns = [c.strip().upper() for c in t.columns]
+        puma_col = [c for c in t.columns if c.startswith("PUMA")][0]
+        n = t[(t.STATEFP == v.state_fips) & t[puma_col].isin(pumas)].COUNTYFP.nunique()
+        desc = f"{n} {v.state_name} count{'y' if n == 1 else 'ies'}"
+    one = len(pumas) == 1
+    return (f"PUMA{'' if one else 's'} {', '.join(pumas)} cover{'s' if one else ''} {desc}; "
+            "used for joint distributions, not county totals.")
 
 
 def main() -> None:
@@ -96,44 +110,48 @@ def main() -> None:
     el["gop_pct"] = (100 * el.votes_gop / el.total_votes).round(1)
     el["dem_pct"] = (100 * el.votes_dem / el.total_votes).round(1)
 
-    # QCEW: county private manufacturing share + meatpacking concentration
+    # QCEW: county private manufacturing share + key-industry concentration (config [economy])
+    ki = v.key_industry
+    key = ki.label.replace(" ", "_") or "key_industry"  # "meatpacking"
     q = pd.read_csv(raw / f"qcew_{v.qcew_year}_{v.county_geoid}.csv", dtype=str)
     priv = q[(q.own_code == "5") & (q.industry_code == "10")]
     mfgq = q[(q.own_code == "5") & (q.industry_code == "31-33")]
-    meat = q[(q.own_code == "5") & (q.industry_code == "3116")]
+    meat = q[(q.own_code == "5") & (q.industry_code == ki.naics)] if ki.naics else q.iloc[0:0]
     qcew = {
         "private_jobs": int(priv.annual_avg_emplvl.iloc[0]),
         "manufacturing_jobs": int(mfgq.annual_avg_emplvl.iloc[0]),
         "pct_private_jobs_manufacturing": pct(
             float(mfgq.annual_avg_emplvl.iloc[0]), float(priv.annual_avg_emplvl.iloc[0])
         ),
-        "meatpacking_establishments": int(meat.annual_avg_estabs.iloc[0]) if len(meat) else None,
-        "meatpacking_establishment_location_quotient": (
+        f"{key}_establishments": int(meat.annual_avg_estabs.iloc[0]) if len(meat) else None,
+        f"{key}_establishment_location_quotient": (
             float(meat.lq_annual_avg_estabs.iloc[0]) if len(meat) else None
         ),
-        "note": "Meatpacking employment is suppressed by BLS for confidentiality; "
+        "note": f"{key.replace('_', ' ').capitalize()} employment is suppressed by BLS for confidentiality; "
         "location quotient = how many times more concentrated than the US average "
         "(by establishments).",
     }
+    if len(meat) and meat.disclosure_code.iloc[0] != "N":  # "N" = suppressed by BLS
+        qcew[f"{key}_jobs"] = int(meat.annual_avg_emplvl.iloc[0])
+        qcew["note"] = qcew["note"].split("; ", 1)[1].capitalize()
 
-    # PUMS: who works in meatpacking, and are they jury-eligible?
+    # PUMS: who works in the key industry, and are they jury-eligible?
     p = pd.read_csv(raw / f"pums_{v.pums_year}_5yr_p_puma.csv", dtype=str)
     p["w"] = p.PWGTP.astype(float)
     adults = p[p.AGEP.astype(int) >= 18]
-    meatw = adults[adults.INDP == MEATPACKING_INDP]
+    meatw = adults[adults.INDP.isin(ki.codes)]
     citizen = lambda d: d[d.CIT != "5"]
     pums = {
         "person_records_in_puma": len(p),
         "adult_records": len(adults),
-        "meatpacking_worker_records": len(meatw),
-        "pct_meatpacking_workers_jury_eligible": pct(citizen(meatw).w.sum(), meatw.w.sum()),
-        "pct_meatpacking_workers_hispanic": pct(meatw[meatw.HISP != "01"].w.sum(), meatw.w.sum()),
+        f"{key}_worker_records": len(meatw),
+        f"pct_{key}_workers_jury_eligible": pct(citizen(meatw).w.sum(), meatw.w.sum()),
+        f"pct_{key}_workers_hispanic": pct(meatw[meatw.HISP != "01"].w.sum(), meatw.w.sum()),
         "pct_jury_eligible_born_in_state": pct(
             citizen(adults)[citizen(adults).POBP.astype(int) == int(v.state_fips)].w.sum(),
             citizen(adults).w.sum(),
         ),
-        "note": "PUMA 01900 covers 10 NW Iowa counties; used for joint distributions, "
-        "not county totals.",
+        "note": puma_note(v),
     }
 
     out = {

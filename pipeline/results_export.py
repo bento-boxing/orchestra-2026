@@ -2,14 +2,16 @@
 
     uv run python -m pipeline.results_export [--run demo-0001]
 
-Reads the engine's runs (data/storm_lake/results/runs.jsonl) and the graph
-team's analysis of them (data/storm_lake/graph/outputs/*.json), and writes, in
+Reads the engine's runs (data/<venue>/results/runs.jsonl) and the graph
+team's analysis of them (data/<venue>/graph/outputs/*.json), and writes, in
 web/public/data/:
 
 - runs/<run_id>.json  one real jury, step by step, in the site's event format
 - jury.json           that jury's twelve jurors (keeps the pool statistics that
                       pipeline.demo_export wrote, so run that first)
 - metrics.json        totals and findings across every run
+
+The venue comes from JURY_CONFIG (default config/storm_lake.toml).
 
 Code calculates every number here; nothing is typed in by hand. Names and bios
 are generated placeholders (residents have none), chosen the same way as in
@@ -25,13 +27,14 @@ from collections import Counter
 import numpy as np
 import pandas as pd
 
-from pipeline.config import ROOT
+from pipeline.config import ROOT, current
 from pipeline.demo_export import bio, pick_name, plain_occupation
 
-RESULTS = ROOT / "data/storm_lake/results/runs.jsonl"
-OUTPUTS = ROOT / "data/storm_lake/graph/outputs"
-CASE = ROOT / "data/storm_lake/case/night_knock.json"
-RESIDENTS = ROOT / "data/storm_lake/processed/residents.csv"
+VENUE = current()  # JURY_CONFIG, default config/storm_lake.toml
+RESULTS = VENUE.results_dir / "runs.jsonl"
+OUTPUTS = VENUE.graph_dir / "outputs"
+CASE = VENUE.case_json
+RESIDENTS = VENUE.residents_csv
 WEB = ROOT / "web/public/data"
 
 VERDICT = {"A": "Murder 2nd degree", "B": "Involuntary manslaughter", "C": "Not guilty", "hung": "Hung jury"}
@@ -90,7 +93,7 @@ def jurors_for(run: dict) -> list[dict]:
             "police_force_ok": row.police_force_ok,
             "immigration_level": row.immigration_level,
             "gut_leaning": int(j["measurements"][0]["leaning"]),
-            "bio": bio(row),
+            "bio": bio(row, VENUE),
         })
     return out
 
@@ -234,7 +237,7 @@ def main() -> None:
     seg = read_json("segment_shift")["dimensions"]["community"]
     by_comm = {(r["argument"], r["group"]): r["mean"] for r in seg}
     secs = [r["duration_s"] for r in runs]
-    graph = json.loads((ROOT / "data/storm_lake/graph/build_report.json").read_text())
+    graph = json.loads((VENUE.graph_dir / "build_report.json").read_text())
     metrics = {
         "source": "engine",
         "runs_sha256": verdicts["runs"]["sha256"],
