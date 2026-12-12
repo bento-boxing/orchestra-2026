@@ -6,6 +6,7 @@ import pytest
 
 from engine.results import (
     SCHEMA_VERSION,
+    SCHEMA_VERSIONS,
     JurorRecord,
     Measurement,
     RunRecord,
@@ -103,14 +104,17 @@ def test_doc_example_round_trips_exactly():
 def test_schema_version_default():
     data = valid_run().model_dump()
     del data["schema_version"]
-    assert RunRecord.model_validate(data).schema_version == SCHEMA_VERSION == "1.2"
+    assert RunRecord.model_validate(data).schema_version == SCHEMA_VERSION == "1.3"
+    assert SCHEMA_VERSIONS == ("1.2", "1.3")
 
 
 def test_to_json_line_omits_unset_optionals_keeps_required():
     line = valid_run().to_json_line()
     assert "\n" not in line and "null" not in line
     data = json.loads(line)
-    assert data["schema_version"] == "1.2"
+    assert data["schema_version"] == "1.3"
+    # No judge's instruction: none of the 1.3 keys are written (same keys as 1.2).
+    assert not {"judge_instruction", "instruction_by_round", "judge_instruction_round"} & set(data)
     gut, evidence, d3, p2, delib = data["jurors"][0]["measurements"]
     assert not OPTIONAL_MEASUREMENT_KEYS & set(gut)
     assert set(gut) == {"phase", "trigger", "leaning", "confidence", "verdict", "reason", "refs"}
@@ -302,7 +306,7 @@ IDS = ["BV-00417", "BV-08812", "BV-11111"]
 
 
 def multi_round_run(rounds: list[list[str]], speakers: list[list[int]], *, stop_reason: str,
-                    max_rounds: int = 6, stalemate_rounds: int = 2, final: str = "hung") -> RunRecord:
+                    max_rounds: int = 6, stalemate_rounds: int = 2, final: str = "hung", **judge) -> RunRecord:
     """A 3-juror run with one deliberation measurement per juror per round.
 
     rounds[r] = the three verdicts after round r+1 (round 0 is B, B, C);
@@ -334,7 +338,7 @@ def multi_round_run(rounds: list[list[str]], speakers: list[list[int]], *, stop_
         "speaker_rule": {"threshold": 60, "per_side": 1, "swing": 0, "rotate": True},
         "max_rounds": max_rounds, "stalemate_rounds": stalemate_rounds, "rounds_used": len(rounds),
         "stop_reason": stop_reason, "final_verdict": final,
-        "model_juror": "mock", "prompt_version": "v2", "jurors": jurors, "turns": turns,
+        "model_juror": "mock", "prompt_version": "v2", "jurors": jurors, "turns": turns, **judge,
     })
 
 
@@ -416,6 +420,98 @@ def test_catches_max_rounds_before_limit():
     rounds = [["A", "B", "C"], ["B", "B", "C"]]
     run = multi_round_run(rounds, ROTATING[:2], stop_reason="max_rounds", max_rounds=6)
     assert_problem(run, "stop_reason max_rounds but rounds_used 2 != max_rounds 6")
+
+
+# 1.3: the judge's instruction
+
+SPLIT3 = ["B", "B", "C"]
+OTHER3 = ["A", "B", "C"]
+
+
+def judge_run(rounds, *, stop_reason, instruction_round, by_round=4, max_rounds=6, final="hung", **kw):
+    speakers = [ROTATING[r % 3] for r in range(len(rounds))]
+    return multi_round_run(rounds, speakers, stop_reason=stop_reason, max_rounds=max_rounds, final=final,
+                           judge_instruction=True, instruction_by_round=by_round,
+                           judge_instruction_round=instruction_round, **kw)
+
+
+def test_valid_instruction_after_stalemate_then_stalemate():
+    # stalemate_rounds 2: stalled after round 2 -> instruction; stalled again 2 rounds later.
+    run = judge_run([SPLIT3] * 4, stop_reason="stalemate", instruction_round=2)
+    assert check_run(run) == []
+    data = json.loads(run.to_json_line())
+    assert (data["judge_instruction"], data["instruction_by_round"], data["judge_instruction_round"]) == (True, 4, 2)
+    assert RunRecord.from_json_line(run.to_json_line()) == run
+
+
+def test_valid_instruction_then_unanimous():
+    run = judge_run([SPLIT3, SPLIT3, ["B"] * 3], stop_reason="unanimous", instruction_round=2, final="B")
+    assert check_run(run) == []
+
+
+def test_valid_instruction_by_round_then_max_rounds():
+    rounds = [OTHER3, SPLIT3, OTHER3, SPLIT3, OTHER3, SPLIT3]  # never stalls
+    assert check_run(judge_run(rounds, stop_reason="max_rounds", instruction_round=4)) == []
+
+
+def test_valid_enabled_but_never_needed():
+    run = judge_run([["B"] * 3], stop_reason="unanimous", instruction_round=None, final="B")
+    assert check_run(run) == []
+    assert "judge_instruction_round" not in json.loads(run.to_json_line())
+
+
+def test_catches_stalemate_stop_without_instruction():
+    run = judge_run([SPLIT3] * 2, stop_reason="stalemate", instruction_round=None)
+    assert_problem(run, "no judge_instruction_round but the rules give the judge's instruction after round 2")
+
+
+def test_catches_unjustified_instruction():
+    rounds = [OTHER3, SPLIT3, OTHER3, SPLIT3, OTHER3, SPLIT3]  # no stalemate before round 4
+    run = judge_run(rounds, stop_reason="max_rounds", instruction_round=2)
+    assert_problem(run, "judge_instruction_round 2 but the rules give the judge's instruction after round 4")
+
+
+def test_catches_post_instruction_stalemate_too_early():
+    # Instruction after round 2; only one unchanged round after it.
+    run = judge_run([SPLIT3] * 3, stop_reason="stalemate", instruction_round=2)
+    assert_problem(run, "stop_reason stalemate after round 3 but the rules keep deliberating")
+
+
+def test_catches_run_past_post_instruction_stalemate():
+    run = judge_run([SPLIT3] * 5, stop_reason="max_rounds", instruction_round=2, max_rounds=5)
+    assert_problem(run, "the rules stop (stalemate) after round 4 but deliberation went on to round 5")
+
+
+def test_catches_instruction_round_out_of_range():
+    for jir in (0, 4, 9):
+        run = judge_run([SPLIT3] * 4, stop_reason="stalemate", instruction_round=jir)
+        assert_problem(run, f"judge_instruction_round {jir} outside 1..rounds_used-1 (3)")
+
+
+def test_catches_judge_fields_without_judge_instruction():
+    run = multi_round_run([SPLIT3] * 2, ROTATING[:2], stop_reason="stalemate", judge_instruction_round=1)
+    assert_problem(run, "judge_instruction_round set but judge_instruction is false")
+    run = judge_run([SPLIT3] * 4, stop_reason="stalemate", instruction_round=2)
+    run.instruction_by_round = None
+    assert_problem(run, "judge_instruction is true but instruction_by_round is missing")
+    run = judge_run([SPLIT3] * 4, stop_reason="stalemate", instruction_round=2, by_round=6)
+    assert_problem(run, "cannot check the judge's instruction")  # instruction_by_round must be < max_rounds
+
+
+def test_1_2_record_without_judge_fields_loads_and_checks(tmp_path):
+    data = json.loads(multi_round_run([SPLIT3] * 2, ROTATING[:2], stop_reason="stalemate").to_json_line())
+    data["schema_version"] = "1.2"
+    path = tmp_path / "runs.jsonl"
+    path.write_text(json.dumps(data) + "\n", encoding="utf-8")
+    (run,) = read_runs(path)
+    assert (run.judge_instruction, run.instruction_by_round, run.judge_instruction_round) == (False, None, None)
+    assert check_run(run) == []
+    assert json.loads(run.to_json_line()) == data  # written back unchanged
+
+
+def test_catches_judge_fields_in_a_1_2_record():
+    run = judge_run([SPLIT3] * 4, stop_reason="stalemate", instruction_round=2, schema_version="1.2")
+    assert_problem(run, "judge's instruction fields need schema_version '1.3'")
 
 
 # mark_invalid

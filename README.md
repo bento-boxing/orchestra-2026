@@ -55,6 +55,8 @@ uv run python -m engine.run --n 20 --seed 1 --prefix x6 --wildcard X6   # admit 
 
 Each finished jury is appended as one line to `data/storm_lake/results/runs.jsonl` (`--out` to change). Run ids are `<prefix>-<seed>`; reusing one is refused. The same seed draws the same jury, so compare variants on the same seeds.
 
+Deliberation settings are in `config/storm_lake.toml` `[deliberation]`. As in a real trial, a deadlocked jury is not sent home the first time: the judge gives a verdict-urging instruction once and the jury deliberates again (`judge_instruction`, `instruction_by_round`; see RESULTS_SCHEMA.md flow step 5). `--no-judge-instruction` switches it off for a batch.
+
 ### Watch a jury live
 
 Add `--live` to print what each juror says and decides as it happens (works with the fake backend too, as a free demo of the format):
@@ -76,10 +78,11 @@ uv run python -m engine.run --n 5 --seed 1 --live=deliberation --live-run run-00
 [run-0001]              Juror 4, I hear you, but he called 911 before he ever touched that gun...
 [run-0001] round 2    J9  C→B  +15 (▲+35)    moved by J4 "..."
 [run-0001] round 2    tally A 1 · B 10 · C 1  (1 verdict change)
-[run-0001] STOP stalemate after round 4 — hung (A 1 · B 10 · C 1)
+[run-0001] ⚖ judge's instruction after round 4 (A 1 · B 10 · C 1): the jury is sent back to keep deliberating
+[run-0001] STOP stalemate after round 7 — hung (A 1 · B 10 · C 1)
 ```
 
-Leaning runs from −100 (sure not guilty) to +100 (sure of verdict A); ▲/▼ is the change since that juror's previous reading, and `C→B` marks a verdict change. `--live` (= `--live=all`) shows every phase, about 200 lines per jury; `--live=deliberation` shows only the rounds and the stop line. Lines from parallel juries interleave, each prefixed by its run id; `--live-run RUN_ID` shows one jury. Colour is used only on a terminal and never when `NO_COLOR` is set.
+Leaning runs from −100 (sure not guilty) to +100 (sure of verdict A); ▲/▼ is the change since that juror's previous reading, and `C→B` marks a verdict change. `--live` (= `--live=all`) shows every phase, about 200 lines per jury; `--live=deliberation` shows only the rounds, the judge's instruction and the stop line. Lines from parallel juries interleave, each prefixed by its run id; `--live-run RUN_ID` shows one jury. Colour is used only on a terminal and never when `NO_COLOR` is set.
 
 `--live-jsonl PATH` also appends every event as one JSON line (e.g. for a dashboard to tail). It is a separate file from `runs.jsonl`, its format is unstable and not part of RESULTS_SCHEMA.md; `runs.jsonl` remains the only results. In code, pass `on_event=callback` to `engine.jury.run_jury` to get the same events (`engine/events.py`).
 

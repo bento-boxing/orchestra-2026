@@ -16,7 +16,8 @@ Order within one run:
                             (jurors run in parallel, so arguments overlap between jurors)
     per round: RoundStarted, then per speaker MeasurementTaken(role speaker) followed by
                SpeakerStatement (if the call worked), then the listeners'
-               MeasurementTaken(role listener), then RoundEnded
+               MeasurementTaken(role listener), then RoundEnded, then (once per run at
+               most, when the jury is deadlocked) JudgeInstruction
     RunStopped
 
 Every measurement in the final RunRecord has exactly one MeasurementTaken event with
@@ -141,6 +142,15 @@ class RoundEnded(_Event):
 
 
 @dataclass(frozen=True)
+class JudgeInstruction(_Event):
+    """The judge's verdict-urging instruction after `after_round`; deliberation goes on."""
+
+    kind: ClassVar[str] = "judge_instruction"
+    after_round: int
+    tally: dict[str, int]  # standings when the instruction was given
+
+
+@dataclass(frozen=True)
 class RunStopped(_Event):
     kind: ClassVar[str] = "stopped"
     stop_reason: str
@@ -149,7 +159,9 @@ class RunStopped(_Event):
     tally: dict[str, int]
 
 
-JuryEvent = Union[JuryDrawn, PhaseStarted, MeasurementTaken, RoundStarted, SpeakerStatement, RoundEnded, RunStopped]
+JuryEvent = Union[
+    JuryDrawn, PhaseStarted, MeasurementTaken, RoundStarted, SpeakerStatement, RoundEnded, JudgeInstruction, RunStopped
+]
 EventCallback = Callable[[JuryEvent], Union[None, Awaitable[None]]]
 
 
@@ -246,6 +258,7 @@ __all__ = [
     "RoundStarted",
     "SpeakerStatement",
     "RoundEnded",
+    "JudgeInstruction",
     "RunStopped",
     "Emitter",
     "tally",

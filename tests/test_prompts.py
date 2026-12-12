@@ -7,6 +7,7 @@ import pytest
 from engine.case import Case, load_case
 from engine.persona import BAND_LOW_MAX, BAND_MID_MAX
 from engine.prompts import (
+    JUDGE_INSTRUCTION,
     Block,
     JurorMeasurement,
     JurorStatement,
@@ -17,6 +18,7 @@ from engine.prompts import (
     base_blocks,
     evidence_prompt,
     gut_prompt,
+    judge_instruction_text,
     listener_prompt,
     persona_block,
     persuadability_note,
@@ -183,6 +185,8 @@ def _all_prompt_text(case: Case) -> str:
             argument_prompt(case, [a.id for a in case.arguments], **UPD),
             speaker_prompt(1, STANDINGS, RECENT, seat=4, **UPD),
             listener_prompt(1, STANDINGS, RECENT, seat=1, speaker_seats=[4], **UPD),
+            speaker_prompt(5, STANDINGS, RECENT, seat=4, judge_instruction_after=3, **UPD),
+            listener_prompt(5, STANDINGS, RECENT, seat=1, speaker_seats=[4], judge_instruction_after=3, **UPD),
         ]
     )
 
@@ -442,6 +446,47 @@ def test_persuadability_not_in_base_or_persona(case):
     text = _text(system_for(case, "You are 52.", 3, include_trial=True))
     for p in (10, 50, 90):
         assert persuadability_note(p) not in text
+
+
+# --- the judge's instruction --------------------------------------------------
+
+
+def test_judge_instruction_closes_deliberation_prompts_after_it():
+    tail = "\n\n" + judge_instruction_text(3)
+    for before, after in (
+        (speaker_prompt(5, STANDINGS, RECENT, seat=4, **UPD),
+         speaker_prompt(5, STANDINGS, RECENT, seat=4, judge_instruction_after=3, **UPD)),
+        (listener_prompt(5, STANDINGS, RECENT, seat=1, speaker_seats=[4], **UPD),
+         listener_prompt(5, STANDINGS, RECENT, seat=1, speaker_seats=[4], judge_instruction_after=3, **UPD)),
+    ):
+        assert JUDGE_INSTRUCTION not in before
+        assert after == before + tail  # only appended: everything before it is unchanged
+        assert "after round 3" in tail and JUDGE_INSTRUCTION in tail
+
+
+def test_judge_instruction_is_balanced_and_addressed_to_all():
+    text = JUDGE_INSTRUCTION
+    for phrase in (
+        "You have not yet reached a verdict",
+        "deliberate with a view to reaching an agreement, if you can do so without violence to your individual judgment",
+        "Each of you must decide the case for yourself, but only after an impartial consideration of the evidence",
+        "re-examine your own views and change your opinion if you are convinced it is wrong",
+        "do not give up your honest conviction about the weight or effect of the evidence solely because of the "
+        "opinion of your fellow jurors, or for the mere purpose of returning a verdict",
+        "This applies to each of you equally, whatever your present view",
+        "the case may have to be tried again before another jury",
+    ):
+        assert phrase in text, phrase
+    # Not aimed at one side: no majority/minority targeting, no verdict names or codes.
+    words = set(re.findall(r"[a-z]+", text.lower()))
+    for word in ("minority", "majority", "guilty", "acquit", "convict"):
+        assert word not in words, word
+    assert not re.search(r"\b[ABC]\b", text)  # no verdict codes
+
+
+def test_judge_instruction_not_in_system_blocks(case):
+    for include_trial in (False, True):
+        assert JUDGE_INSTRUCTION not in _text(system_for(case, "You are 52.", 3, include_trial=include_trial))
 
 
 def test_models_parse():
