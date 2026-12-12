@@ -1,15 +1,14 @@
 import { fmt, type AppData, type Juror } from "../data";
-import { LeanTrack } from "../ui";
+import { LeanTrack, Shot } from "../ui";
 
 function Seat({ j }: { j: Juror }) {
   return (
     <div className="seat">
-      <span className="seat-no">Seat {j.seat}</span>
+      <Shot ratio="1 / 1" src={`/gen/juror-${j.seat}.jpg`} alt={`Portrait of ${j.name}`} />
       <h3>{j.name}</h3>
       <p className="who">
         {j.age}, {j.occupation.toLowerCase() === "retired" ? "retired" : j.occupation}
       </p>
-      <p className="bio">{j.bio}</p>
       <LeanTrack value={j.gut_leaning} />
     </div>
   );
@@ -31,11 +30,7 @@ export function Jury({ data }: { data: AppData }) {
           <div>
             <p className="kicker">The most typical of {fmt.format(jury.juries_drawn)} juries we seated</p>
             <h2 className="headline">Twelve people from Buena Vista County.</h2>
-            <p className="lede">
-              Every juror is a synthetic resident, built from census microdata and calibrated to the county's real
-              makeup and its 2024 vote. Each one carries attitudes from national survey data: guns, police, courts,
-              immigration.
-            </p>
+            <p className="lede">Synthetic residents, built from census data and calibrated to the county.</p>
           </div>
           <div className="jury-stats">
             <div>
@@ -63,13 +58,10 @@ export function Jury({ data }: { data: AppData }) {
           <p className="row-label">Live in Storm Lake</p>
           {js.filter((j) => j.community === "town").map((j) => <Seat key={j.seat} j={j} />)}
         </div>
-        <p className="source-note">
-          Each bar shows where a juror leans after reading the neutral case packet, from not guilty (left) to guilty
-          (right). Names and bios are generated placeholders for the synthetic residents.
-        </p>
+        <p className="source-note">Each line: where the juror leans before deliberating, not guilty to guilty.</p>
 
         <div className="hist">
-          <h3 className="panel-title">Hispanic jurors per jury, across {fmt.format(jury.juries_drawn)} random draws</h3>
+          <h3 className="panel-title">Hispanic jurors per jury, {fmt.format(jury.juries_drawn)} draws</h3>
           <div className="hist-bars" role="img" aria-label={shownBins.map((b) => `${b.n} Hispanic jurors: ${b.juries} juries`).join(", ")}>
             {shownBins.map((b) => (
               <div

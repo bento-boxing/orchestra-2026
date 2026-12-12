@@ -36,6 +36,42 @@ export function Logo() {
   );
 }
 
+/**
+ * A slot for an image we have not made yet. `brief` says what goes there, `source` where it comes from
+ * (a real photo, a fal.ai render, an ElevenLabs clip). Swap the whole element for the asset when it lands.
+ */
+export function Visual({
+  brief,
+  source,
+  ratio = "16 / 9",
+  className = "",
+  compact = false,
+}: {
+  brief: string;
+  source?: string;
+  ratio?: string;
+  className?: string;
+  compact?: boolean;
+}) {
+  return (
+    <figure className={`ph ${compact ? "compact" : ""} ${className}`} style={{ aspectRatio: ratio }} aria-hidden="true">
+      {compact ? (
+        <figcaption>{brief}</figcaption>
+      ) : (
+        <figcaption>
+          <span>{brief}</span>
+          {source && <small>{source}</small>}
+        </figcaption>
+      )}
+    </figure>
+  );
+}
+
+/** A scene image, cropped to the slot. Generated scenes live in public/gen, real photos in public/photos. */
+export function Shot({ src, alt, ratio = "16 / 9", className = "" }: { src: string; alt: string; ratio?: string; className?: string }) {
+  return <img className={`scene ${className}`} src={src} alt={alt} style={{ aspectRatio: ratio }} loading="lazy" />;
+}
+
 /** Marks anything that is hand-written sample data rather than engine output. Disappears once source is "engine". */
 export function SampleTag({ source, children }: { source: Source; children?: React.ReactNode }) {
   if (source !== "sample") return null;

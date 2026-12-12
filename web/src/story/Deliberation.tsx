@@ -1,14 +1,11 @@
 import type { AppData, RunEvent } from "../data";
-import { Delta, SampleTag, pos } from "../ui";
+import { Delta, SampleTag, Shot, pos } from "../ui";
 
 /** The transcript lines worth showing in the pitch: the moments where people move, or refuse to. */
 const HIGHLIGHT_SEATS_ORDER: [number, string][] = [
   [6, "find a house"],
-  [4, "window first"],
   [2, "grandson"],
-  [7, "hall light"],
-  [10, "only his word"],
-  [8, "reckless"],
+  [4, "window first"],
   [4, "can't get there"],
 ];
 
@@ -28,13 +25,11 @@ export function Deliberation({ data }: { data: AppData }) {
       <div className="chapter-inner">
         <p className="kicker">Inside one deliberation</p>
         <h2 className="headline">Brenda moved. Wayne didn't.</h2>
-        <p className="lede">
-          Jurors read the neutral case packet, hear the openings, then talk it out. We record every juror's leaning
-          after every line, and which argument they were answering.
-        </p>
         <p style={{ marginTop: "1rem" }}>
-          <SampleTag source={run.source}>Sample transcript: hand-written, using the real jury above</SampleTag>
+          <SampleTag source={run.source}>Sample transcript</SampleTag>
         </p>
+
+        <Shot className="visual-wide" ratio="21 / 9" src="/gen/delib-room.jpg" alt="Twelve jurors arguing around a table at night" />
 
         <div className="delib-grid">
           <div className="transcript" aria-label="Deliberation transcript excerpt">
@@ -55,8 +50,8 @@ export function Deliberation({ data }: { data: AppData }) {
           </div>
 
           <div>
-            <h3 className="panel-title">Where each juror started and finished</h3>
-            <p className="panel-sub">Dashed ring: gut reaction. Solid mark: final leaning, filled if guilty, open if not.</p>
+            <h3 className="panel-title">Start to finish</h3>
+            <p className="panel-sub">Dashed: gut reaction. Filled: ends guilty. Open: ends not guilty.</p>
             <div className="dumbbell">
               {jury.jurors.map((j, i) => {
                 const a = first[i];

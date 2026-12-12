@@ -124,6 +124,7 @@ button { font: inherit; color: inherit; }
 .compare > div + div { padding-left: 2rem; border-left: 1px solid var(--slate); }
 .compare h3 { font-size: var(--t-m); font-weight: 400; color: var(--frost); }
 .compare .ours h3 { color: var(--snow); font-weight: 600; }
+.compare .ph { margin-top: 1rem; }
 .compare dl { margin: 1rem 0 0; display: grid; grid-template-columns: auto 1fr; gap: 0.5rem 1.25rem; align-items: baseline; }
 .compare dt { font-size: var(--t-l); font-weight: 600; white-space: nowrap; }
 .compare dd { margin: 0; color: var(--frost); font-size: var(--t-s); }
@@ -152,6 +153,7 @@ button { font: inherit; color: inherit; }
 
 .callout { margin-top: 2rem; padding-left: 1rem; border-left: 3px solid var(--night); font-size: var(--t-m); line-height: 1.4; max-width: 30rem; }
 
+/* waves chart retired from the story */
 .waves { display: flex; gap: 0.5rem; align-items: flex-end; height: 8rem; margin-top: 0.5rem; }
 .wave { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: stretch; height: 100%; }
 .wave i { display: block; background: var(--slate); }
@@ -169,15 +171,16 @@ button { font: inherit; color: inherit; }
 .timeline span { color: var(--frost); }
 .timeline li.shot span { color: var(--snow); }
 .people { display: grid; gap: 1.5rem; }
+.person { display: grid; grid-template-columns: 6.5rem 1fr; gap: 1.25rem; align-items: center; }
 .person h3 { font-size: var(--t-l); font-weight: 600; }
+.person p { color: var(--frost); font-size: var(--t-s); }
 .person small { color: var(--frost); font-size: var(--t-s); }
-.person ul { margin: 0.5rem 0 0; padding-left: 1.1rem; color: var(--frost); font-size: var(--t-s); }
 .question {
   margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--slate);
   font-size: var(--t-l); font-weight: 600; max-width: 40ch; line-height: 1.25;
 }
-.verdicts { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; margin-top: 1.25rem; color: var(--frost); font-size: var(--t-s); }
-.verdicts b { color: var(--snow); margin-right: 0.4rem; }
+.verdicts { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.25rem; color: var(--frost); font-size: var(--t-s); }
+.verdicts span { color: var(--snow); border: 1px solid var(--slate); border-radius: 3px; padding: 0.2rem 0.7rem; }
 
 /* ---------- jury box ---------- */
 .jury-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2rem 3rem; align-items: end; }
@@ -193,7 +196,7 @@ button { font: inherit; color: inherit; }
 .seat .lean { margin-top: auto; padding-top: 0.75rem; }
 .seat h3 { font-size: var(--t-m); font-weight: 600; line-height: 1.2; }
 .seat .who { font-size: var(--t-s); color: var(--slate); margin-top: 0.15rem; }
-.seat .bio { font-size: var(--t-s); color: var(--slate); margin-top: 0.5rem; line-height: 1.35; }
+.seat .scene { margin-bottom: 0.75rem; max-width: 8rem; }
 .seat-no { font-size: var(--t-s); color: var(--slate); }
 
 /* the leaning line: no hue, the mark says which way */
@@ -260,7 +263,7 @@ button { font: inherit; color: inherit; }
 .db-axis div { display: flex; justify-content: space-between; }
 
 /* ---------- metrics ---------- */
-.big-numbers { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem; margin-top: 2.5rem; border-top: 1px solid var(--slate); padding-top: 1.5rem; }
+.big-numbers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; margin-top: 2.5rem; border-top: 1px solid var(--slate); padding-top: 1.5rem; }
 @media (max-width: 900px) { .big-numbers { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .big-numbers b { display: block; font-size: var(--t-xl); font-weight: 600; letter-spacing: -0.02em; line-height: 1; }
 .big-numbers span { display: block; color: var(--frost); font-size: var(--t-s); margin-top: 0.4rem; }
@@ -272,7 +275,7 @@ button { font: inherit; color: inherit; }
 .outcome-bar div { display: flex; align-items: center; padding-left: 0.5rem; font-size: var(--t-s); font-weight: 600; white-space: nowrap; overflow: hidden; }
 .outcome-keys { display: grid; gap: 0.35rem; margin-top: 0.9rem; font-size: var(--t-s); color: var(--frost); }
 .outcome-keys b { color: var(--snow); font-variant-numeric: tabular-nums; display: inline-block; width: 3rem; }
-.findings { display: grid; gap: 1.25rem; margin-top: 2.5rem; }
+.findings { display: grid; gap: 0.75rem; margin-top: 2.5rem; }
 .findings h3 { font-size: var(--t-m); font-weight: 600; color: var(--snow); }
 .findings p { color: var(--frost); font-size: var(--t-s); max-width: 44ch; }
 
@@ -369,3 +372,29 @@ textarea.say:focus-visible { outline-offset: 0; }
 @media (min-width: 1001px) {
   .studio .side { position: sticky; top: 4.5rem; max-height: calc(100vh - 5.5rem); overflow-y: auto; padding-right: 0.25rem; }
 }
+
+/* ---------- image slots: placeholders until the real visuals land ---------- */
+.ph {
+  margin: 0; width: 100%; display: flex; align-items: flex-end;
+  border: 1.5px dashed var(--slate); border-radius: 2px;
+  background: repeating-linear-gradient(135deg, transparent 0 14px, rgba(88, 100, 111, 0.08) 14px 15px);
+}
+.ph figcaption { display: grid; gap: 0.2rem; padding: 0.9rem 1.1rem; font-size: var(--t-s); color: var(--slate); max-width: 40rem; line-height: 1.35; }
+.ph figcaption small { font-size: var(--t-s); opacity: 0.8; }
+.ph figcaption small::before { content: "Source: "; }
+.night .ph { border-color: rgba(221, 228, 234, 0.45); background: repeating-linear-gradient(135deg, transparent 0 14px, rgba(221, 228, 234, 0.06) 14px 15px); }
+.night .ph figcaption { color: var(--frost); }
+.ph.compact { align-items: center; justify-content: center; }
+.ph.compact figcaption { padding: 0.25rem; text-align: center; }
+.visual-wide { margin-top: 2.5rem; }
+.town-photos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+@media (max-width: 760px) { .town-photos { grid-template-columns: 1fr; } .town-photos .ph { aspect-ratio: 16 / 9 !important; } }
+.your-turn { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 4rem; align-items: center; }
+@media (max-width: 900px) { .your-turn { grid-template-columns: 1fr; gap: 2.5rem; } .your-turn .ph { aspect-ratio: 16 / 9 !important; } }
+.photo { margin: 0; }
+.photo img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.photo figcaption { font-size: var(--t-s); color: var(--slate); margin-top: 0.4rem; }
+@media (max-width: 760px) { .town-photos .photo img { aspect-ratio: 16 / 9; } }
+.scene { display: block; width: 100%; object-fit: cover; background: var(--frost); }
+.night .scene { background: #1b2a38; }
+.compare .scene { margin-top: 1rem; }

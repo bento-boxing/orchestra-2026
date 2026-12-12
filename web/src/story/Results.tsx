@@ -30,27 +30,21 @@ export function Results({ data }: { data: AppData }) {
         <p className="kicker">Across every run</p>
         <h2 className="headline">{fmt.format(m.juries_simulated)} juries in an afternoon.</h2>
         <p style={{ marginTop: "1rem" }}>
-          <SampleTag source={m.source}>Sample metrics: the layout the engine's batch results will fill</SampleTag>
+          <SampleTag source={m.source}>Sample metrics</SampleTag>
         </p>
 
         <div className="big-numbers">
           <div>
             <b>{fmt.format(m.juries_simulated)}</b>
-            <span>juries deliberated, {m.parallel_workers} at a time</span>
+            <span>juries</span>
           </div>
           <div>
             <b>{fmt.format(m.juror_agents)}</b>
-            <span>juror agents, each a resident of the county</span>
+            <span>jurors</span>
           </div>
           <div>
             <b>{fmt.format(m.deliberation_turns)}</b>
-            <span>lines of deliberation recorded</span>
-          </div>
-          <div>
-            <b>{fmt.format(m.arguments_scripted + m.arguments_surfaced_by_jurors)}</b>
-            <span>
-              distinct arguments: {m.arguments_scripted} from counsel, {m.arguments_surfaced_by_jurors} raised by jurors
-            </span>
+            <span>lines of deliberation</span>
           </div>
         </div>
 
@@ -75,20 +69,16 @@ export function Results({ data }: { data: AppData }) {
             </div>
             <div className="findings">
               {m.findings.map((f) => (
-                <div key={f.title}>
-                  <h3>{f.title}</h3>
-                  <p>{f.body}</p>
-                </div>
+                <h3 key={f.title}>{f.title}</h3>
               ))}
             </div>
           </div>
 
           <div>
-            <h3 className="panel-title">What each argument does, rural jurors against town jurors</h3>
-            <p className="panel-sub">Average change in a juror's leaning right after hearing the argument.</p>
+            <h3 className="panel-title">What each argument does, rural against town</h3>
             <div className="legend night-legend">
-              <span><i style={{ background: "var(--frost)" }} />Rural jurors (upper bar)</span>
-              <span><i style={{ background: "var(--frost)", opacity: 0.5 }} />Town jurors (lower bar)</span>
+              <span><i style={{ background: "var(--frost)" }} />Rural (upper)</span>
+              <span><i style={{ background: "var(--frost)", opacity: 0.5 }} />Town (lower)</span>
             </div>
             <div className="impact">
               {m.argument_impact.map((a) => (
