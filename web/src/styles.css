@@ -490,3 +490,35 @@ textarea.say:focus-visible { outline-offset: 0; }
   .grow .bar-row .num { transition: opacity 400ms ease; transition-delay: calc(var(--i, 0) * 90ms + 800ms); }
   .grow:not(.in) .bar-row .num { opacity: 0; }
 }
+
+/* ---------- playbook: what each side should do ---------- */
+.playbook-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4rem; margin-top: 3rem; }
+@media (max-width: 1000px) { .playbook-grid { grid-template-columns: 1fr; gap: 2.5rem; } }
+.playbook-side h4 { font-size: var(--t-s); font-weight: 600; color: var(--frost); text-transform: uppercase; letter-spacing: 0.06em; margin: 1.5rem 0 0.5rem; }
+.playbook-side p, .playbook-side li { font-size: var(--t-s); color: var(--snow); line-height: 1.45; }
+.playbook-side ul { display: grid; gap: 0.45rem; padding-left: 1.1rem; }
+.playbook-side b { font-weight: 600; }
+.playbook-goal { font-size: var(--t-m) !important; color: var(--snow); max-width: 34ch; }
+.playbook-side blockquote { font-style: italic; font-size: var(--t-s); color: var(--snow); border-left: 2px solid var(--slate); padding-left: 0.9rem; max-width: 44ch; }
+.playbook-side blockquote cite { display: block; font-style: normal; color: var(--frost); margin-top: 0.4rem; }
+.playbook-experiment { margin-top: 3rem; max-width: 44rem; }
+.playbook-experiment p { color: var(--frost); font-size: var(--t-s); }
+
+/* Live jury */
+.mode-toggle { display: flex; gap: 0.4rem; }
+.live-waiting { grid-template-columns: minmax(0, 40rem); }
+.live-cmd { font-family: "Courier Prime", monospace; background: #eef2f5; padding: 0.6rem 0.8rem; margin: 0.6rem 0; white-space: pre-wrap; }
+.live-dot { width: 0.6rem; height: 0.6rem; border-radius: 50%; background: var(--lamp); animation: live-pulse 1.2s ease-in-out infinite; }
+.live-dot.done { background: var(--slate); animation: none; }
+@keyframes live-pulse { 50% { opacity: 0.3; } }
+.live-banner { border: 1px solid var(--rule); border-left: 4px solid var(--lamp); background: var(--lamp-wash); padding: 0.6rem 0.9rem; margin-bottom: 0.9rem; font-size: var(--t-s); }
+.live-banner.verdict { border-left-color: var(--night); background: var(--snow); font-size: var(--t-m); }
+.live-bubble { position: relative; background: var(--snow); border: 1px solid var(--rule); border-radius: 0.6rem; padding: 0.8rem 1rem; margin: 0 0 1.1rem; }
+.live-bubble::after { content: ""; position: absolute; left: 1.5rem; bottom: -0.45rem; width: 0.8rem; height: 0.8rem; background: var(--snow); border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); transform: rotate(45deg); }
+.live-bubble p { font-style: italic; }
+.live-bubble cite { display: block; font-style: normal; font-size: var(--t-s); color: var(--slate); margin-top: 0.4rem; }
+.live-seat { cursor: default; }
+.live-seat .lean-dot { transition: left 0.6s ease; }
+.live-verdict { display: inline-block; min-width: 1.2rem; text-align: center; font-weight: 700; font-size: 0.75rem; padding: 0 0.2rem; color: var(--snow); background: var(--slate); }
+.live-verdict.vA { background: var(--night); }
+.live-verdict.vC { background: var(--frost); color: var(--night); }

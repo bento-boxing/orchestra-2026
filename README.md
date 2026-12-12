@@ -86,6 +86,20 @@ Leaning runs from −100 (sure not guilty) to +100 (sure of verdict A); ▲/▼ 
 
 `--live-jsonl PATH` also appends every event as one JSON line (e.g. for a dashboard to tail). It is a separate file from `runs.jsonl`, its format is unstable and not part of RESULTS_SCHEMA.md; `runs.jsonl` remains the only results. In code, pass `on_event=callback` to `engine.jury.run_jury` to get the same events (`engine/events.py`).
 
+### Live jury in the Studio
+
+Watch a jury in the web app while the engine runs it:
+
+1. In `web/`, run `npm run dev` and open the Studio (`#/studio`), then pick **Live**. It shows "Waiting for a live jury…" until events arrive.
+2. From the repo root, start one jury:
+
+   ```bash
+   bash scripts/live_jury.sh --seed 1                  # real jury: about 2-3 minutes, about $0.07
+   bash scripts/live_jury.sh --seed 1 --backend fake   # free dry run, finishes in about a second
+   ```
+
+The script clears `web/public/live/events.jsonl` (git-ignored), runs `engine.run --n 1 --live-jsonl web/public/live/events.jsonl` with results in a temp file, and passes any extra args through (`--seed`, `--backend`, `--remove P4`, ...). The Studio polls that file once a second: the twelve seats move with each juror's latest leaning and verdict, with the current phase or round, the latest statement, the vote tally, the judge's instruction and the final verdict. Running the script again starts the view over. It works only with the dev server (`npm run dev`), not in a static build.
+
 ## Results graph (`graph/`)
 
 Open `data/storm_lake/graph/viewer.html` in a browser to explore the results, as **one jury's story** or **the impact across all juries**. To rebuild it after new runs:

@@ -2,273 +2,287 @@
  "source": "pandas_fallback",
  "runs": {
   "mock": false,
-  "juries": 20,
-  "sha256": "b5e2fd4e6b8f98a432251f3df5b0eaa4bcfb1018e3d44c555eedf88cd71f744b"
+  "juries": 100,
+  "sha256": "67459d844b26372693e16b8e017aed71096fcb05e11bc39d99aec32e3a40039c"
  },
  "note": "Jurors say who moved them; that is their own account, not proof of cause. Speakers rotate every round, so by_round1_role only says what a juror did in round 1. by_verdict uses the verdicts both held going into the round. n_per_round divides by all rounds held, so short deliberations don't skew it.",
- "rounds_held": 95,
- "readings": 1140,
- "readings_moved": 485,
- "named": 242,
- "named_and_moved": 158,
+ "rounds_held": 783,
+ "readings": 9327,
+ "readings_moved": 6988,
+ "named": 2728,
+ "named_and_moved": 2591,
  "by_verdict": [
   {
    "speaker": "B",
    "listener": "B",
-   "mean_delta": 2.53,
-   "n": 111,
-   "n_per_round": 1.17
-  },
-  {
-   "speaker": "A",
-   "listener": "B",
-   "mean_delta": 2.41,
-   "n": 70,
-   "n_per_round": 0.74
+   "mean_delta": 0.74,
+   "n": 885,
+   "n_per_round": 1.13
   },
   {
    "speaker": "C",
    "listener": "B",
-   "mean_delta": -1.67,
-   "n": 30,
-   "n_per_round": 0.32
+   "mean_delta": -2.74,
+   "n": 642,
+   "n_per_round": 0.82
   },
   {
    "speaker": "A",
-   "listener": "A",
-   "mean_delta": -3.53,
-   "n": 15,
-   "n_per_round": 0.16
+   "listener": "B",
+   "mean_delta": 0.99,
+   "n": 515,
+   "n_per_round": 0.66
   },
   {
-   "speaker": "B",
-   "listener": "A",
-   "mean_delta": -9.0,
-   "n": 13,
-   "n_per_round": 0.14
-  },
-  {
-   "speaker": "A",
+   "speaker": "C",
    "listener": "C",
-   "mean_delta": 35.0,
-   "n": 1,
-   "n_per_round": 0.01
+   "mean_delta": 0.62,
+   "n": 235,
+   "n_per_round": 0.3
   },
   {
    "speaker": "B",
    "listener": "C",
-   "mean_delta": 5.0,
-   "n": 1,
-   "n_per_round": 0.01
+   "mean_delta": 4.44,
+   "n": 172,
+   "n_per_round": 0.22
+  },
+  {
+   "speaker": "A",
+   "listener": "C",
+   "mean_delta": 4.91,
+   "n": 117,
+   "n_per_round": 0.15
+  },
+  {
+   "speaker": "B",
+   "listener": "A",
+   "mean_delta": -2.1,
+   "n": 63,
+   "n_per_round": 0.08
   },
   {
    "speaker": "C",
    "listener": "A",
-   "mean_delta": -15.0,
-   "n": 1,
-   "n_per_round": 0.01
+   "mean_delta": -3.94,
+   "n": 47,
+   "n_per_round": 0.06
+  },
+  {
+   "speaker": "A",
+   "listener": "A",
+   "mean_delta": 0.87,
+   "n": 39,
+   "n_per_round": 0.05
   }
  ],
  "by_round1_role": [
   {
+   "speaker": "listener",
+   "listener": "listener",
+   "mean_delta": -0.07,
+   "n": 675,
+   "n_per_round": 0.86
+  },
+  {
    "speaker": "speaker_guilty",
    "listener": "listener",
-   "mean_delta": 1.88,
-   "n": 75,
-   "n_per_round": 0.79
+   "mean_delta": 2.02,
+   "n": 632,
+   "n_per_round": 0.81
+  },
+  {
+   "speaker": "speaker_not_guilty",
+   "listener": "listener",
+   "mean_delta": -2.45,
+   "n": 322,
+   "n_per_round": 0.41
   },
   {
    "speaker": "listener",
-   "listener": "listener",
-   "mean_delta": -0.42,
-   "n": 48,
-   "n_per_round": 0.51
+   "listener": "speaker_guilty",
+   "mean_delta": -0.51,
+   "n": 271,
+   "n_per_round": 0.35
   },
   {
    "speaker": "swing",
    "listener": "listener",
-   "mean_delta": 0.48,
-   "n": 21,
+   "mean_delta": -0.32,
+   "n": 176,
    "n_per_round": 0.22
   },
   {
-   "speaker": "speaker_not_guilty",
-   "listener": "listener",
-   "mean_delta": -1.5,
-   "n": 20,
-   "n_per_round": 0.21
-  },
-  {
-   "speaker": "listener",
-   "listener": "speaker_guilty",
-   "mean_delta": 0.84,
-   "n": 19,
-   "n_per_round": 0.2
-  },
-  {
    "speaker": "listener",
    "listener": "swing",
-   "mean_delta": 4.46,
-   "n": 13,
-   "n_per_round": 0.14
+   "mean_delta": 1.83,
+   "n": 149,
+   "n_per_round": 0.19
   },
   {
    "speaker": "listener",
    "listener": "speaker_not_guilty",
-   "mean_delta": 3.09,
-   "n": 11,
-   "n_per_round": 0.12
+   "mean_delta": 1.14,
+   "n": 132,
+   "n_per_round": 0.17
   },
   {
    "speaker": "speaker_guilty",
    "listener": "speaker_guilty",
-   "mean_delta": 1.5,
-   "n": 10,
+   "mean_delta": 1.0,
+   "n": 84,
    "n_per_round": 0.11
   },
   {
-   "speaker": "speaker_guilty",
-   "listener": "swing",
-   "mean_delta": 1.29,
-   "n": 7,
-   "n_per_round": 0.07
-  },
-  {
-   "speaker": "speaker_not_guilty",
-   "listener": "swing",
-   "mean_delta": 2.86,
-   "n": 7,
-   "n_per_round": 0.07
-  },
-  {
-   "speaker": "speaker_not_guilty",
-   "listener": "speaker_not_guilty",
-   "mean_delta": 2.5,
-   "n": 4,
-   "n_per_round": 0.04
-  },
-  {
-   "speaker": "speaker_guilty",
-   "listener": "speaker_not_guilty",
-   "mean_delta": 5.67,
-   "n": 3,
-   "n_per_round": 0.03
-  },
-  {
    "speaker": "speaker_not_guilty",
    "listener": "speaker_guilty",
-   "mean_delta": -5.0,
-   "n": 3,
-   "n_per_round": 0.03
+   "mean_delta": -3.03,
+   "n": 71,
+   "n_per_round": 0.09
+  },
+  {
+   "speaker": "speaker_guilty",
+   "listener": "swing",
+   "mean_delta": 1.58,
+   "n": 57,
+   "n_per_round": 0.07
+  },
+  {
+   "speaker": "speaker_not_guilty",
+   "listener": "swing",
+   "mean_delta": -2.87,
+   "n": 54,
+   "n_per_round": 0.07
+  },
+  {
+   "speaker": "speaker_guilty",
+   "listener": "speaker_not_guilty",
+   "mean_delta": 4.39,
+   "n": 46,
+   "n_per_round": 0.06
   },
   {
    "speaker": "swing",
    "listener": "speaker_guilty",
-   "mean_delta": -10.0,
-   "n": 1,
-   "n_per_round": 0.01
+   "mean_delta": -2.43,
+   "n": 23,
+   "n_per_round": 0.03
+  },
+  {
+   "speaker": "speaker_not_guilty",
+   "listener": "speaker_not_guilty",
+   "mean_delta": -1.89,
+   "n": 19,
+   "n_per_round": 0.02
+  },
+  {
+   "speaker": "swing",
+   "listener": "speaker_not_guilty",
+   "mean_delta": 0.88,
+   "n": 17,
+   "n_per_round": 0.02
   }
  ],
  "top": [
   {
-   "run_id": "demo-0001",
+   "run_id": "base-0013",
    "round": 1,
-   "speaker": "BV-01101",
-   "speaker_seat": 3,
-   "listener": "BV-11337",
-   "listener_seat": 9,
+   "speaker": "BV-04021",
+   "speaker_seat": 7,
+   "listener": "BV-11157",
+   "listener_seat": 11,
+   "delta": -43,
+   "turn_id": "t-04"
+  },
+  {
+   "run_id": "base-0052",
+   "round": 1,
+   "speaker": "BV-07181",
+   "speaker_seat": 10,
+   "listener": "BV-06452",
+   "listener_seat": 5,
+   "delta": 40,
+   "turn_id": "t-01"
+  },
+  {
+   "run_id": "base-0011",
+   "round": 1,
+   "speaker": "BV-10219",
+   "speaker_seat": 6,
+   "listener": "BV-08096",
+   "listener_seat": 3,
+   "delta": 35,
+   "turn_id": "t-01"
+  },
+  {
+   "run_id": "base-0018",
+   "round": 1,
+   "speaker": "BV-04174",
+   "speaker_seat": 6,
+   "listener": "BV-08343",
+   "listener_seat": 12,
    "delta": 35,
    "turn_id": "t-03"
   },
   {
-   "run_id": "demo-0009",
-   "round": 3,
-   "speaker": "BV-08061",
-   "speaker_seat": 11,
-   "listener": "BV-10672",
-   "listener_seat": 2,
-   "delta": -20,
-   "turn_id": "t-12"
-  },
-  {
-   "run_id": "demo-0016",
-   "round": 4,
-   "speaker": "BV-08156",
-   "speaker_seat": 2,
-   "listener": "BV-03952",
-   "listener_seat": 6,
-   "delta": -20,
-   "turn_id": "t-17"
-  },
-  {
-   "run_id": "demo-0004",
-   "round": 2,
-   "speaker": "BV-01787",
-   "speaker_seat": 3,
-   "listener": "BV-06890",
-   "listener_seat": 4,
-   "delta": 15,
-   "turn_id": "t-07"
-  },
-  {
-   "run_id": "demo-0005",
+   "run_id": "base-0057",
    "round": 1,
-   "speaker": "BV-09210",
-   "speaker_seat": 6,
-   "listener": "BV-00510",
+   "speaker": "BV-08301",
+   "speaker_seat": 9,
+   "listener": "BV-08934",
    "listener_seat": 7,
-   "delta": 15,
-   "turn_id": "t-03"
+   "delta": 35,
+   "turn_id": "t-01"
   },
   {
-   "run_id": "demo-0006",
-   "round": 4,
-   "speaker": "BV-05551",
-   "speaker_seat": 12,
-   "listener": "BV-08173",
-   "listener_seat": 10,
-   "delta": -15,
-   "turn_id": "t-19"
-  },
-  {
-   "run_id": "demo-0010",
-   "round": 1,
-   "speaker": "BV-03593",
-   "speaker_seat": 7,
-   "listener": "BV-00262",
-   "listener_seat": 6,
-   "delta": -15,
-   "turn_id": "t-03"
-  },
-  {
-   "run_id": "demo-0011",
-   "round": 2,
-   "speaker": "BV-08096",
-   "speaker_seat": 3,
-   "listener": "BV-07852",
-   "listener_seat": 4,
-   "delta": 15,
-   "turn_id": "t-08"
-  },
-  {
-   "run_id": "demo-0015",
+   "run_id": "base-0084",
    "round": 3,
-   "speaker": "BV-06386",
+   "speaker": "BV-06378",
    "speaker_seat": 12,
-   "listener": "BV-11852",
-   "listener_seat": 9,
-   "delta": 15,
+   "listener": "BV-11509",
+   "listener_seat": 6,
+   "delta": 33,
    "turn_id": "t-11"
   },
   {
-   "run_id": "demo-0016",
+   "run_id": "base-0009",
    "round": 1,
-   "speaker": "BV-04512",
-   "speaker_seat": 12,
-   "listener": "BV-04956",
-   "listener_seat": 4,
-   "delta": 15,
-   "turn_id": "t-04"
+   "speaker": "BV-08061",
+   "speaker_seat": 11,
+   "listener": "BV-11772",
+   "listener_seat": 7,
+   "delta": 30,
+   "turn_id": "t-02"
+  },
+  {
+   "run_id": "base-0080",
+   "round": 2,
+   "speaker": "BV-06980",
+   "speaker_seat": 9,
+   "listener": "BV-09422",
+   "listener_seat": 3,
+   "delta": 30,
+   "turn_id": "t-06"
+  },
+  {
+   "run_id": "base-0092",
+   "round": 1,
+   "speaker": "BV-09920",
+   "speaker_seat": 10,
+   "listener": "BV-01637",
+   "listener_seat": 9,
+   "delta": 30,
+   "turn_id": "t-05"
+  },
+  {
+   "run_id": "base-0097",
+   "round": 2,
+   "speaker": "BV-07457",
+   "speaker_seat": 2,
+   "listener": "BV-09995",
+   "listener_seat": 5,
+   "delta": 30,
+   "turn_id": "t-08"
   }
  ]
 }

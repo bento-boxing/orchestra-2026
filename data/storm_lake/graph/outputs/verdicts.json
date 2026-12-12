@@ -2,8 +2,8 @@
  "source": "pandas_fallback",
  "runs": {
   "mock": false,
-  "juries": 20,
-  "sha256": "b5e2fd4e6b8f98a432251f3df5b0eaa4bcfb1018e3d44c555eedf88cd71f744b"
+  "juries": 100,
+  "sha256": "67459d844b26372693e16b8e017aed71096fcb05e11bc39d99aec32e3a40039c"
  },
  "final_verdict": [
   {
@@ -13,8 +13,8 @@
   },
   {
    "value": "B",
-   "n": 4,
-   "share": 0.2
+   "n": 6,
+   "share": 0.06
   },
   {
    "value": "C",
@@ -23,25 +23,25 @@
   },
   {
    "value": "hung",
-   "n": 16,
-   "share": 0.8
+   "n": 94,
+   "share": 0.94
   }
  ],
  "stop_reason": [
   {
    "value": "unanimous",
-   "n": 4,
-   "share": 0.2
+   "n": 6,
+   "share": 0.06
   },
   {
    "value": "stalemate",
-   "n": 12,
-   "share": 0.6
+   "n": 83,
+   "share": 0.83
   },
   {
    "value": "max_rounds",
-   "n": 4,
-   "share": 0.2
+   "n": 11,
+   "share": 0.11
   }
  ],
  "rounds_used": [
@@ -57,64 +57,90 @@
   },
   {
    "value": 2,
+   "n": 2,
+   "share": 0.02
+  },
+  {
+   "value": 3,
+   "n": 2,
+   "share": 0.02
+  },
+  {
+   "value": 4,
    "n": 0,
    "share": 0.0
   },
   {
-   "value": 3,
-   "n": 4,
-   "share": 0.2
-  },
-  {
-   "value": 4,
-   "n": 5,
-   "share": 0.25
-  },
-  {
    "value": 5,
-   "n": 3,
-   "share": 0.15
+   "n": 1,
+   "share": 0.01
   },
   {
    "value": 6,
-   "n": 8,
-   "share": 0.4
+   "n": 15,
+   "share": 0.15
+  },
+  {
+   "value": 7,
+   "n": 13,
+   "share": 0.13
+  },
+  {
+   "value": 8,
+   "n": 16,
+   "share": 0.16
+  },
+  {
+   "value": 9,
+   "n": 51,
+   "share": 0.51
   }
  ],
  "juror_final_votes": [
   {
    "value": "A",
-   "n": 22,
-   "share": 0.092
+   "n": 139,
+   "share": 0.116
   },
   {
    "value": "B",
-   "n": 206,
-   "share": 0.858
+   "n": 824,
+   "share": 0.687
   },
   {
    "value": "C",
-   "n": 12,
-   "share": 0.05
+   "n": 237,
+   "share": 0.198
   }
  ],
  "juries": [
   {
-   "run_id": "demo-0001",
+   "run_id": "base-0001",
    "final_verdict": "hung",
    "stop_reason": "stalemate",
-   "rounds_used": 4,
+   "rounds_used": 6,
    "votes": {
-    "A": 2,
-    "B": 9,
-    "C": 1
+    "A": 1,
+    "B": 6,
+    "C": 5
    }
   },
   {
-   "run_id": "demo-0002",
+   "run_id": "base-0002",
    "final_verdict": "hung",
-   "stop_reason": "max_rounds",
-   "rounds_used": 6,
+   "stop_reason": "stalemate",
+   "rounds_used": 9,
+   "votes": {
+    "A": 3,
+    "B": 9,
+    "C": 0
+   }
+  },
+  {
+   "run_id": "base-0003",
+   "final_verdict": "hung",
+   "stop_reason": "stalemate",
+   "rounds_used": 9,
    "votes": {
     "A": 0,
     "B": 11,
@@ -122,175 +148,76 @@
    }
   },
   {
-   "run_id": "demo-0003",
+   "run_id": "base-0004",
    "final_verdict": "hung",
    "stop_reason": "stalemate",
-   "rounds_used": 3,
+   "rounds_used": 9,
+   "votes": {
+    "A": 1,
+    "B": 11,
+    "C": 0
+   }
+  },
+  {
+   "run_id": "base-0005",
+   "final_verdict": "hung",
+   "stop_reason": "stalemate",
+   "rounds_used": 7,
    "votes": {
     "A": 2,
-    "B": 9,
-    "C": 1
+    "B": 6,
+    "C": 4
    }
   },
   {
-   "run_id": "demo-0004",
+   "run_id": "base-0006",
    "final_verdict": "hung",
    "stop_reason": "stalemate",
-   "rounds_used": 5,
+   "rounds_used": 8,
    "votes": {
     "A": 1,
-    "B": 11,
-    "C": 0
+    "B": 7,
+    "C": 4
    }
   },
   {
-   "run_id": "demo-0005",
+   "run_id": "base-0007",
    "final_verdict": "hung",
    "stop_reason": "stalemate",
-   "rounds_used": 4,
-   "votes": {
-    "A": 1,
-    "B": 10,
-    "C": 1
-   }
-  },
-  {
-   "run_id": "demo-0006",
-   "final_verdict": "B",
-   "stop_reason": "unanimous",
-   "rounds_used": 6,
-   "votes": {
-    "A": 0,
-    "B": 12,
-    "C": 0
-   }
-  },
-  {
-   "run_id": "demo-0007",
-   "final_verdict": "hung",
-   "stop_reason": "max_rounds",
-   "rounds_used": 6,
-   "votes": {
-    "A": 1,
-    "B": 11,
-    "C": 0
-   }
-  },
-  {
-   "run_id": "demo-0008",
-   "final_verdict": "hung",
-   "stop_reason": "stalemate",
-   "rounds_used": 5,
+   "rounds_used": 8,
    "votes": {
     "A": 4,
-    "B": 7,
-    "C": 1
-   }
-  },
-  {
-   "run_id": "demo-0009",
-   "final_verdict": "hung",
-   "stop_reason": "stalemate",
-   "rounds_used": 6,
-   "votes": {
-    "A": 5,
-    "B": 7,
+    "B": 8,
     "C": 0
    }
   },
   {
-   "run_id": "demo-0010",
+   "run_id": "base-0008",
+   "final_verdict": "hung",
+   "stop_reason": "stalemate",
+   "rounds_used": 8,
+   "votes": {
+    "A": 3,
+    "B": 6,
+    "C": 3
+   }
+  },
+  {
+   "run_id": "base-0009",
+   "final_verdict": "B",
+   "stop_reason": "unanimous",
+   "rounds_used": 2,
+   "votes": {
+    "A": 0,
+    "B": 12,
+    "C": 0
+   }
+  },
+  {
+   "run_id": "base-0010",
    "final_verdict": "hung",
    "stop_reason": "max_rounds",
-   "rounds_used": 6,
-   "votes": {
-    "A": 0,
-    "B": 11,
-    "C": 1
-   }
-  },
-  {
-   "run_id": "demo-0011",
-   "final_verdict": "B",
-   "stop_reason": "unanimous",
-   "rounds_used": 6,
-   "votes": {
-    "A": 0,
-    "B": 12,
-    "C": 0
-   }
-  },
-  {
-   "run_id": "demo-0012",
-   "final_verdict": "hung",
-   "stop_reason": "stalemate",
-   "rounds_used": 4,
-   "votes": {
-    "A": 1,
-    "B": 10,
-    "C": 1
-   }
-  },
-  {
-   "run_id": "demo-0013",
-   "final_verdict": "hung",
-   "stop_reason": "stalemate",
-   "rounds_used": 4,
-   "votes": {
-    "A": 0,
-    "B": 11,
-    "C": 1
-   }
-  },
-  {
-   "run_id": "demo-0014",
-   "final_verdict": "hung",
-   "stop_reason": "stalemate",
-   "rounds_used": 4,
-   "votes": {
-    "A": 0,
-    "B": 11,
-    "C": 1
-   }
-  },
-  {
-   "run_id": "demo-0015",
-   "final_verdict": "B",
-   "stop_reason": "unanimous",
-   "rounds_used": 3,
-   "votes": {
-    "A": 0,
-    "B": 12,
-    "C": 0
-   }
-  },
-  {
-   "run_id": "demo-0016",
-   "final_verdict": "hung",
-   "stop_reason": "max_rounds",
-   "rounds_used": 6,
-   "votes": {
-    "A": 1,
-    "B": 11,
-    "C": 0
-   }
-  },
-  {
-   "run_id": "demo-0017",
-   "final_verdict": "B",
-   "stop_reason": "unanimous",
-   "rounds_used": 6,
-   "votes": {
-    "A": 0,
-    "B": 12,
-    "C": 0
-   }
-  },
-  {
-   "run_id": "demo-0018",
-   "final_verdict": "hung",
-   "stop_reason": "stalemate",
-   "rounds_used": 3,
+   "rounds_used": 9,
    "votes": {
     "A": 1,
     "B": 9,
@@ -298,10 +225,21 @@
    }
   },
   {
-   "run_id": "demo-0019",
+   "run_id": "base-0011",
    "final_verdict": "hung",
    "stop_reason": "stalemate",
-   "rounds_used": 5,
+   "rounds_used": 8,
+   "votes": {
+    "A": 2,
+    "B": 10,
+    "C": 0
+   }
+  },
+  {
+   "run_id": "base-0012",
+   "final_verdict": "hung",
+   "stop_reason": "stalemate",
+   "rounds_used": 9,
    "votes": {
     "A": 0,
     "B": 11,
@@ -309,14 +247,971 @@
    }
   },
   {
-   "run_id": "demo-0020",
+   "run_id": "base-0013",
    "final_verdict": "hung",
-   "stop_reason": "stalemate",
-   "rounds_used": 3,
+   "stop_reason": "max_rounds",
+   "rounds_used": 9,
    "votes": {
     "A": 3,
     "B": 9,
     "C": 0
+   }
+  },
+  {
+   "run_id": "base-0014",
+   "final_verdict": "hung",
+   "stop_reason": "stalemate",
+   "rounds_used": 7,
+   "votes": {
+    "A": 3,
+    "B": 9,
+    "C": 0
+   }
+  },
+  {
+   "run_id": "base-0015",
+   "final_verdict": "hung",
+   "stop_reason": "stalemate",
+   "rounds_used": 7,
+   "votes": {
+    "A": 1,
+    "B": 8,
+    "C": 3
+   }
+  },
+  {
+   "run_id": "base-0016",
+   "final_verdict": "hung",
+   "stop_reason": "stalemate",
+   "rounds_used": 7,
+   "votes": {
+    "A": 0,
+    "B": 9,
+    "C": 3
+   }
+  },
+  {
+   "run_id": "base-0017",
+   "final_verdict": "hung",
+   "stop_reason": "stalemate",
+   "rounds_used": 9,
+   "votes": {
+    "A": 0,
+    "B": 11,
+    "C": 1
+   }
+  },
+  {
+   "run_id": "base-0018",
+   "final_verdict": "B",
+   "stop_reason": "unanimous",
+   "rounds_used": 2,
+   "votes": {
+    "A": 0,
+    "B": 12,
+    "C": 0
+   }
+  },
+  {
+   "run_id": "base-0019",
+   "final_verdict": "hung",
+   "stop_reason": "stalemate",
+   "rounds_used": 6,
+   "votes": {
+    "A": 4,
+    "B": 5,
+    "C": 3
+   }
+  },
+  {
+   "run_id": "base-0020",
+   "final_verdict": "hung",
+   "stop_reason": "stalemate",
+   "rounds_used": 9,
+   "votes": {
+    "A": 1,
+    "B": 10,
+    "C": 1
+   }
+  },
+  {
+   "run_id": "base-0021",
+   "final_verdict": "hung",
+   "stop_reason": "stalemate",
+   "rounds_used": 6,
+   "votes": {
+    "A": 3,
+    "B": 4,
+    "C": 5
+   }
+  },
+  {
+   "run_id": "base-0022",
+   "final_verdict": "hung",
+   "stop_reason": "stalemate",
+   "rounds_used": 6,
+   "votes": {
+    "A": 6,
+    "B": 5,
+    "C": 1
+   }
+  },
+  {
+   "run_id": "base-0023",
+   "final_verdict": "hung",
+   "stop_reason": "stalemate",
+   "rounds_used": 9,
+   "votes": {
+    "A": 2,
+    "B": 8,
+    "C": 2
+   }
+  },
+  {
+   "run_id": "base-0024",
+   "final_verdict": "hung",
+   "stop_reason": "stalemate",
+   "rounds_used": 9,
+   "votes": {
+    "A": 0,
+    "B": 8,
+    "C": 4
+   }
+  },
+  {
+   "run_id": "base-0025",
+   "final_verdict": "hung",
+   "stop_reason": "stalemate",
+   "rounds_used": 9,
+   "votes": {
+    "A": 2,
+    "B": 6,
+    "C": 4
+   }
+  },
+  {
+   "run_id": "base-0026",
+   "final_verdict": "hung",
+   "stop_reason": "stalemate",
+   "rounds_used": 8,
+   "votes": {
+    "A": 2,
+    "B": 10,
+    "C": 0
+   }
+  },
+  {
+   "run_id": "base-0027",
+   "final_verdict": "hung",
+   "stop_reason": "max_rounds",
+   "rounds_used": 9,
+   "votes": {
+    "A": 0,
+    "B": 7,
+    "C": 5
+   }
+  },
+  {
+   "run_id": "base-0028",
+   "final_verdict": "hung",
+   "stop_reason": "stalemate",
+   "rounds_used": 9,
+   "votes": {
+    "A": 0,
+    "B": 11,
+    "C": 1
+   }
+  },
+  {
+   "run_id": "base-0029",
+   "final_verdict": "hung",
+   "stop_reason": "stalemate",
+   "rounds_used": 8,
+   "votes": {
+    "A": 3,
+    "B": 6,
+    "C": 3
+   }
+  },
+  {
+   "run_id": "base-0030",
+   "final_verdict": "B",
+   "stop_reason": "unanimous",
+   "rounds_used": 3,
+   "votes": {
+    "A": 0,
+    "B": 12,
+    "C": 0
+   }
+  },
+  {
+   "run_id": "base-0031",
+   "final_verdict": "hung",
+   "stop_reason": "stalemate",
+   "rounds_used": 9,
+   "votes": {
+    "A": 2,
+    "B": 8,
+    "C": 2
+   }
+  },
+  {
+   "run_id": "base-0032",
+   "final_verdict": "hung",
+   "stop_reason": "stalemate",
+   "rounds_used": 6,
+   "votes": {
+    "A": 1,
+    "B": 9,
+    "C": 2
+   }
+  },
+  {
+   "run_id": "base-0033",
+   "final_verdict": "hung",
+   "stop_reason": "stalemate",
+   "rounds_used": 9,
+   "votes": {
+    "A": 2,
+    "B": 8,
+    "C": 2
+   }
+  },
+  {
+   "run_id": "base-0034",
+   "final_verdict": "hung",
+   "stop_reason": "stalemate",
+   "rounds_used": 9,
+   "votes": {
+    "A": 0,
+    "B": 11,
+    "C": 1
+   }
+  },
+  {
+   "run_id": "base-0035",
+   "final_verdict": "hung",
+   "stop_reason": "stalemate",
+   "rounds_used": 7,
+   "votes": {
+    "A": 1,
+    "B": 10,
+    "C": 1
+   }
+  },
+  {
+   "run_id": "base-0036",
+   "final_verdict": "hung",
+   "stop_reason": "stalemate",
+   "rounds_used": 9,
+   "votes": {
+    "A": 1,
+    "B": 11,
+    "C": 0
+   }
+  },
+  {
+   "run_id": "base-0037",
+   "final_verdict": "B",
+   "stop_reason": "unanimous",
+   "rounds_used": 3,
+   "votes": {
+    "A": 0,
+    "B": 12,
+    "C": 0
+   }
+  },
+  {
+   "run_id": "base-0038",
+   "final_verdict": "hung",
+   "stop_reason": "max_rounds",
+   "rounds_used": 9,
+   "votes": {
+    "A": 0,
+    "B": 9,
+    "C": 3
+   }
+  },
+  {
+   "run_id": "base-0039",
+   "final_verdict": "hung",
+   "stop_reason": "max_rounds",
+   "rounds_used": 9,
+   "votes": {
+    "A": 0,
+    "B": 10,
+    "C": 2
+   }
+  },
+  {
+   "run_id": "base-0040",
+   "final_verdict": "hung",
+   "stop_reason": "max_rounds",
+   "rounds_used": 9,
+   "votes": {
+    "A": 1,
+    "B": 7,
+    "C": 4
+   }
+  },
+  {
+   "run_id": "base-0041",
+   "final_verdict": "hung",
+   "stop_reason": "stalemate",
+   "rounds_used": 9,
+   "votes": {
+    "A": 0,
+    "B": 9,
+    "C": 3
+   }
+  },
+  {
+   "run_id": "base-0042",
+   "final_verdict": "hung",
+   "stop_reason": "stalemate",
+   "rounds_used": 6,
+   "votes": {
+    "A": 5,
+    "B": 5,
+    "C": 2
+   }
+  },
+  {
+   "run_id": "base-0043",
+   "final_verdict": "B",
+   "stop_reason": "unanimous",
+   "rounds_used": 5,
+   "votes": {
+    "A": 0,
+    "B": 12,
+    "C": 0
+   }
+  },
+  {
+   "run_id": "base-0044",
+   "final_verdict": "hung",
+   "stop_reason": "stalemate",
+   "rounds_used": 9,
+   "votes": {
+    "A": 0,
+    "B": 10,
+    "C": 2
+   }
+  },
+  {
+   "run_id": "base-0045",
+   "final_verdict": "hung",
+   "stop_reason": "stalemate",
+   "rounds_used": 9,
+   "votes": {
+    "A": 2,
+    "B": 6,
+    "C": 4
+   }
+  },
+  {
+   "run_id": "base-0046",
+   "final_verdict": "hung",
+   "stop_reason": "stalemate",
+   "rounds_used": 6,
+   "votes": {
+    "A": 5,
+    "B": 4,
+    "C": 3
+   }
+  },
+  {
+   "run_id": "base-0047",
+   "final_verdict": "B",
+   "stop_reason": "unanimous",
+   "rounds_used": 7,
+   "votes": {
+    "A": 0,
+    "B": 12,
+    "C": 0
+   }
+  },
+  {
+   "run_id": "base-0048",
+   "final_verdict": "hung",
+   "stop_reason": "stalemate",
+   "rounds_used": 7,
+   "votes": {
+    "A": 1,
+    "B": 9,
+    "C": 2
+   }
+  },
+  {
+   "run_id": "base-0049",
+   "final_verdict": "hung",
+   "stop_reason": "max_rounds",
+   "rounds_used": 9,
+   "votes": {
+    "A": 0,
+    "B": 11,
+    "C": 1
+   }
+  },
+  {
+   "run_id": "base-0050",
+   "final_verdict": "hung",
+   "stop_reason": "stalemate",
+   "rounds_used": 9,
+   "votes": {
+    "A": 2,
+    "B": 0,
+    "C": 10
+   }
+  },
+  {
+   "run_id": "base-0051",
+   "final_verdict": "hung",
+   "stop_reason": "stalemate",
+   "rounds_used": 7,
+   "votes": {
+    "A": 2,
+    "B": 6,
+    "C": 4
+   }
+  },
+  {
+   "run_id": "base-0052",
+   "final_verdict": "hung",
+   "stop_reason": "stalemate",
+   "rounds_used": 9,
+   "votes": {
+    "A": 1,
+    "B": 10,
+    "C": 1
+   }
+  },
+  {
+   "run_id": "base-0053",
+   "final_verdict": "hung",
+   "stop_reason": "stalemate",
+   "rounds_used": 9,
+   "votes": {
+    "A": 1,
+    "B": 10,
+    "C": 1
+   }
+  },
+  {
+   "run_id": "base-0054",
+   "final_verdict": "hung",
+   "stop_reason": "stalemate",
+   "rounds_used": 8,
+   "votes": {
+    "A": 2,
+    "B": 7,
+    "C": 3
+   }
+  },
+  {
+   "run_id": "base-0055",
+   "final_verdict": "hung",
+   "stop_reason": "stalemate",
+   "rounds_used": 6,
+   "votes": {
+    "A": 0,
+    "B": 8,
+    "C": 4
+   }
+  },
+  {
+   "run_id": "base-0056",
+   "final_verdict": "hung",
+   "stop_reason": "stalemate",
+   "rounds_used": 9,
+   "votes": {
+    "A": 1,
+    "B": 9,
+    "C": 2
+   }
+  },
+  {
+   "run_id": "base-0057",
+   "final_verdict": "hung",
+   "stop_reason": "stalemate",
+   "rounds_used": 7,
+   "votes": {
+    "A": 0,
+    "B": 10,
+    "C": 2
+   }
+  },
+  {
+   "run_id": "base-0058",
+   "final_verdict": "hung",
+   "stop_reason": "max_rounds",
+   "rounds_used": 9,
+   "votes": {
+    "A": 0,
+    "B": 7,
+    "C": 5
+   }
+  },
+  {
+   "run_id": "base-0059",
+   "final_verdict": "hung",
+   "stop_reason": "stalemate",
+   "rounds_used": 6,
+   "votes": {
+    "A": 2,
+    "B": 7,
+    "C": 3
+   }
+  },
+  {
+   "run_id": "base-0060",
+   "final_verdict": "hung",
+   "stop_reason": "stalemate",
+   "rounds_used": 7,
+   "votes": {
+    "A": 2,
+    "B": 5,
+    "C": 5
+   }
+  },
+  {
+   "run_id": "base-0061",
+   "final_verdict": "hung",
+   "stop_reason": "stalemate",
+   "rounds_used": 6,
+   "votes": {
+    "A": 1,
+    "B": 8,
+    "C": 3
+   }
+  },
+  {
+   "run_id": "base-0062",
+   "final_verdict": "hung",
+   "stop_reason": "stalemate",
+   "rounds_used": 8,
+   "votes": {
+    "A": 1,
+    "B": 11,
+    "C": 0
+   }
+  },
+  {
+   "run_id": "base-0063",
+   "final_verdict": "hung",
+   "stop_reason": "stalemate",
+   "rounds_used": 9,
+   "votes": {
+    "A": 0,
+    "B": 11,
+    "C": 1
+   }
+  },
+  {
+   "run_id": "base-0064",
+   "final_verdict": "hung",
+   "stop_reason": "stalemate",
+   "rounds_used": 7,
+   "votes": {
+    "A": 1,
+    "B": 10,
+    "C": 1
+   }
+  },
+  {
+   "run_id": "base-0065",
+   "final_verdict": "hung",
+   "stop_reason": "max_rounds",
+   "rounds_used": 9,
+   "votes": {
+    "A": 0,
+    "B": 4,
+    "C": 8
+   }
+  },
+  {
+   "run_id": "base-0066",
+   "final_verdict": "hung",
+   "stop_reason": "stalemate",
+   "rounds_used": 9,
+   "votes": {
+    "A": 2,
+    "B": 6,
+    "C": 4
+   }
+  },
+  {
+   "run_id": "base-0067",
+   "final_verdict": "hung",
+   "stop_reason": "stalemate",
+   "rounds_used": 8,
+   "votes": {
+    "A": 2,
+    "B": 9,
+    "C": 1
+   }
+  },
+  {
+   "run_id": "base-0068",
+   "final_verdict": "hung",
+   "stop_reason": "stalemate",
+   "rounds_used": 8,
+   "votes": {
+    "A": 2,
+    "B": 7,
+    "C": 3
+   }
+  },
+  {
+   "run_id": "base-0069",
+   "final_verdict": "hung",
+   "stop_reason": "stalemate",
+   "rounds_used": 9,
+   "votes": {
+    "A": 2,
+    "B": 8,
+    "C": 2
+   }
+  },
+  {
+   "run_id": "base-0070",
+   "final_verdict": "hung",
+   "stop_reason": "max_rounds",
+   "rounds_used": 9,
+   "votes": {
+    "A": 0,
+    "B": 6,
+    "C": 6
+   }
+  },
+  {
+   "run_id": "base-0071",
+   "final_verdict": "hung",
+   "stop_reason": "stalemate",
+   "rounds_used": 8,
+   "votes": {
+    "A": 1,
+    "B": 10,
+    "C": 1
+   }
+  },
+  {
+   "run_id": "base-0072",
+   "final_verdict": "hung",
+   "stop_reason": "stalemate",
+   "rounds_used": 6,
+   "votes": {
+    "A": 5,
+    "B": 5,
+    "C": 2
+   }
+  },
+  {
+   "run_id": "base-0073",
+   "final_verdict": "hung",
+   "stop_reason": "stalemate",
+   "rounds_used": 7,
+   "votes": {
+    "A": 2,
+    "B": 8,
+    "C": 2
+   }
+  },
+  {
+   "run_id": "base-0074",
+   "final_verdict": "hung",
+   "stop_reason": "stalemate",
+   "rounds_used": 9,
+   "votes": {
+    "A": 2,
+    "B": 5,
+    "C": 5
+   }
+  },
+  {
+   "run_id": "base-0075",
+   "final_verdict": "hung",
+   "stop_reason": "stalemate",
+   "rounds_used": 6,
+   "votes": {
+    "A": 0,
+    "B": 8,
+    "C": 4
+   }
+  },
+  {
+   "run_id": "base-0076",
+   "final_verdict": "hung",
+   "stop_reason": "max_rounds",
+   "rounds_used": 9,
+   "votes": {
+    "A": 2,
+    "B": 9,
+    "C": 1
+   }
+  },
+  {
+   "run_id": "base-0077",
+   "final_verdict": "hung",
+   "stop_reason": "stalemate",
+   "rounds_used": 6,
+   "votes": {
+    "A": 1,
+    "B": 6,
+    "C": 5
+   }
+  },
+  {
+   "run_id": "base-0078",
+   "final_verdict": "hung",
+   "stop_reason": "stalemate",
+   "rounds_used": 9,
+   "votes": {
+    "A": 0,
+    "B": 8,
+    "C": 4
+   }
+  },
+  {
+   "run_id": "base-0079",
+   "final_verdict": "hung",
+   "stop_reason": "stalemate",
+   "rounds_used": 9,
+   "votes": {
+    "A": 2,
+    "B": 10,
+    "C": 0
+   }
+  },
+  {
+   "run_id": "base-0080",
+   "final_verdict": "hung",
+   "stop_reason": "stalemate",
+   "rounds_used": 8,
+   "votes": {
+    "A": 2,
+    "B": 9,
+    "C": 1
+   }
+  },
+  {
+   "run_id": "base-0081",
+   "final_verdict": "hung",
+   "stop_reason": "stalemate",
+   "rounds_used": 9,
+   "votes": {
+    "A": 1,
+    "B": 10,
+    "C": 1
+   }
+  },
+  {
+   "run_id": "base-0082",
+   "final_verdict": "hung",
+   "stop_reason": "stalemate",
+   "rounds_used": 6,
+   "votes": {
+    "A": 1,
+    "B": 8,
+    "C": 3
+   }
+  },
+  {
+   "run_id": "base-0083",
+   "final_verdict": "hung",
+   "stop_reason": "stalemate",
+   "rounds_used": 8,
+   "votes": {
+    "A": 3,
+    "B": 8,
+    "C": 1
+   }
+  },
+  {
+   "run_id": "base-0084",
+   "final_verdict": "hung",
+   "stop_reason": "stalemate",
+   "rounds_used": 9,
+   "votes": {
+    "A": 1,
+    "B": 7,
+    "C": 4
+   }
+  },
+  {
+   "run_id": "base-0085",
+   "final_verdict": "hung",
+   "stop_reason": "stalemate",
+   "rounds_used": 9,
+   "votes": {
+    "A": 3,
+    "B": 7,
+    "C": 2
+   }
+  },
+  {
+   "run_id": "base-0086",
+   "final_verdict": "hung",
+   "stop_reason": "stalemate",
+   "rounds_used": 9,
+   "votes": {
+    "A": 3,
+    "B": 5,
+    "C": 4
+   }
+  },
+  {
+   "run_id": "base-0087",
+   "final_verdict": "hung",
+   "stop_reason": "stalemate",
+   "rounds_used": 9,
+   "votes": {
+    "A": 3,
+    "B": 7,
+    "C": 2
+   }
+  },
+  {
+   "run_id": "base-0088",
+   "final_verdict": "hung",
+   "stop_reason": "stalemate",
+   "rounds_used": 9,
+   "votes": {
+    "A": 2,
+    "B": 8,
+    "C": 2
+   }
+  },
+  {
+   "run_id": "base-0089",
+   "final_verdict": "hung",
+   "stop_reason": "stalemate",
+   "rounds_used": 7,
+   "votes": {
+    "A": 0,
+    "B": 10,
+    "C": 2
+   }
+  },
+  {
+   "run_id": "base-0090",
+   "final_verdict": "hung",
+   "stop_reason": "stalemate",
+   "rounds_used": 9,
+   "votes": {
+    "A": 1,
+    "B": 7,
+    "C": 4
+   }
+  },
+  {
+   "run_id": "base-0091",
+   "final_verdict": "hung",
+   "stop_reason": "stalemate",
+   "rounds_used": 8,
+   "votes": {
+    "A": 1,
+    "B": 11,
+    "C": 0
+   }
+  },
+  {
+   "run_id": "base-0092",
+   "final_verdict": "hung",
+   "stop_reason": "stalemate",
+   "rounds_used": 9,
+   "votes": {
+    "A": 1,
+    "B": 9,
+    "C": 2
+   }
+  },
+  {
+   "run_id": "base-0093",
+   "final_verdict": "hung",
+   "stop_reason": "stalemate",
+   "rounds_used": 9,
+   "votes": {
+    "A": 1,
+    "B": 7,
+    "C": 4
+   }
+  },
+  {
+   "run_id": "base-0094",
+   "final_verdict": "hung",
+   "stop_reason": "stalemate",
+   "rounds_used": 9,
+   "votes": {
+    "A": 0,
+    "B": 4,
+    "C": 8
+   }
+  },
+  {
+   "run_id": "base-0095",
+   "final_verdict": "hung",
+   "stop_reason": "stalemate",
+   "rounds_used": 6,
+   "votes": {
+    "A": 4,
+    "B": 7,
+    "C": 1
+   }
+  },
+  {
+   "run_id": "base-0096",
+   "final_verdict": "hung",
+   "stop_reason": "stalemate",
+   "rounds_used": 9,
+   "votes": {
+    "A": 0,
+    "B": 10,
+    "C": 2
+   }
+  },
+  {
+   "run_id": "base-0097",
+   "final_verdict": "hung",
+   "stop_reason": "stalemate",
+   "rounds_used": 9,
+   "votes": {
+    "A": 1,
+    "B": 7,
+    "C": 4
+   }
+  },
+  {
+   "run_id": "base-0098",
+   "final_verdict": "hung",
+   "stop_reason": "stalemate",
+   "rounds_used": 8,
+   "votes": {
+    "A": 0,
+    "B": 11,
+    "C": 1
+   }
+  },
+  {
+   "run_id": "base-0099",
+   "final_verdict": "hung",
+   "stop_reason": "stalemate",
+   "rounds_used": 9,
+   "votes": {
+    "A": 3,
+    "B": 4,
+    "C": 5
+   }
+  },
+  {
+   "run_id": "base-0100",
+   "final_verdict": "hung",
+   "stop_reason": "stalemate",
+   "rounds_used": 8,
+   "votes": {
+    "A": 0,
+    "B": 11,
+    "C": 1
    }
   }
  ]

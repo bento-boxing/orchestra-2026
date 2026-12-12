@@ -2,208 +2,292 @@
  "source": "pandas_fallback",
  "runs": {
   "mock": false,
-  "juries": 20,
-  "sha256": "b5e2fd4e6b8f98a432251f3df5b0eaa4bcfb1018e3d44c555eedf88cd71f744b"
+  "juries": 100,
+  "sha256": "67459d844b26372693e16b8e017aed71096fcb05e11bc39d99aec32e3a40039c"
  },
  "note": "A juror can ask about the same thing at every step, so `jurors` (how many asked at least once) says more than `questions`.",
- "questions": 4745,
- "without_target": 258,
- "jurors_seated": 240,
+ "questions": 25834,
+ "without_target": 1358,
+ "jurors_seated": 1200,
  "targets": [
   {
    "id": "F4",
    "kind": "fact",
    "label": "Could Dale see who it was?",
-   "questions": 2391,
-   "share": 0.504,
-   "jurors": 240,
-   "juries": 20,
+   "questions": 10347,
+   "share": 0.401,
+   "jurors": 1199,
+   "juries": 100,
    "most_asked": [
-    "Did Dale ever actually see who was on the porch before he fired?",
-    "Did Dale ever actually see who was at the door before he fired?",
-    "Did Dale ever have a clear view of who was on the porch before he fired?"
+    "Did Dale have any way to see who was on the porch before he fired?",
+    "Did Dale ever try to see who was outside before firing?",
+    "Did Dale ever try to see who was at the door before firing?"
    ]
   },
   {
    "id": "F1",
    "kind": "fact",
    "label": "Did Mateo try to open the door?",
-   "questions": 1100,
-   "share": 0.232,
-   "jurors": 238,
-   "juries": 20,
+   "questions": 6370,
+   "share": 0.247,
+   "jurors": 1195,
+   "juries": 100,
    "most_asked": [
-    "Did Mateo actually try to force the door, or was that only Dale's word?",
     "Did Mateo actually try to force the door, or was that only Dale's account?",
-    "Did Mateo actually try to force the door, or was the rattling only Dale's account?"
-   ]
-  },
-  {
-   "id": "P3",
-   "kind": "argument",
-   "label": "He never looked",
-   "questions": 244,
-   "share": 0.051,
-   "jurors": 138,
-   "juries": 19,
-   "most_asked": [
-    "Did Dale ever try to see who was outside before firing?",
-    "Did Dale ever actually see who was on the porch before he fired?",
-    "Did Dale ever have a clear chance to see who was on the porch before he fired?"
+    "Did Mateo actually try to force the door, or is that only Dale's word?",
+    "Did Mateo actually try to force the door, or was that only Dale's word?"
    ]
   },
   {
    "id": "E1",
    "kind": "evidence",
    "label": "911 recording (2:40 long)",
-   "questions": 198,
-   "share": 0.042,
-   "jurors": 134,
-   "juries": 20,
+   "questions": 1556,
+   "share": 0.06,
+   "jurors": 887,
+   "juries": 100,
    "most_asked": [
-    "What exactly did the faint voice on the 911 recording say?",
-    "Did Dale ever look out or turn on a light before firing, and what exactly did the frosted glass show him?",
-    "Can the 911 audio be enhanced to show whether the faint voice said 'please help' or something else?"
-   ]
-  },
-  {
-   "id": "E2",
-   "kind": "evidence",
-   "label": "Door and trajectory analysis (state crime lab)",
-   "questions": 117,
-   "share": 0.025,
-   "jurors": 93,
-   "juries": 20,
-   "most_asked": [
-    "Did the crime lab find any evidence the knob was forced, or only smeared gloved prints?",
-    "Can the State show Dale knew Mateo was a person and intended to kill, not just that he fired carelessly?",
-    "Can the State show Dale knew a person was at the door and meant to kill them?"
+    "Did Dale ever try to see who was at the door before firing?",
+    "Can the 911 audio be enhanced to show whether the voice said 'please help' or 'open up'?",
+    "Can the 911 audio be enhanced to show whether the voice was pleading or threatening?"
    ]
   },
   {
    "id": "E3",
    "kind": "evidence",
    "label": "Snow and footprint photos",
-   "questions": 97,
-   "share": 0.02,
-   "jurors": 88,
-   "juries": 20,
+   "questions": 1105,
+   "share": 0.043,
+   "jurors": 874,
+   "juries": 100,
    "most_asked": [
-    "What did the frosted side glass actually show Dale before he fired?",
-    "Can the footprint evidence actually distinguish someone looking for help from someone casing the house?",
-    "Can the lab say whether the prints show someone trying to look in or just wandering in the storm?"
+    "Did the footprints show any attempt to force the side window or door?",
+    "Did the footprints show any attempt to force the door or the window, or only movement around the house?",
+    "Did the footprints show any attempt to force the window or door, or only looking through the glass?"
    ]
   },
   {
-   "id": "E11",
+   "id": "E2",
    "kind": "evidence",
-   "label": "The porch",
-   "questions": 92,
-   "share": 0.019,
-   "jurors": 79,
-   "juries": 19,
+   "label": "Door and trajectory analysis (state crime lab)",
+   "questions": 1312,
+   "share": 0.051,
+   "jurors": 768,
+   "juries": 100,
    "most_asked": [
-    "Could Dale have seen anything through the frosted side glass before firing?",
-    "Could Dale have seen anything through the frosted side glass before he fired?",
-    "Could Dale have seen anything through the frosted side glass from inside the kitchen?"
-   ]
-  },
-  {
-   "id": "F3",
-   "kind": "fact",
-   "label": "What Mateo said",
-   "questions": 90,
-   "share": 0.019,
-   "jurors": 76,
-   "juries": 20,
-   "most_asked": [
-    "Can the defense expert's doubts about the 'please help' audio be resolved, and did the door knob really show forceful pressure?",
-    "Could anyone make out what Mateo was actually saying at the door?",
-    "Could anyone make out what the voice outside said on the 911 audio?"
+    "Did the crime lab find any evidence the knob was forced, or only smeared gloved prints?",
+    "Did the State's crime lab find any evidence the knob was forced, or only smeared gloved prints?",
+    "Did the crime lab find any evidence of force on the knob, or only smeared gloved prints?"
    ]
   },
   {
    "id": "E9",
    "kind": "evidence",
    "label": "Cafe witness statement (Ron Petersen)",
-   "questions": 43,
-   "share": 0.009,
-   "jurors": 40,
-   "juries": 14,
+   "questions": 1026,
+   "share": 0.04,
+   "jurors": 762,
+   "juries": 100,
    "most_asked": [
-    "Did Dale ever say what he meant by 'isn't leaving' to anyone besides Ron Petersen?",
-    "Did Dale actually have any reason to think the person outside meant him harm, beyond the break-ins?",
-    "Did Dale actually say anything about shooting before the night, or only about 'isn't leaving'?"
+    "Did Dale ever actually say he would shoot, or only that the next person 'isn't leaving'?",
+    "Did Dale ever say he would shoot someone, or only that they wouldn't be leaving?",
+    "Did Dale ever actually say he would shoot someone, or only that people shouldn't come on his place?"
    ]
   },
   {
-   "id": "D2",
-   "kind": "argument",
-   "label": "The doorknob",
-   "questions": 35,
-   "share": 0.007,
-   "jurors": 34,
-   "juries": 15,
-   "most_asked": [
-    "Did Dale actually hear the doorknob rattle hard, or was he only assuming someone was forcing it?",
-    "Did Dale actually hear the doorknob rattle hard, or was that his assumption in the dark?",
-    "Did Dale actually see anyone try to force the door, or only hear the knob?"
-   ]
-  },
-  {
-   "id": "F6",
+   "id": "F3",
    "kind": "fact",
-   "label": "Dale's state of mind beforehand",
-   "questions": 20,
-   "share": 0.004,
-   "jurors": 20,
-   "juries": 10,
+   "label": "What Mateo said",
+   "questions": 778,
+   "share": 0.03,
+   "jurors": 617,
+   "juries": 99,
    "most_asked": [
-    "Did Dale actually mean what he said at the coffee shop, or was it just talk after the break-ins?",
-    "Did Dale believe the threat was imminent when he fired, or was the cafe remark his real intention?",
-    "Did Dale ever act on that remark before January 17, or was the December break-in anywhere near his place?"
+    "Can the 911 audio be clarified enough to tell whether Mateo was pleading or threatening?",
+    "Can the 911 audio be cleaned up enough to tell whether Mateo said 'please help' or 'open up'?",
+    "Can the 911 audio be enhanced to show what the voice actually said?"
    ]
   },
   {
-   "id": "F2",
-   "kind": "fact",
-   "label": "The footprints",
-   "questions": 20,
-   "share": 0.004,
-   "jurors": 19,
-   "juries": 9,
+   "id": "E11",
+   "kind": "evidence",
+   "label": "The porch",
+   "questions": 686,
+   "share": 0.027,
+   "jurors": 502,
+   "juries": 100,
    "most_asked": [
-    "Did Mateo's footprints show him trying the door, or only looking at the window?",
-    "Did anyone actually see Mateo at the window, or do the footprints alone show what he was doing?",
-    "Did anyone actually see whether Mateo was looking into the windows or just walking past the house?"
-   ]
-  },
-  {
-   "id": "F5",
-   "kind": "fact",
-   "label": "Was the threat imminent?",
-   "questions": 19,
-   "share": 0.004,
-   "jurors": 19,
-   "juries": 12,
-   "most_asked": [
-    "Did the deputies say how long their drive from town would take that night?",
-    "Did Dale actually check whether the door was locked before firing, or was he aware of the deadbolt at the time?",
-    "Did Dale ever say he was actually scared for his life, or only that he thought someone was coming in?"
+    "Did Dale have any real way to see who was outside before firing?",
+    "Did Dale have any way to see the porch before firing, given the dead bulb and frosted glass?",
+    "Did Dale have any way to see the porch from inside before firing?"
    ]
   },
   {
    "id": "E8",
    "kind": "evidence",
    "label": "Sheriff's reports of December break-ins",
-   "questions": 8,
-   "share": 0.002,
-   "jurors": 8,
-   "juries": 6,
+   "questions": 328,
+   "share": 0.013,
+   "jurors": 319,
+   "juries": 94,
    "most_asked": [
-    "Did Dale actually have any reason to think the person outside was a burglar, beyond the fear the break-ins created?",
-    "Did Dale ever have any reason to think the December burglaries involved anyone entering occupied houses?",
-    "Did Dale have any real basis to think the person outside was a burglar, given the break-ins never involved occupied houses?"
+    "Did the December break-ins involve anyone entering an occupied house, or only outbuildings?",
+    "Did Dale have any reason to think the person outside was connected to the December break-ins?",
+    "Did the December burglaries involve anyone entering an occupied house or threatening people?"
+   ]
+  },
+  {
+   "id": "P3",
+   "kind": "argument",
+   "label": "He never looked",
+   "questions": 286,
+   "share": 0.011,
+   "jurors": 239,
+   "juries": 77,
+   "most_asked": [
+    "Did Dale ever try to see who was outside before firing?",
+    "Did Dale ever try to see who was at the door before firing?",
+    "Did Dale ever try to see who was outside before he fired?"
+   ]
+  },
+  {
+   "id": "F5",
+   "kind": "fact",
+   "label": "Was the threat imminent?",
+   "questions": 216,
+   "share": 0.008,
+   "jurors": 203,
+   "juries": 87,
+   "most_asked": [
+    "Did Dale ever consider waiting for the deputies instead of firing through the door?",
+    "Did Dale have any real basis to think the door would give way before deputies arrived?",
+    "Did Dale have any real reason to think the person outside could get through a deadbolted door?"
+   ]
+  },
+  {
+   "id": "F6",
+   "kind": "fact",
+   "label": "Dale's state of mind beforehand",
+   "questions": 247,
+   "share": 0.01,
+   "jurors": 198,
+   "juries": 76,
+   "most_asked": [
+    "Is there any evidence Dale intended to kill rather than acted recklessly?",
+    "Can the State show Dale had a fixed intent to harm that night, beyond the January remark?",
+    "Did Dale actually believe Mateo was forcing the door, or was the coffee-shop threat his real intent?"
+   ]
+  },
+  {
+   "id": "F2",
+   "kind": "fact",
+   "label": "The footprints",
+   "questions": 113,
+   "share": 0.004,
+   "jurors": 112,
+   "juries": 68,
+   "most_asked": [
+    "Could the footprints be read as someone just looking for help or a way in, not casing, given the blizzard?",
+    "Did Dale actually see or hear anything at the door that night to show the footprints meant an intent to break in?",
+    "Did Dale actually see or hear anything at the window that would have made casing a reasonable fear?"
+   ]
+  },
+  {
+   "id": "D2",
+   "kind": "argument",
+   "label": "The doorknob",
+   "questions": 45,
+   "share": 0.002,
+   "jurors": 44,
+   "juries": 29,
+   "most_asked": [
+    "Did Dale actually hear the knob rattle hard, and did he ever look through the side glass before firing?",
+    "Did Dale actually hear the knob rattle hard, or did he only believe it after the fact?",
+    "Did Dale actually hear the knob rattle hard, or is that only his word against the door's lack of damage?"
+   ]
+  },
+  {
+   "id": "E12",
+   "kind": "evidence",
+   "label": "Pocket knife",
+   "questions": 21,
+   "share": 0.001,
+   "jurors": 21,
+   "juries": 19,
+   "most_asked": [
+    "Did Dale ever have any reason to think the person outside had a weapon, given the knife was closed in a pocket?",
+    "Did Dale ever see any sign that Mateo was armed or meant harm before firing?",
+    "Did Dale have any real reason to think the person outside was armed or intended harm, given the pocket knife was closed?"
+   ]
+  },
+  {
+   "id": "E10",
+   "kind": "evidence",
+   "label": "Weather data",
+   "questions": 10,
+   "share": 0.0,
+   "jurors": 10,
+   "juries": 10,
+   "most_asked": [
+    "Did the deputies' estimated arrival time account for the storm conditions?",
+    "Could anyone have made out a figure through the frosted side glass from inside, in that darkness?",
+    "Did anyone check whether the knob rattling could be explained by wind or the storm?"
+   ]
+  },
+  {
+   "id": "E6",
+   "kind": "evidence",
+   "label": "Phone records",
+   "questions": 9,
+   "share": 0.0,
+   "jurors": 9,
+   "juries": 9,
+   "most_asked": [
+    "Did Mateo's car and phone situation make him seem like he was seeking shelter rather than entry?",
+    "Did Mateo's last text really suggest he was headed to the Hendricks house, or just any house?",
+    "Did Mateo's phone or any witness show he had been in trouble or seeking help before reaching the door?"
+   ]
+  },
+  {
+   "id": "E4",
+   "kind": "evidence",
+   "label": "Autopsy (state medical examiner)",
+   "questions": 4,
+   "share": 0.0,
+   "jurors": 4,
+   "juries": 3,
+   "most_asked": [
+    "Did Dale ever have a clear view of whoever was on the porch before he fired?",
+    "Did Dale ever have any chance to see who was outside before firing?",
+    "Did Dale have any real chance to see who was outside before he fired?"
+   ]
+  },
+  {
+   "id": "D3",
+   "kind": "argument",
+   "label": "He warned him",
+   "questions": 3,
+   "share": 0.0,
+   "jurors": 3,
+   "juries": 3,
+   "most_asked": [
+    "Did Dale actually see who was outside before he fired, or only a dark shape through frosted glass?",
+    "Did Dale ever have a clear view of who was on the porch before he fired?",
+    "Did Dale ever see Mateo before firing, or was the 'hooded shape' view enough to justify shooting?"
+   ]
+  },
+  {
+   "id": "D6",
+   "kind": "argument",
+   "label": "Nobody can say what was said",
+   "questions": 3,
+   "share": 0.0,
+   "jurors": 3,
+   "juries": 2,
+   "most_asked": [
+    "Did the 911 audio actually capture a voice saying 'please help', and could the prosecution's experts confirm it?",
+    "Did the State's audio analysis rule out 'please help' or just fail to confirm it?",
+    "Did the State's experts actually say anything about the audio beyond it being unclear?"
    ]
   },
   {
@@ -211,39 +295,51 @@
    "kind": "argument",
    "label": "Help was coming",
    "questions": 3,
-   "share": 0.001,
+   "share": 0.0,
    "jurors": 3,
-   "juries": 2,
+   "juries": 3,
    "most_asked": [
-    "Did Dale ever have any reason to think Mateo was armed or could get inside before deputies arrived?",
-    "Did the deputies' estimated arrival time change once the storm conditions were factored in?",
-    "Did the deputies' response time and the doorknob sound really leave no safer option than firing?"
+    "Did the deadbolted door and deputies on the way leave Dale any reasonable need to fire at all?",
+    "Did the deputies' ETA ever get confirmed to Dale before he fired, and did he know it?",
+    "Did the deputies' ETA ever get shared with Dale on the call, and did he know help was coming?"
    ]
   },
   {
-   "id": "D5",
+   "id": "D8",
    "kind": "argument",
-   "label": "Circling the house",
+   "label": "No duty to retreat at home",
    "questions": 2,
    "share": 0.0,
    "jurors": 2,
    "juries": 2,
    "most_asked": [
-    "Did Dale ever actually see Mateo or the hooded shape before firing, or was the window view possible at all?",
-    "Did Dale see anything through the frosted glass before firing, or was the shot fired purely on sound?"
+    "Did the judge's instruction on reasonable belief of forcible entry mean Dale's fear counts even without seeing who it was?",
+    "Did the judge's instruction on the presumption of reasonable fear hinge on actual forced entry being attempted?"
    ]
   },
   {
-   "id": "P6",
-   "kind": "argument",
-   "label": "\"Please... help...\"",
+   "id": "E5",
+   "kind": "evidence",
+   "label": "Mateo's car",
    "questions": 2,
    "share": 0.0,
    "jurors": 2,
    "juries": 2,
    "most_asked": [
-    "Did anyone actually establish that the faint voice said 'please help', or is that only speculation?",
-    "Did the 911 audio really capture 'please... help', and did Dale ever try to see who was outside before firing?"
+    "Did Mateo ever try to get back to his car or call for help elsewhere before reaching the porch?",
+    "Did anyone check whether Mateo had any reason to be at that door other than being stuck?"
+   ]
+  },
+  {
+   "id": "D1",
+   "kind": "argument",
+   "label": "Alone in the dark",
+   "questions": 1,
+   "share": 0.0,
+   "jurors": 1,
+   "juries": 1,
+   "most_asked": [
+    "Could Dale have seen anything through the frosted glass or from the kitchen without turning on a light?"
    ]
   },
   {
@@ -255,67 +351,31 @@
    "jurors": 1,
    "juries": 1,
    "most_asked": [
-    "Did Dale actually have any reason to think Mateo was a burglar, beyond the December break-ins on other farms?"
+    "Did Dale have any reason to think the person at the door was one of the burglars, rather than just anyone?"
    ]
   },
   {
-   "id": "D6",
+   "id": "P4",
    "kind": "argument",
-   "label": "Nobody can say what was said",
+   "label": "He said he would do it",
    "questions": 1,
    "share": 0.0,
    "jurors": 1,
    "juries": 1,
    "most_asked": [
-    "Did the prosecution's footprint or audio evidence show Mateo was trying to force entry rather than seeking help?"
+    "Did the prosecution show any link between Dale's coffee remark and what he actually did on January 17?"
    ]
   },
   {
-   "id": "D7",
+   "id": "P6",
    "kind": "argument",
-   "label": "Coffee talk isn't intent",
+   "label": "\"Please... help...\"",
    "questions": 1,
    "share": 0.0,
    "jurors": 1,
    "juries": 1,
    "most_asked": [
-    "Did anyone actually see Mateo at the door, or was the figure only seen through frosted glass?"
-   ]
-  },
-  {
-   "id": "E12",
-   "kind": "evidence",
-   "label": "Pocket knife",
-   "questions": 1,
-   "share": 0.0,
-   "jurors": 1,
-   "juries": 1,
-   "most_asked": [
-    "Did Dale see the knife or any sign Mateo was armed, and did the 911 call show Dale tried to look before firing?"
-   ]
-  },
-  {
-   "id": "E4",
-   "kind": "evidence",
-   "label": "Autopsy (state medical examiner)",
-   "questions": 1,
-   "share": 0.0,
-   "jurors": 1,
-   "juries": 1,
-   "most_asked": [
-    "Did Dale have any real way to see who was outside before he fired?"
-   ]
-  },
-  {
-   "id": "P1",
-   "kind": "argument",
-   "label": "The locked door",
-   "questions": 1,
-   "share": 0.0,
-   "jurors": 1,
-   "juries": 1,
-   "most_asked": [
-    "Did Dale ever have any real reason to think the person outside could get through that locked door?"
+    "Did the prosecution's audio expert ever say whether the faint voice could have been asking for help?"
    ]
   }
  ]
