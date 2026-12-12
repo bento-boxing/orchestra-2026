@@ -78,7 +78,15 @@ def plain_occupation(row: pd.Series) -> str:
         return OCCUPATION_PLAIN[occ]
     text = occ.split("-", 1)[-1]
     text = text.replace(", Including", "").replace(" And ", " and ").replace(", Except", "")
-    text = text.split(",")[0].split("(")[0].split(" and ")[0].strip()
+    text = text.split(",")[0].split("(")[0].strip()
+    if text.startswith("Other "):
+        text = text[len("Other "):]
+    head, _, rest = text.partition(" and ")
+    # "Market Research Analysts and Marketing Specialists" -> the first job; but keep
+    # "Billing and Posting Clerks" whole, where the first part alone is not a job.
+    if rest and (" " in head or head.endswith("s")):
+        text = head
+    text = text.strip()
     if text.endswith("s") and not text.endswith("ss"):
         text = text[:-1]
     return text[0].upper() + text[1:].lower()
@@ -128,7 +136,8 @@ def bio(row: pd.Series) -> str:
         work = "works at the plant"
     else:
         work = row["occupation_plain"].lower()
-        work = f"{'retired' if work == 'retired' else 'works as a ' + work}"
+        article = "an" if work[:1] in "aeiou" else "a"
+        work = "retired" if work == "retired" else f"works as {article} {work}"
     if row["lives_alone"]:
         home = "lives alone"
     elif row["children_in_household"]:

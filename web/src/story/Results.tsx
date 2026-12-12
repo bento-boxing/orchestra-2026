@@ -28,7 +28,7 @@ export function Results({ data }: { data: AppData }) {
     <section id="results" className="chapter night">
       <div className="chapter-inner">
         <p className="kicker">Across every run</p>
-        <h2 className="headline">{fmt.format(m.juries_simulated)} juries in an afternoon.</h2>
+        <h2 className="headline">{fmt.format(m.juries_simulated)} juries in {fmt.format(m.wall_clock_minutes)} minutes.</h2>
         <p style={{ marginTop: "1rem" }}>
           <SampleTag source={m.source}>Sample metrics</SampleTag>
         </p>

@@ -33,7 +33,7 @@ export function Hero({ data }: { data: AppData }) {
       <div className="chapter-inner">
         <h1 className="hero-title">Give your case a trial run.</h1>
         <p className="hero-lede">
-          Test your argument on a thousand juries, seated from the county's real jury pool, before the one that counts.
+          Test your argument on {fmt.format(juries)} juries, seated from the county's real jury pool, before the one that counts.
           See who it moves.
         </p>
 
@@ -52,8 +52,8 @@ export function Hero({ data }: { data: AppData }) {
             <JuryField count={Math.min(juries, 1000)} label={`${fmt.format(juries)} squares: one per jury`} />
             <p>
               <b>{fmt.format(juries)} juries</b>
-              <span>An afternoon to run them all</span>
-              <span>A fraction of the cost</span>
+              <span>{fmt.format(m.wall_clock_minutes)} minutes to run them all</span>
+              <span>${m.cost_usd_total.toFixed(2)} in AI costs</span>
             </p>
           </div>
         </div>

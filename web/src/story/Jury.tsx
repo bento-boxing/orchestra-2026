@@ -28,7 +28,7 @@ export function Jury({ data }: { data: AppData }) {
       <div className="chapter-inner">
         <div className="jury-head">
           <div>
-            <p className="kicker">The most typical of {fmt.format(jury.juries_drawn)} juries we seated</p>
+            <p className="kicker">One of the {fmt.format(jury.juries_drawn)} juries we simulated</p>
             <h2 className="headline">Twelve people from Buena Vista County.</h2>
             <p className="lede">Synthetic residents, built from census data and calibrated to the county.</p>
           </div>

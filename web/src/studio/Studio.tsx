@@ -1,14 +1,52 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { ARG, ARGUMENTS } from "../caseFile";
 import { VERDICT_LABEL, verdictOf, type AppData, type RunEvent, type Verdict } from "../data";
 import { present, type Shift } from "../engine";
 import { Delta, LeanTrack, SampleTag } from "../ui";
+import { LiveJury } from "./LiveJury";
 
 type Line = RunEvent & { you?: boolean; note?: string; reasons?: Shift[] };
 
 const STEP_MS = 1700;
 
+type Mode = "replay" | "live";
+
+/** Studio: the recorded replay (default) or a jury the engine is running right now. */
 export function Studio({ data }: { data: AppData }) {
+  const [mode, setMode] = useState<Mode>(() => (window.location.hash.includes("live") ? "live" : "replay"));
+  const toggle = <ModeToggle mode={mode} setMode={setMode} />;
+  if (mode === "replay") return <Replay data={data} toggle={toggle} />;
+  return (
+    <div className="studio">
+      <header className="studio-head">
+        <div>
+          <p className="kicker" style={{ marginBottom: "0.25rem" }}>
+            State of Iowa v. Dale Hendricks
+          </p>
+          <h1>Watch a live jury</h1>
+          <p>A jury the engine is running right now. Jurors move as their readings come in.</p>
+        </div>
+        {toggle}
+      </header>
+      <LiveJury />
+    </div>
+  );
+}
+
+function ModeToggle({ mode, setMode }: { mode: Mode; setMode: (m: Mode) => void }) {
+  return (
+    <div className="mode-toggle" role="group" aria-label="Studio mode">
+      <button className={`btn ${mode === "replay" ? "primary" : ""}`} aria-pressed={mode === "replay"} onClick={() => setMode("replay")}>
+        Replay
+      </button>
+      <button className={`btn ${mode === "live" ? "primary" : ""}`} aria-pressed={mode === "live"} onClick={() => setMode("live")}>
+        Live
+      </button>
+    </div>
+  );
+}
+
+function Replay({ data, toggle }: { data: AppData; toggle: ReactNode }) {
   const { run, jury, metrics } = data;
   const last = run.events.length - 1;
 
@@ -110,6 +148,7 @@ export function Studio({ data }: { data: AppData }) {
           Play the deliberation, pause anywhere, then pick a seat on the right to speak as that juror. Your words go to
           the other eleven.
         </p>
+        {toggle}
       </header>
 
       <div className="studio-body">

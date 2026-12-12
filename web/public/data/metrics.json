@@ -1,139 +1,139 @@
 {
- "source": "sample",
- "juries_simulated": 1000,
- "parallel_workers": 64,
- "wall_clock_minutes": 22,
- "deliberation_turns": 38417,
- "juror_agents": 12000,
- "arguments_scripted": 15,
- "arguments_surfaced_by_jurors": 212,
- "cost_usd_total": 410,
- "outcomes": [
-  {
-   "id": "hung",
-   "label": "Hung jury",
-   "pct": 41
-  },
-  {
-   "id": "B",
-   "label": "Involuntary manslaughter",
-   "pct": 37
-  },
-  {
-   "id": "C",
-   "label": "Not guilty",
-   "pct": 17
-  },
-  {
-   "id": "A",
-   "label": "Murder 2nd degree",
-   "pct": 5
-  }
- ],
- "argument_impact": [
-  {
-   "id": "P1",
-   "all": 9.8,
-   "rural": 6.1,
-   "town": 13.4
-  },
-  {
-   "id": "P2",
-   "all": 8.1,
-   "rural": 7.9,
-   "town": 8.3
-  },
-  {
-   "id": "P3",
-   "all": 6.0,
-   "rural": 4.2,
-   "town": 7.8
-  },
-  {
-   "id": "P5",
-   "all": 5.2,
-   "rural": 3.9,
-   "town": 6.5
-  },
-  {
-   "id": "P7",
-   "all": 4.0,
-   "rural": 0.8,
-   "town": 7.2
-  },
-  {
-   "id": "P6",
-   "all": 3.4,
-   "rural": 1.9,
-   "town": 4.9
-  },
-  {
-   "id": "P4",
-   "all": 1.2,
-   "rural": -4.6,
-   "town": 7.0
-  },
-  {
-   "id": "D6",
-   "all": -2.7,
-   "rural": -3.5,
-   "town": -1.9
-  },
-  {
-   "id": "D7",
-   "all": -3.1,
-   "rural": -5.0,
-   "town": -1.2
-  },
-  {
-   "id": "D4",
-   "all": -4.9,
-   "rural": -8.2,
-   "town": -1.6
-  },
-  {
-   "id": "D5",
-   "all": -5.5,
-   "rural": -7.1,
-   "town": -3.9
-  },
-  {
-   "id": "D3",
-   "all": -5.8,
-   "rural": -6.9,
-   "town": -4.7
-  },
-  {
-   "id": "D2",
-   "all": -6.4,
-   "rural": -8.8,
-   "town": -4.0
-  },
-  {
-   "id": "D8",
-   "all": -6.8,
-   "rural": -10.3,
-   "town": -3.3
-  },
-  {
-   "id": "D1",
-   "all": -9.1,
-   "rural": -11.0,
-   "town": -7.2
-  }
- ],
- "findings": [
-  {
-   "title": "P2 crosses the line",
-   "body": "The stranded-kid argument moves rural jurors over 60 almost as much as town jurors. It is the prosecution's only argument that does."
-  },
-  {
-   "title": "P4 backfires out of town",
-   "body": "“He said he would do it” pulls rural jurors toward the defense. They hear coffee talk, not intent."
-  },
-  {
-   "title": "Manslaughter is the landing zone",
-   "body": "Juries that reach a verdict settle on involuntary manslaughter more than twice as often as on murder."
-  }
- ]
+  "source": "engine",
+  "juries_simulated": 100,
+  "parallel_workers": 40,
+  "wall_clock_minutes": 32,
+  "deliberation_turns": 3888,
+  "juror_agents": 1200,
+  "arguments_scripted": 15,
+  "arguments_surfaced_by_jurors": 25834,
+  "cost_usd_total": 8.87,
+  "outcomes": [
+    {
+      "id": "hung",
+      "label": "Hung jury",
+      "pct": 94
+    },
+    {
+      "id": "B",
+      "label": "Involuntary manslaughter",
+      "pct": 6
+    },
+    {
+      "id": "C",
+      "label": "Not guilty",
+      "pct": 0
+    },
+    {
+      "id": "A",
+      "label": "Murder 2nd degree",
+      "pct": 0
+    }
+  ],
+  "argument_impact": [
+    {
+      "id": "P3",
+      "all": 7.5,
+      "rural": 7.0,
+      "town": 8.2
+    },
+    {
+      "id": "P5",
+      "all": 7.0,
+      "rural": 6.8,
+      "town": 7.2
+    },
+    {
+      "id": "P4",
+      "all": 4.9,
+      "rural": 5.0,
+      "town": 4.8
+    },
+    {
+      "id": "P1",
+      "all": 4.2,
+      "rural": 4.2,
+      "town": 4.2
+    },
+    {
+      "id": "P2",
+      "all": 3.6,
+      "rural": 3.2,
+      "town": 4.2
+    },
+    {
+      "id": "P7",
+      "all": 0.5,
+      "rural": 0.4,
+      "town": 0.6
+    },
+    {
+      "id": "P6",
+      "all": 0.5,
+      "rural": -0.0,
+      "town": 1.1
+    },
+    {
+      "id": "D4",
+      "all": -2.6,
+      "rural": -2.3,
+      "town": -2.9
+    },
+    {
+      "id": "D7",
+      "all": -2.6,
+      "rural": -2.3,
+      "town": -3.0
+    },
+    {
+      "id": "D8",
+      "all": -3.1,
+      "rural": -3.3,
+      "town": -3.0
+    },
+    {
+      "id": "D3",
+      "all": -3.9,
+      "rural": -3.3,
+      "town": -4.6
+    },
+    {
+      "id": "D6",
+      "all": -4.4,
+      "rural": -3.7,
+      "town": -5.3
+    },
+    {
+      "id": "D5",
+      "all": -4.6,
+      "rural": -4.4,
+      "town": -4.9
+    },
+    {
+      "id": "D1",
+      "all": -6.2,
+      "rural": -5.6,
+      "town": -6.9
+    },
+    {
+      "id": "D2",
+      "all": -9.7,
+      "rural": -8.8,
+      "town": -10.7
+    }
+  ],
+  "findings": [
+    {
+      "title": "The doorknob decides it",
+      "body": "The defense's doorknob argument is the strongest in the trial: −9.7 points on average. 122 jurors switched toward not guilty after it, and none switched the other way."
+    },
+    {
+      "title": "Hung, but at manslaughter",
+      "body": "94 of 100 juries hung, but 82 of those had a manslaughter majority. 69% of all jurors ended on involuntary manslaughter."
+    },
+    {
+      "title": "The judge's push rarely works",
+      "body": "95 deadlocked juries got the judge's instruction to keep trying. Only 1 then reached a verdict."
+    }
+  ]
 }

@@ -6,6 +6,7 @@ import { CaseChapter } from "./CaseChapter";
 import { Jury } from "./Jury";
 import { Deliberation } from "./Deliberation";
 import { Results } from "./Results";
+import { Playbook } from "./Playbook";
 import { YourTurn } from "./YourTurn";
 
 const CHAPTERS = [
@@ -15,6 +16,7 @@ const CHAPTERS = [
   { id: "jury", label: "The jury", tone: "snow" },
   { id: "deliberation", label: "Deliberation", tone: "snow" },
   { id: "results", label: "Results", tone: "night" },
+  { id: "playbook", label: "Playbook", tone: "night" },
   { id: "your-turn", label: "Your turn", tone: "night" },
 ] as const;
 
@@ -73,6 +75,7 @@ export function Story({ data }: { data: AppData }) {
         <Jury data={data} />
         <Deliberation data={data} />
         <Results data={data} />
+        <Playbook />
         <YourTurn />
       </main>
     </>

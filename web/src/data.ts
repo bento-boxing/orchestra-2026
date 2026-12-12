@@ -120,7 +120,7 @@ export function useAppData(): { data?: AppData; error?: string } {
     Promise.all([
       getJson<TownData>("town.json"),
       getJson<JuryData>("jury.json"),
-      getJson<Run>("runs/sample-0001.json"),
+      getJson<Run>("runs/featured.json"),
       getJson<Metrics>("metrics.json"),
     ])
       .then(([town, jury, run, metrics]) => setState({ data: { town, jury, run, metrics } }))

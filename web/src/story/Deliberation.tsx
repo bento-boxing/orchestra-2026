@@ -1,25 +1,45 @@
 import { useEffect, useRef, useState } from "react";
-import type { AppData, RunEvent } from "../data";
+import { VERDICT_LABEL, type AppData, type RunEvent, type Verdict } from "../data";
 import { Delta, SampleTag, pos } from "../ui";
 
-/** The transcript lines worth showing in the pitch: the moments where people move, or refuse to. */
-const HIGHLIGHT_SEATS_ORDER: [number, string][] = [
-  [6, "find a house"],
-  [2, "grandson"],
-  [4, "window first"],
-  [4, "can't get there"],
-];
+const HIGHLIGHTS = 4;
+const moveOf = (e: RunEvent) => (e.shifts ?? []).reduce((t, s) => t + Math.abs(s.delta), 0);
+
+/**
+ * The transcript lines worth showing in the pitch: the moments where people move, or refuse to. The juror who
+ * moved most (their biggest line), the one who moved least (their last line), then the turns with the biggest
+ * moves, shown in the order they were said.
+ */
+function pickHighlights(turns: RunEvent[], mover: number, stayer: number): RunEvent[] {
+  const byMove = turns.slice().sort((a, b) => moveOf(b) - moveOf(a) || a.i - b.i);
+  const chosen = new Set<RunEvent>();
+  const moverLine = byMove.find((e) => e.seat === mover);
+  const stayerLine = turns.filter((e) => e.seat === stayer).pop();
+  if (moverLine) chosen.add(moverLine);
+  if (stayerLine) chosen.add(stayerLine);
+  for (const e of byMove) {
+    if (chosen.size >= HIGHLIGHTS) break;
+    chosen.add(e);
+  }
+  return [...chosen].sort((a, b) => a.i - b.i);
+}
 
 export function Deliberation({ data }: { data: AppData }) {
   const { run, jury } = data;
   const turns = run.events.filter((e) => e.kind === "turn");
-  const picked = HIGHLIGHT_SEATS_ORDER.map(([seat, phrase]) =>
-    turns.find((e) => e.seat === seat && e.text?.toLowerCase().includes(phrase)),
-  ).filter((e): e is RunEvent => Boolean(e));
 
   const first = run.events[0].leanings;
   const last = run.events[run.events.length - 1].leanings;
   const votes = run.events[run.events.length - 1].votes ?? {};
+  const travel = jury.jurors.map((j, i) => ({ seat: j.seat, d: Math.abs(last[i] - first[i]) }));
+  const mover = travel.reduce((a, b) => (b.d > a.d ? b : a)).seat;
+  const stayer = travel.reduce((a, b) => (b.d < a.d ? b : a)).seat;
+  const firstName = (seat: number) => jury.jurors[seat - 1].name.split(" ")[0];
+  const picked = pickHighlights(turns, mover, stayer);
+  const tally = (["A", "B", "C"] as Verdict[])
+    .map((v) => ({ v, n: Object.values(votes).filter((x) => x === v).length }))
+    .filter((t) => t.n > 0);
+  const hung = new Set(Object.values(votes)).size > 1;
 
   // The replay: step 0 is everyone's gut reaction, steps 1-4 the picked lines, the last step the vote.
   const FINAL = picked.length + 1;
@@ -31,7 +51,9 @@ export function Deliberation({ data }: { data: AppData }) {
     <section id="deliberation" className="chapter snow">
       <div className="chapter-inner">
         <p className="kicker">Inside one deliberation</p>
-        <h2 className="headline">Brenda moved. Wayne didn't.</h2>
+        <h2 className="headline">
+          {firstName(mover)} moved. {firstName(stayer)} didn't.
+        </h2>
         <p style={{ marginTop: "1rem" }}>
           <SampleTag source={run.source}>Sample transcript</SampleTag>
         </p>
@@ -81,9 +103,9 @@ export function Deliberation({ data }: { data: AppData }) {
               </div>
             </div>
             <p className={`callout replay-verdict ${step === FINAL ? "shown" : ""}`}>
-              <b>Hung jury.</b> {Object.values(votes).filter((v) => v === "B").length} for involuntary manslaughter,{" "}
-              {Object.values(votes).filter((v) => v === "C").length} for not guilty.
-              {Object.values(votes).includes("A") ? "" : " Nobody held out for murder."}
+              <b>{run.outcome.verdict}.</b>{" "}
+              {tally.map((t) => `${t.n} for ${VERDICT_LABEL[t.v].toLowerCase()}`).join(", ")}.
+              {hung && !tally.some((t) => t.v === "A") ? " Nobody held out for murder." : ""}
             </p>
             <button type="button" className="replay-ctl" onClick={done ? replay : skip}>
               {done ? "Replay the deliberation" : "Skip to the vote"}
