@@ -8,6 +8,7 @@
  "deliberation_turns": 3888,
  "cost_usd_total": 8.87,
  "minutes_per_jury": 29.9,
+ "wall_clock_minutes": 32,
  "graph": {
   "nodes": 39105,
   "relationships": 127136
@@ -184,8 +185,8 @@
    "body": "Hearing the evidence moved jurors 23 to 27 points on average, more than any single argument."
   },
   {
-   "title": "“He never looked” moves jurors most",
-   "body": "+8 points on average (7 to 8). The defense's strongest, “The doorknob”, moves them 10 points the other way."
+   "title": "“He never looked” is the prosecution's strongest argument",
+   "body": "+8 points on average (7 to 8). The defense's strongest, “The doorknob”, moves them 10 points the other way, the most of any argument."
   }
  ]
 }

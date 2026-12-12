@@ -102,6 +102,7 @@ export type Metrics = {
   deliberation_turns: number;
   cost_usd_total: number;
   minutes_per_jury: number;
+  wall_clock_minutes?: number; // whole batch, juries run in parallel
   graph?: { nodes: number; relationships: number };
   outcomes: { id: string; label: string; n?: number; pct: number }[];
   trial_effect?: { mean: number; ci_low: number; ci_high: number };
