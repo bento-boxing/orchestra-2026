@@ -2,11 +2,12 @@ import { ARG } from "../caseFile";
 import { fmt, type AppData } from "../data";
 import { SampleTag } from "../ui";
 
-const OUTCOME_COLOR: Record<string, string> = {
-  hung: "#56677a",
-  B: "#8b5a73",
-  C: "var(--ng)",
-  A: "var(--g)",
+/** On night: heavier verdicts are brighter. A hung jury is an empty outline. No hue. */
+const OUTCOME_STYLE: Record<string, React.CSSProperties> = {
+  A: { background: "var(--snow)", color: "var(--night)" },
+  B: { background: "var(--frost)", color: "var(--night)" },
+  C: { background: "var(--slate)", color: "var(--snow)" },
+  hung: { background: "transparent", color: "var(--frost)", boxShadow: "inset 0 0 0 1px var(--slate)" },
 };
 
 export function Results({ data }: { data: AppData }) {
@@ -19,7 +20,6 @@ export function Results({ data }: { data: AppData }) {
       style={{
         left: v >= 0 ? "50%" : `${50 - scale(v)}%`,
         width: `${scale(v)}%`,
-        background: v >= 0 ? "var(--g)" : "var(--ng)",
       }}
     />
   );
@@ -59,7 +59,7 @@ export function Results({ data }: { data: AppData }) {
             <h3 className="panel-title">How the juries ended</h3>
             <div className="outcome-bar" role="img" aria-label={m.outcomes.map((o) => `${o.label} ${o.pct}%`).join(", ")}>
               {m.outcomes.map((o) => (
-                <div key={o.id} style={{ flexGrow: o.pct, background: OUTCOME_COLOR[o.id] }}>
+                <div key={o.id} style={{ flexGrow: o.pct, ...OUTCOME_STYLE[o.id] }}>
                   {o.pct >= 10 ? `${o.pct}%` : ""}
                 </div>
               ))}
@@ -67,7 +67,7 @@ export function Results({ data }: { data: AppData }) {
             <div className="outcome-keys">
               {m.outcomes.map((o) => (
                 <span key={o.id}>
-                  <i className="swatch" style={{ background: OUTCOME_COLOR[o.id] }} />
+                  <i className="swatch" style={OUTCOME_STYLE[o.id]} />
                   <b>{o.pct}%</b>
                   {o.label}
                 </span>

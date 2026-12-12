@@ -7,7 +7,7 @@ export function Hero({ data }: { data: AppData }) {
     <section id="idea" className="chapter night hero">
       <Snowfall />
       <div className="chapter-inner">
-        <h1 className="headline xl">Try your case on a thousand juries before you face the one that counts.</h1>
+        <h1 className="headline xl">Give your case a trial run on a thousand juries before the one that counts.</h1>
         <p className="lede">
           Trial lawyers rehearse with mock juries: a rented room, a dozen paid strangers, weeks of recruiting. We
           rebuild the real jury pool of a county from public data, seat juries from it, and let them deliberate. You
@@ -29,7 +29,7 @@ export function Hero({ data }: { data: AppData }) {
             </dl>
           </div>
           <div className="ours">
-            <h3>Jury Engine</h3>
+            <h3>Trial Run, one batch</h3>
             <dl>
               <dt>{fmt.format(m.juries_simulated)}</dt>
               <dd>juries, seated from the venue's real jury pool</dd>

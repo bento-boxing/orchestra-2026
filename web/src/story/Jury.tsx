@@ -86,8 +86,8 @@ export function Jury({ data }: { data: AppData }) {
             ))}
           </div>
           <div className="legend">
-            <span><i style={{ background: "var(--g)" }} />No Hispanic juror: {hisp.pct_zero}% of juries</span>
-            <span><i style={{ background: "var(--ink)" }} />This jury</span>
+            <span><i style={{ background: "var(--night)" }} />No Hispanic juror: {hisp.pct_zero}% of juries</span>
+            <span><i className="outline" />This jury</span>
           </div>
         </div>
       </div>

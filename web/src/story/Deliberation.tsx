@@ -44,7 +44,7 @@ export function Deliberation({ data }: { data: AppData }) {
                   <span className="spk">{e.speaker}:</span> {e.text}
                   <span className="chips">
                     {(e.shifts ?? []).map((s) => (
-                      <span key={s.seat} className={`chip ${s.delta > 0 ? "g" : "ng"}`}>
+                      <span key={s.seat} className="chip">
                         {jury.jurors[s.seat - 1].name.split(" ")[0]} <Delta d={s.delta} />
                       </span>
                     ))}
@@ -56,7 +56,7 @@ export function Deliberation({ data }: { data: AppData }) {
 
           <div>
             <h3 className="panel-title">Where each juror started and finished</h3>
-            <p className="panel-sub">Open circle: gut reaction. Filled: final vote.</p>
+            <p className="panel-sub">Dashed ring: gut reaction. Solid mark: final leaning, filled if guilty, open if not.</p>
             <div className="dumbbell">
               {jury.jurors.map((j, i) => {
                 const a = first[i];
@@ -67,7 +67,7 @@ export function Deliberation({ data }: { data: AppData }) {
                     <div className="db-track" aria-label={`${j.name}: from ${a} to ${b}`} role="img">
                       <span className="db-line" style={{ left: pos(Math.min(a, b)), width: `${Math.abs(b - a) / 2}%` }} />
                       <span className="db-dot start" style={{ left: pos(a) }} />
-                      <span className="db-dot end" style={{ left: pos(b) }} />
+                      <span className={`db-dot end ${b > 0 ? "g" : "ng"}`} style={{ left: pos(b) }} />
                     </div>
                   </div>
                 );
@@ -80,7 +80,7 @@ export function Deliberation({ data }: { data: AppData }) {
                 </div>
               </div>
             </div>
-            <p className="callout" style={{ fontSize: "1.05rem" }}>
+            <p className="callout">
               <b>Hung jury.</b> {Object.values(votes).filter((v) => v === "B").length} for involuntary manslaughter,{" "}
               {Object.values(votes).filter((v) => v === "C").length} for not guilty.
               {Object.values(votes).includes("A") ? "" : " Nobody held out for murder."}

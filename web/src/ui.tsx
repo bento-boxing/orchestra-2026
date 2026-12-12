@@ -15,7 +15,7 @@ export function LeanTrack({ value, showEnds = false }: { value: number; showEnds
         aria-valuenow={value}
         aria-label={`Leaning ${value > 0 ? "guilty" : value < 0 ? "not guilty" : "undecided"}, ${Math.abs(value)} of 100`}
       >
-        <span className="lean-dot" style={{ left: pos(value) }} />
+        <span className={`lean-dot ${value > 0 ? "g" : value < 0 ? "ng" : "mid"}`} style={{ left: pos(value) }} />
       </div>
       {showEnds && (
         <div className="lean-ends">
@@ -24,6 +24,15 @@ export function LeanTrack({ value, showEnds = false }: { value: number; showEnds
         </div>
       )}
     </div>
+  );
+}
+
+/** The wordmark: "trial run" in Newsreader SemiBold, the i dotted with the kitchen light. */
+export function Logo() {
+  return (
+    <span className="logo" aria-hidden="true">
+      tr<span className="logo-i">ı</span>al run
+    </span>
   );
 }
 
@@ -69,7 +78,7 @@ export function Snowfall() {
     let raf = 0;
     const draw = () => {
       ctx.clearRect(0, 0, w, h);
-      ctx.fillStyle = "rgba(243, 245, 244, 0.75)";
+      ctx.fillStyle = "rgba(255, 255, 255, 0.7)";
       for (const f of flakes) {
         if (!reduce) {
           f.x += f.vx;
