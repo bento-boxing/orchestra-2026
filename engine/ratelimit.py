@@ -136,13 +136,6 @@ class RateLimitSettings:
 # --------------------------------------------------------------------------- stats
 
 
-def _p90(values: list[float]) -> float:
-    if not values:
-        return 0.0
-    ordered = sorted(values)
-    return ordered[min(len(ordered) - 1, int(0.9 * len(ordered)))]
-
-
 @dataclass(frozen=True)
 class RateStats:
     """Peak actual usage in any 60-second window, plus retry and throttling counts.
@@ -158,9 +151,6 @@ class RateStats:
     rate_limit_giveups: int = 0  # calls that ran out of retry budget
     throttled_calls: int = 0  # calls the limiter held back
     throttled_s: float = 0.0  # total time those calls waited
-    api_calls: int = 0  # API calls timed (each attempt, retries included)
-    api_avg_s: float = 0.0  # average time per API call, excluding limiter waits
-    api_p90_s: float = 0.0  # 90th percentile of the same
 
 
 @dataclass(eq=False)
@@ -316,11 +306,6 @@ class RateLimiter:
         self.rate_limit_giveups = 0
         self.throttled_calls = 0
         self.throttled_s = 0.0
-        self._api_times: list[float] = []
-
-    def note_api_time(self, seconds: float) -> None:
-        """Record how long one API call took (request sent to response or error)."""
-        self._api_times.append(max(0.0, seconds))
 
     def stats(self) -> RateStats:
         return RateStats(
@@ -333,9 +318,6 @@ class RateLimiter:
             rate_limit_giveups=self.rate_limit_giveups,
             throttled_calls=self.throttled_calls,
             throttled_s=self.throttled_s,
-            api_calls=len(self._api_times),
-            api_avg_s=sum(self._api_times) / len(self._api_times) if self._api_times else 0.0,
-            api_p90_s=_p90(self._api_times),
         )
 
     # ------------------------------------------------------------------ internals
