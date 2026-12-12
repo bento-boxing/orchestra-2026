@@ -1,4 +1,4 @@
-# Jury Engine web demo
+# Trial Run web demo
 
 Two modes:
 

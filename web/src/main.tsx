@@ -1,13 +1,13 @@
 import { StrictMode, useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
-import "@fontsource/public-sans/400.css";
-import "@fontsource/public-sans/600.css";
-import "@fontsource/public-sans/700.css";
-import "@fontsource/public-sans/800.css";
+import "@fontsource/newsreader/400.css";
+import "@fontsource/newsreader/400-italic.css";
+import "@fontsource/newsreader/600.css";
 import "@fontsource/courier-prime/400.css";
 import "@fontsource/courier-prime/700.css";
 import "./styles.css";
 import { useAppData } from "./data";
+import { Logo } from "./ui";
 import { Story } from "./story/Story";
 import { Studio } from "./studio/Studio";
 
@@ -38,7 +38,9 @@ function App() {
   return (
     <>
       <header className="topbar">
-        <span className="brand">Jury Engine</span>
+        <a className="brand" href="#idea" aria-label="Trial Run, back to the start">
+          <Logo />
+        </a>
         <nav className="modes" aria-label="Mode">
           <a href="#idea" aria-current={route === "story" ? "page" : undefined}>
             Story
