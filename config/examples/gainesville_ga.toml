@@ -1,0 +1,56 @@
+# Example venue: Gainesville, Georgia (Hall County), to show the pipeline runs for any
+# US county. Data goes to data/gainesville/ (git-ignored). README: "Run it for another county".
+# Codes: https://www.census.gov/library/reference/code-lists/ansi.html
+#
+# The case packet (data/storm_lake/case/night_knock.json) encodes Iowa law; this venue
+# has none yet, so the engine cannot run juries here until a Georgia case is written.
+
+[venue]
+name = "Gainesville, Georgia"
+county_name = "Hall County"
+state_fips = "13"
+state_abbr = "ga"
+county_fips = "139"
+place_fips = "31908"  # Gainesville city
+# Derived unless set: id = "gainesville", town = "Gainesville", state_name = "Georgia",
+# town_area_id = "gainesville", rural_area_id = "rural_hall", resident ids HA-00001...
+
+[case]
+path = "data/gainesville/case/case.json"  # to be written: Georgia law and jury instructions
+
+[census]
+acs_release = "acs2024_5yr"
+pums_year = 2024
+
+[elections]
+years = [2016, 2020, 2024]
+
+[economy]
+qcew_year = 2024
+# Hall County calls itself the poultry capital of the world.
+key_industry_codes = ["1180"]                      # ACS PUMS INDP: animal slaughtering and processing
+key_industry_label = "poultry processing"
+key_industry_workplace = "at a poultry processing plant"
+key_industry_naics = "3116"
+
+[attitudes]
+gss_years = [2022, 2024]
+
+[population]
+seed = 42
+prior_strength = 20
+
+[jury]
+min_age = 18
+citizens_only = true
+jury_size = 12
+
+[deliberation]
+max_rounds = 9
+stop_when_unanimous = true
+stalemate_rounds = 3
+judge_instruction = true
+instruction_by_round = 6
+speakers_per_side = 2
+swing_speakers = 1
+speaker_threshold = 60

@@ -67,3 +67,6 @@ data/storm_lake/results/mock/
 
 # --- Live jury feed for the Studio (scripts/live_jury.sh) ---
 web/public/live/
+
+# --- Example venues (config/examples/): fetched and built data is not committed ---
+data/gainesville/
