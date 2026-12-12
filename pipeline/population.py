@@ -46,10 +46,12 @@ EDUC_GSS = {  # ACS education -> GSS 'degree' categories
     "associate": "associate", "bachelor": "bachelor", "graduate": "graduate",
 }
 
-AREAS = {
-    "storm_lake": {"name": "Storm Lake (city)", "community": "small_city_town"},
-    "rural_buena_vista": {"name": "Rest of Buena Vista County", "community": "rural"},
-}
+def areas(v) -> dict[str, dict[str, str]]:
+    """The two parts of the county the pool is raked to: the town, and the rest of the county."""
+    return {
+        v.town_area_id: {"name": f"{v.town} ({v.place_type})", "community": v.town_community},
+        v.rural_area_id: {"name": f"Rest of {v.county_name}", "community": "rural"},
+    }
 
 # Attitudes we model, with GSS source variable and category mapping.
 ATTITUDES = {
@@ -156,7 +158,8 @@ def build_templates(v, dic) -> pd.DataFrame:
     occ = code(elig.OCCP, 4)
     t["occupation_code"] = np.where(elig.OCCP.notna(), occ, "")
     t["occupation"] = np.where(elig.OCCP.notna(), occ.map(dic["OCCP"]), "")
-    t["works_in_meatpacking"] = elig.INDP == "1180"
+    # The venue's key local industry (config [economy]); the column name is kept for every venue.
+    t["works_in_meatpacking"] = elig.INDP.isin(v.key_industry.codes)
     t["works_in_agriculture"] = elig.INDP.fillna("").str.startswith(("01", "02")) | (
         t.industry.str.startswith("AGR"))
     t["personal_income"] = pd.to_numeric(elig.PINCP, errors="coerce").astype("Int64")
@@ -200,7 +203,7 @@ def acs_targets(v) -> dict[str, dict[str, dict[str, float]]]:
 
     mt, mc = margins(town), margins(county)
     rural = {dim: {k: mc[dim][k] - mt[dim][k] for k in mc[dim]} for dim in mc}
-    return {"storm_lake": mt, "rural_buena_vista": rural}
+    return {v.town_area_id: mt, v.rural_area_id: rural}
 
 
 def rake(df: pd.DataFrame, base_w: np.ndarray, targets: dict, tol=1e-8, max_iter=500):
@@ -318,6 +321,7 @@ def main() -> None:
     seed = v.raw["population"]["seed"]
     k = float(v.raw["population"]["prior_strength"])
     rng = np.random.default_rng(seed)
+    area_info = areas(v)
     out = v.processed_dir
     out.mkdir(parents=True, exist_ok=True)
 
@@ -342,20 +346,20 @@ def main() -> None:
         counts = integerise(w, rng)
         rows = templates.loc[templates.index.repeat(counts)].copy()
         rows["area_id"] = area
-        rows["community"] = AREAS[area]["community"]
+        rows["community"] = area_info[area]["community"]
         parts.append(rows)
     res = pd.concat(parts, ignore_index=True)
     res = res.sample(frac=1, random_state=seed).reset_index(drop=True)  # shuffle IDs
-    res.insert(0, "resident_id", [f"BV-{i:05d}" for i in range(1, len(res) + 1)])
+    res.insert(0, "resident_id", [f"{v.resident_id_prefix}-{i:05d}" for i in range(1, len(res) + 1)])
     print(f"[3] {len(res):,} synthetic residents "
-          f"({(res.area_id == 'storm_lake').sum():,} town / "
-          f"{(res.area_id == 'rural_buena_vista').sum():,} rural)")
+          f"({(res.area_id == v.town_area_id).sum():,} town / "
+          f"{(res.area_id == v.rural_area_id).sum():,} rural)")
 
     # 4. attitude model
     gss = load_gss(v)
     res["eth_att"] = res.ethnicity.map(ETH_FOR_ATTITUDES)
     res["educ_att"] = res.educ.map(EDUC_GSS)
-    res["midwest"] = "midwest"
+    res["midwest"] = "midwest" if v.census_region == "midwest" else "other_region"  # GSS region split
     cell_cols = {"ethnicity": "eth_att", "educ": "educ_att", "community": "community",
                  "age_band": "age_band", "midwest": "midwest", "sex": "sex"}
     demo_keys = res[list(cell_cols.values())].rename(columns={v_: k_ for k_, v_ in cell_cols.items()})
@@ -445,25 +449,26 @@ def main() -> None:
 
     acs = json.loads((v.raw_dir / f"acs_{v.acs_release}.json").read_text())
     tg = targets
-    areas = pd.DataFrame([
-        {"area_id": "iowa", "name": "Iowa", "level": "state", "parent_id": "",
+    town, rural, county = v.town_area_id, v.rural_area_id, v.county_area_id
+    area_rows = pd.DataFrame([
+        {"area_id": v.state_area_id, "name": v.state_name, "level": "state", "parent_id": "",
          "acs_geoid": f"04000US{v.state_fips}"},
-        {"area_id": "buena_vista_county", "name": v.county_name, "level": "county",
-         "parent_id": "iowa", "acs_geoid": f"05000US{v.county_geoid}",
-         "jury_pool_size": int(round(tg["storm_lake"]["_total"]["total"]
-                                     + tg["rural_buena_vista"]["_total"]["total"]))},
-        {"area_id": "storm_lake", "name": AREAS["storm_lake"]["name"], "level": "town",
-         "parent_id": "buena_vista_county", "acs_geoid": f"16000US{v.state_fips}{v.place_fips}",
-         "jury_pool_size": int(round(tg["storm_lake"]["_total"]["total"]))},
-        {"area_id": "rural_buena_vista", "name": AREAS["rural_buena_vista"]["name"],
-         "level": "county_remainder", "parent_id": "buena_vista_county",
-         "acs_geoid": "", "jury_pool_size": int(round(tg["rural_buena_vista"]["_total"]["total"]))},
+        {"area_id": county, "name": v.county_name, "level": "county",
+         "parent_id": v.state_area_id, "acs_geoid": f"05000US{v.county_geoid}",
+         "jury_pool_size": int(round(tg[town]["_total"]["total"]
+                                     + tg[rural]["_total"]["total"]))},
+        {"area_id": town, "name": area_info[town]["name"], "level": "town",
+         "parent_id": county, "acs_geoid": f"16000US{v.state_fips}{v.place_fips}",
+         "jury_pool_size": int(round(tg[town]["_total"]["total"]))},
+        {"area_id": rural, "name": area_info[rural]["name"],
+         "level": "county_remainder", "parent_id": county,
+         "acs_geoid": "", "jury_pool_size": int(round(tg[rural]["_total"]["total"]))},
     ])
     counts = res.area_id.value_counts().to_dict()
-    counts["buena_vista_county"] = len(res)
-    areas["synthetic_residents"] = areas.area_id.map(counts).fillna(0).astype(int)
-    areas["jury_pool_size"] = areas.jury_pool_size.astype("Int64")
-    areas.to_csv(out / "areas.csv", index=False)
+    counts[county] = len(res)
+    area_rows["synthetic_residents"] = area_rows.area_id.map(counts).fillna(0).astype(int)
+    area_rows["jury_pool_size"] = area_rows.jury_pool_size.astype("Int64")
+    area_rows.to_csv(out / "areas.csv", index=False)
 
     meta = {
         "venue": v.name,
