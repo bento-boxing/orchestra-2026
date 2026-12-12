@@ -28,6 +28,7 @@ import logging
 import os
 import random
 import re
+import time
 import types
 from dataclasses import dataclass
 from typing import Any, Generic, Literal, Protocol, TypeVar, Union, get_args, get_origin
@@ -353,14 +354,17 @@ class AnthropicBackend:
             error: Exception | None = None
             async with self._semaphore:
                 reservation = await limiter.acquire(est_input, est_output)
+                sent = time.monotonic()
                 try:
                     response = await self.client.messages.create(**request)
                 except BaseException as exc:
+                    limiter.note_api_time(time.monotonic() - sent)
                     limiter.release_failed(reservation)  # keep the estimate: conservative
                     if not isinstance(exc, (anthropic.APIStatusError, anthropic.APIConnectionError)):
                         raise
                     error = exc
                 else:
+                    limiter.note_api_time(time.monotonic() - sent)
                     usage = _usage_from_response(self.model, response)
                     limiter.reconcile(
                         reservation,

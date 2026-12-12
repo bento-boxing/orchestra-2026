@@ -313,3 +313,30 @@ def test_env_fraction_zero_turns_limiter_off():
 def test_env_rejects_bad_values(env):
     with pytest.raises(ValueError):
         RateLimitSettings.from_env(env)
+
+
+def test_api_time_stats():
+    from engine.ratelimit import RateLimiter
+
+    lim = RateLimiter(enforce=False)
+    assert lim.stats().api_calls == 0
+    for s in [1.0, 2.0, 3.0, 4.0, 10.0]:
+        lim.note_api_time(s)
+    st = lim.stats()
+    assert st.api_calls == 5
+    assert st.api_avg_s == 4.0
+    assert st.api_p90_s == 10.0
+    lim.reset_stats()
+    assert lim.stats().api_calls == 0
+
+
+def test_summary_shows_call_times():
+    from engine.ratelimit import RateLimiter
+    from engine.run import format_summary, summarize
+
+    lim = RateLimiter(enforce=False)
+    assert "calls:" not in format_summary(summarize([], rate=lim.stats()))  # nothing timed, no line
+    for s in [2.0, 3.0, 4.0]:
+        lim.note_api_time(s)
+    text = format_summary(summarize([], rate=lim.stats()))
+    assert "calls:       3 API calls, 3.0s average, 4.0s p90 (excluding limiter waits)" in text

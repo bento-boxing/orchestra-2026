@@ -193,6 +193,11 @@ def format_summary(s: BatchSummary) -> str:
         f"wall time:   {s.wall_s:.1f}s",
     ]
     if s.rate is not None:
+        if s.rate.api_calls:
+            lines.append(
+                f"calls:       {s.rate.api_calls:,} API calls, {s.rate.api_avg_s:.1f}s average, "
+                f"{s.rate.api_p90_s:.1f}s p90 (excluding limiter waits)"
+            )
         lines.append(f"rate:        {format_rate(s.rate)}")
     for run_id, error in s.failures:
         lines.append(f"FAILED       {run_id}: {error}")
