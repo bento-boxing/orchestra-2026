@@ -1,6 +1,6 @@
 {
   "venue": "Storm Lake, Iowa",
-  "built_at": "2026-12-12T14:30:58+00:00",
+  "built_at": "2026-12-12T23:59:18+00:00",
   "seed": 42,
   "prior_strength": 20.0,
   "acs_release": "ACS 2024 5-year",
@@ -123,6 +123,150 @@
       "sha256": "5262f460b2c8dbe86b00549e916317b1791fdc595c9af72ab18f6f6a67040531",
       "source": "census_geography",
       "url": "https://www2.census.gov/geo/docs/maps-data/data/rel2020/2020_Census_Tract_to_2020_PUMA.txt"
+    }
+  },
+  "big_five": {
+    "source": "ANES Time Series TIPI (Gosling et al. 2003)",
+    "files": [
+      {
+        "file": "anes_timeseries_2012.dta",
+        "year": 2012,
+        "sha256": "c68701295e31a9f18e6d33180724909275c9666a558a73fb13d795f51d289923"
+      },
+      {
+        "file": "anes_timeseries_2016.dta",
+        "year": 2016,
+        "sha256": "7b33a7b1f37777151de057381abbfa73975717e89187ebeb594ee559bfeb7207"
+      }
+    ],
+    "respondents_used": 8687,
+    "respondents_by_year": {
+      "2012": 5283,
+      "2016": 3404
+    },
+    "traits": [
+      "openness",
+      "conscientiousness",
+      "extraversion",
+      "agreeableness",
+      "neuroticism"
+    ],
+    "scale": "1-7 TIPI scale; *_pct = percentile among US adults (weighted ANES)",
+    "covariates": [
+      "age_band",
+      "educ",
+      "party",
+      "ideology",
+      "midwest"
+    ],
+    "neutralised_covariates": [
+      "sex",
+      "ethnicity",
+      "mode",
+      "year"
+    ],
+    "prior_strength": 20.0,
+    "national_mean": {
+      "openness": 4.892,
+      "conscientiousness": 5.626,
+      "extraversion": 4.164,
+      "agreeableness": 5.121,
+      "neuroticism": 3.101
+    },
+    "national_sd": {
+      "openness": 1.124,
+      "conscientiousness": 1.128,
+      "extraversion": 1.317,
+      "agreeableness": 1.109,
+      "neuroticism": 1.257
+    },
+    "national_corr": [
+      [
+        1.0,
+        0.284,
+        0.291,
+        0.189,
+        -0.239
+      ],
+      [
+        0.284,
+        1.0,
+        0.133,
+        0.26,
+        -0.353
+      ],
+      [
+        0.291,
+        0.133,
+        1.0,
+        -0.012,
+        -0.09
+      ],
+      [
+        0.189,
+        0.26,
+        -0.012,
+        1.0,
+        -0.34
+      ],
+      [
+        -0.239,
+        -0.353,
+        -0.09,
+        -0.34,
+        1.0
+      ]
+    ],
+    "residual_sd": {
+      "openness": 1.079,
+      "conscientiousness": 1.089,
+      "extraversion": 1.299,
+      "agreeableness": 1.063,
+      "neuroticism": 1.221
+    },
+    "residual_corr": [
+      [
+        1.0,
+        0.293,
+        0.282,
+        0.193,
+        -0.235
+      ],
+      [
+        0.293,
+        1.0,
+        0.117,
+        0.224,
+        -0.328
+      ],
+      [
+        0.282,
+        0.117,
+        1.0,
+        -0.036,
+        -0.083
+      ],
+      [
+        0.193,
+        0.224,
+        -0.036,
+        1.0,
+        -0.339
+      ],
+      [
+        -0.235,
+        -0.328,
+        -0.083,
+        -0.339,
+        1.0
+      ]
+    ],
+    "residents_mean": {
+      "openness": 4.814,
+      "conscientiousness": 5.548,
+      "extraversion": 4.089,
+      "agreeableness": 5.115,
+      "neuroticism": 3.165
     }
   }
 }
